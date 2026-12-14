@@ -128,7 +128,7 @@
 <li><strong>Emisor: </strong>es el terminal que tiene una flecha.
 <ul>
 <li>Si la flecha apunta hacia la base, es PNP.</li>
-<li>Sila flecha apunta hacia fuera del emisor, es NPN.</li>
+<li>Si la flecha apunta hacia fuera del emisor, es NPN.</li>
 </ul>
 </li>
 <li><strong>Colector: </strong>es el tercer terminal que queda, sin flecha.</li>
@@ -156,18 +156,18 @@
 </tbody>
 </table>
 <p>En la práctica,&nbsp;I<sub>C</sub>&nbsp;≈ I<sub>E</sub>, ya que I<sub>B</sub> es muy pequeña en comparación con ambas.</p>
-<p>En un transistor <strong>la corriente principal es la que circula entre el colector y el emisor (I<sub>C</sub>&nbsp;≈ I<sub>E</sub>)</strong>, activando el dispositivo de salida conectado al circuito. Para que esto suceda <strong>es necesario que circule una corriente a través de la base del transistor (I<sub>B</sub>)</strong>, si esto no ocurre, el transistor no permitirá el paso de corriente entre el colector y el emisor y por lo tanto el circuito no funcionará.</p>
+<p>En un transistor <strong>la corriente principal es la que circula entre el colector y el emisor (I<sub>C</sub>&nbsp;≈ I<sub>E</sub>)</strong>, activando el dispositivo de salida conectado al circuito. Para que esto suceda <strong>es necesario que circule una corriente a través de la base del transistor (I<sub>B</sub>)</strong>, si esto no ocurre, el transistor no permitirá el paso de corriente entre el colector y el emisor y por lo tanto el circuito no funcionará.</p>
 <p>En el siguiente montaje en 3D puedes ver lo que ocurre dentro del transistor. Sube poco a poco la tensión de la pila de la base (V<sub>BB</sub>) y observa cómo una corriente de base pequeña controla la corriente de colector, mucho mayor, que enciende la lámpara:</p>
 <iframe class="sda07-sim3d" src="../content/resources/sim_transistor_npn.html" title="Transistor NPN en 3D: la corriente de base controla la corriente de colector que enciende una lámpara" width="100%" height="640" loading="lazy" style="display: block; width: 100%; max-width: 980px; margin: 1rem auto .4rem; border: 0; border-radius: 12px; background: #ffffff;"></iframe>
 <p style="text-align: center; font-size: .92em;"><a href="../content/resources/sim_transistor_npn.html" target="_blank" rel="noopener">Abrir a pantalla completa</a></p>
 <p>Para comprender mejor el funcionamiento del transistor vamos a analizar el siguiente circuito:</p>
-<p><img src="../content/resources/transistor_motor_pulsador_iec.svg" alt="El transistor como interruptor: al cerrar el pulsador entra corriente de base IB por la resistencia y pasa la corriente de colector IC por el motor M." width="335" height="243" style="display: block; margin-left: auto; margin-right: auto;"><a class="ampliar-fig" href="../content/resources/transistor_motor_pulsador_iec.svg" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a>Tenemos una pila que alimenta un circuito con un motor, un transistor, una resistencia y un pulsador. Queremos que la corriente pase por el motor, es decir, que haya intensidad en el colector (I<sub>C</sub>), y tenemos dos posibilidades, que el pulsador esté accionado o no:</p>
+<p><img src="../content/resources/transistor_motor_pulsador_iec.svg" alt="El transistor como interruptor: al cerrar el pulsador entra corriente de base IB por la resistencia y pasa la corriente de colector IC por el motor M." width="335" height="243" style="display: block; margin-left: auto; margin-right: auto;"><a class="ampliar-fig" href="../content/resources/transistor_motor_pulsador_iec.svg" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a>Tenemos una pila que alimenta un circuito con un motor, un transistor, una resistencia y un pulsador. Queremos que la corriente pase por el motor, es decir, que haya intensidad en el colector (I<sub>C</sub>), y tenemos dos posibilidades, que el pulsador esté accionado o no:</p>
 <ul>
-<li>No accionamos el pulsador: como por la base no entra corriente, no es posible que la corriente pase del colector al emisor, y por lo tanto el motor no gira. En este caso se dice que el transistor está en <strong>corte</strong>.</li>
-<li>Accionamos el pulsador: ahora entra corriente por la base (I<sub>B</sub>) que hará que el transistor permita el paso de corriente del colector al emisor, y por lo tanto que el motor gire, se dice que el transistor está en <strong>activa</strong>.</li>
+<li>No accionamos el pulsador: como por la base no entra corriente, no es posible que la corriente pase del colector al emisor, y por lo tanto el motor no gira. En este caso se dice que el transistor está en <strong>corte</strong>.</li>
+<li>Accionamos el pulsador: ahora entra corriente por la base (I<sub>B</sub>) que hará que el transistor permita el paso de corriente del colector al emisor, y por lo tanto que el motor gire, se dice que el transistor está en <strong>activa</strong>.</li>
 </ul>
-<p>Con este sencillo circuito podemos entender el funcionamiento básico del transistor, aunque no es muy útil, ya que si ponemos el pulsador en serie con el motor el efecto sería exactamente el mismo, realmente el transistor no nos aporta nada útil.</p>
-<p>Hacemos ahora un pequeño cambio, eliminamos el pulsador y la resistencia, y colocamos una LDR (resistencia que cambia su valor óhmico con la luz). Cuando la LDR recibe luz su resistencia disminuye, y cuando la LDR está en oscuridad su resistencia aumenta.</p>
+<p>Con este sencillo circuito podemos entender el funcionamiento básico del transistor, aunque no es muy útil, ya que si ponemos el pulsador en serie con el motor el efecto sería exactamente el mismo, realmente el transistor no nos aporta nada útil.</p>
+<p>Hacemos ahora un pequeño cambio, eliminamos el pulsador y la resistencia, y colocamos una LDR (resistencia que cambia su valor óhmico con la luz). Cuando la LDR recibe luz su resistencia disminuye, y cuando la LDR está en oscuridad su resistencia aumenta.</p>
 <p><img src="../content/resources/transistor_motor_ldr_iec.svg" alt="Circuito con una LDR en la base del transistor que gobierna un motor M." width="313" height="243" style="display: block; margin-left: auto; margin-right: auto;"><a class="ampliar-fig" href="../content/resources/transistor_motor_ldr_iec.svg" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a>Si montamos físicamente este circuito y lo analizamos, encontramos los siguientes casos:</p>
 <div class="exe-fx exe-accordion">
 <h2>Con oscuridad</h2>
@@ -175,7 +175,7 @@
 <div class="section">
 <div class="layoutArea">
 <div class="column">
-<p><span>La LDR ofrece una <strong>gran resistencia</strong>, por lo que por la base casi no hay intensidad, <strong>I</strong></span><strong><sub>B </sub>≈ 0</strong><span>, el </span><span>transistor está en <strong>corte</strong></span><span>, y el motor <strong>no gira</strong>. La intensidad del colector </span><span>es cero (<strong>I<sub>C</sub> = 0</strong>): </span></p>
+<p><span>La LDR ofrece una <strong>gran resistencia</strong>, por lo que por la base casi no hay intensidad, <strong>I</strong></span><strong><sub>B </sub>≈ 0</strong><span>, el </span><span>transistor está en <strong>corte</strong></span><span>, y el motor <strong>no gira</strong>. La intensidad del colector </span><span>es cero (<strong>I<sub>C</sub> = 0</strong>): </span></p>
 <p><img src="../content/resources/transistor_motor_oscuridad_iec.svg" alt="El mismo circuito a oscuras: la LDR tiene mucha resistencia, IB = 0 e IC = 0, y el motor no gira." width="353" height="242" style="display: block; margin-left: auto; margin-right: auto;"><a class="ampliar-fig" href="../content/resources/transistor_motor_oscuridad_iec.svg" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a></p>
 </div>
 </div>
@@ -186,7 +186,7 @@
 <div class="section">
 <div class="layoutArea">
 <div class="column">
-<p><span>La LDR disminuye su resistencia, por lo que aumenta la intensidad de la base hasta que el transistor comienza a conducir corriente entre colector y emisor. Ahora el transistor </span><span>está en <strong>activa</strong></span><span>. Aparece intensidad por el colector y el motor empieza a girar.</span></p>
+<p><span>La LDR disminuye su resistencia, por lo que aumenta la intensidad de la base hasta que el transistor comienza a conducir corriente entre colector y emisor. Ahora el transistor </span><span>está en <strong>activa</strong></span><span>. Aparece intensidad por el colector y el motor empieza a girar.</span></p>
 <p><span><img src="../content/resources/transistor_motor_luz_iec.svg" alt="El mismo circuito con luz: la LDR conduce, entra IB por la base y pasa IC por el motor." width="335" height="243" style="display: block; margin-left: auto; margin-right: auto;"><a class="ampliar-fig" href="../content/resources/transistor_motor_luz_iec.svg" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a></span></p>
 <p><span>Si aumentamos más la luz, la resistencia de la LDR disminuye y la I<sub>B</sub> aumenta.&nbsp; Si disminuimos la luz, la resistencia aumenta y la I<sub>B</sub> disminuye. M</span><span>edimos la corriente de base y la corriente de colector en varios momentos y observamos lo siguiente:</span></p>
 <table border="1" style="height: 122px; width: 400px; margin-left: auto; margin-right: auto;" class="exe-table">
@@ -343,7 +343,7 @@
 <p>Cuando el transistor está en la zona de saturación:</p>
 <ol>
 <li>
-<p>La corriente de colector (<strong>I</strong><sub><strong>C</strong>)</sub> es <strong>máxima</strong> y está limitada principalmente por la resistencia de carga externa.</p>
+<p>La corriente de colector (<strong>I</strong><sub><strong>C</strong>)</sub> es <strong>máxima</strong> y está limitada principalmente por la resistencia de carga externa: es la <strong>corriente de colector de saturación</strong>, I<sub>C(sat)</sub>, que aprenderás a calcular en los ejercicios de esta página.</p>
 </li>
 <li>
 <p>La caída de voltaje entre el colector y el emisor (<strong>V<sub>CE</sub></strong>) es mínima, típicamente de unos <strong>0,2 voltios</strong>.</p>
@@ -369,7 +369,7 @@
 <p>Una de las aplicaciones más comunes de los transistores BJT es <strong>amplificar señales eléctricas.</strong>&nbsp;Para trabajar como amplificador, hay que diseñar el circuito de tal manera que <strong>el transistor funcione en todo momento en zona activa.</strong></p>
 <p>La corriente de colector I<sub>C</sub> será igual que la de base I<sub>B</sub>, pero multiplicada por la ganancia&nbsp;β del transistor.</p>
 <h3>Polarización del transistor</h3>
-<p>Si el transistor entra en saturación en algún momento, la señal se verá recortada y ya no será igual que la original, por lo que la amplificación tendrá errores. Si esto ocurre, por ejemplo, en un amplificador de audio, esas distorsiones se notan claramente en el sonido resultante, que pierde mucha calidad. Decimos que la señal está <strong>distorsionada</strong>. Igualmente, tampoco podemos permitir que el transistor entre en corte, pues dejará de amplificar y la señal de salida se hará cero cunque la corriente de base no sea cero.</p>
+<p>Si el transistor entra en saturación en algún momento, la señal se verá recortada y ya no será igual que la original, por lo que la amplificación tendrá errores. Si esto ocurre, por ejemplo, en un amplificador de audio, esas distorsiones se notan claramente en el sonido resultante, que pierde mucha calidad. Decimos que la señal está <strong>distorsionada</strong>. Igualmente, tampoco podemos permitir que el transistor entre en corte, pues dejará de amplificar y la señal de salida se hará cero aunque la corriente de base no sea cero.</p>
 <ul>
 <li>Cuando el transistor está en corte, su tensión colector-emisor (V<sub>CE</sub>) será prácticamente la de la fuente de alimentación del circuito (V<sub>CE</sub> = V<sub>CC</sub>).</li>
 <li>Cuando el transistor está en saturación, su tensión colector emisor es muy pequeña (del orden de 0,2 V), por lo que podemos considerar que VCE&nbsp;≈ 0.&nbsp;</li>
@@ -487,6 +487,7 @@
 <p><img src="../content/resources/sensor_luz_iec.svg" alt="Sensor de luz: LDR entre el positivo y la base, potenciómetro R3 de 10 kΩ entre la base y masa, LED con R1 = 220 Ω en el colector, pila de 5 V." width="290" height="420" style="display: block; margin-left: auto; margin-right: auto;"><a class="ampliar-fig" href="../content/resources/sensor_luz_iec.svg" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a></p>
 <h3>Funcionamiento</h3>
 <p>Cuando se ilumina lo suficiente la LDR, el LED se enciende. Si la LDR permanece a oscuras, el LED se apaga.</p>
+<p>La clave está en que la LDR y el potenciómetro están en serie entre el positivo y masa: forman un <strong>divisor de tensión</strong>, como los circuitos en serie de la unidad anterior. La tensión de la pila se reparte entre los dos en proporción a sus resistencias: el que tiene más resistencia se queda con más tensión. Por ejemplo, con 12 V y dos resistencias en serie de 2 kΩ y 4 kΩ, la de 2 kΩ tiene 4 V y la de 4 kΩ, 8 V. La base del transistor está en el punto de unión, así que su tensión es la que queda en el potenciómetro (la pequeña corriente de base apenas cambia el reparto).</p>
 <ul>
 <li>Cuando la LDR está a oscuras, su resistencia es alta y la tensión en la base es demasiado pequeña para que el transistor conduzca.</li>
 <li>Cuando la LDR se ilumina su resistencia va bajando y, por tanto, la tensión en la base del transistor va subiendo, hasta que llega un momento en que llega a unos 0,7 V y el transistor comienza a conducir, encendiéndose el LED.</li>
@@ -535,7 +536,7 @@
 <p>C2 comienza a cargarse vía R3 y, al alcanzar la tensión de 0,6 V, provocará nuevamente la conducción de TR1, la descarga de C1, el bloqueo de TR2 y el pase a <strong>nivel alto</strong> (tensión próxima a Vcc (+) de la salida Y).</p>
 <p>A partir de aquí la secuencia se repite indefinidamente, dependiendo los tiempos de conducción y bloqueo de cada transistor de los productos R2·C1 y R3·C2. Estos tiempos no son necesariamente iguales, por lo que pueden obtenerse distintos ciclos de trabajo actuando sobre los valores de dichos componentes.</p>
 <p>A los pocos segundos el circuito se pone en marcha (se rompe la presunta simetría), y vemos cómo los LEDs se encienden <strong>alternativamente</strong>. En ningún caso se permanece indefinidamente en un estado, es decir, los estados "decaen" por sí mismos, <strong>no son estables</strong>&nbsp;(por lo tanto son "astables")</p>
-<p>Es por esto que a este circuito se le llama<strong>&nbsp;multivibrador astable&nbsp;</strong>u <strong>oscilador</strong>, y es muy usado en electrónica, especialmente para generar&nbsp;señales PWM. En ese caso no se utilizan LEDs, que aquí están simplemente para que veamos cómo funciona el circuito cuando lo montemos con componentes reales.</p></div></div></section></div>
+<p>Es por esto que a este circuito se le llama<strong>&nbsp;multivibrador astable&nbsp;</strong>u <strong>oscilador</strong>, y es muy usado en electrónica, especialmente para generar&nbsp;señales PWM (modulación por ancho de pulso, la que viste para regular la velocidad del motor de CC). En ese caso no se utilizan LEDs, que aquí están simplemente para que veamos cómo funciona el circuito cuando lo montemos con componentes reales.</p></div></div></section></div>
 </div>
 </div>
 </article><article id="block-msszgrsx-w2a9wxssg" class="box">
@@ -632,6 +633,12 @@
 </ul>
 </dd>
 </dl>
+<p><strong>Corriente de colector de saturación.</strong> Para decidir la zona conviene calcular antes la <strong>corriente de colector de saturación</strong>, I<sub>C(sat)</sub>: la mayor corriente que deja pasar el circuito del colector, la que circularía con el transistor saturado (V<sub>CE</sub> = V<sub>CE(sat)</sub>). Sale de la 2.ª ley de Kirchhoff en la malla del colector: la tensión de la fuente, menos V<sub>CE(sat)</sub> y menos la de cualquier otro elemento de esa malla con una tensión fija (como un LED), queda en la resistencia de colector. Después se compara con β · I<sub>B</sub>:</p>
+<ul>
+<li>Si β · I<sub>B</sub> ≥ I<sub>C(sat)</sub>, el transistor está <strong>saturado</strong>: I<sub>C</sub> = I<sub>C(sat)</sub> y V<sub>CE</sub> = V<sub>CE(sat)</sub>.</li>
+<li>Si β · I<sub>B</sub> &lt; I<sub>C(sat)</sub>, está en <strong>zona activa</strong>: I<sub>C</sub> = β · I<sub>B</sub>, y V<sub>CE</sub> se despeja de la misma malla del colector.</li>
+</ul>
+<p>Al revés, para que el transistor se sature hace falta una corriente de base de al menos I<sub>B(mín)</sub> = I<sub>C(sat)</sub> / β. Si la base se alimenta con una tensión V a través de una resistencia R<sub>B</sub>, I<sub>B</sub> = (V − V<sub>BE</sub>) / R<sub>B</sub>: cuanto mayor es R<sub>B</sub>, menor es I<sub>B</sub>. Por eso hay una <strong>resistencia de base máxima</strong> que todavía garantiza la saturación, R<sub>B(máx)</sub> = (V − V<sub>BE</sub>) / I<sub>B(mín)</sub>; con una R<sub>B</sub> mayor, el transistor queda en zona activa. Por ejemplo, con una fuente de 15 V que alimenta la base y el colector, una resistencia de colector de 1,5 kΩ, β = 80, V<sub>BE</sub> = 0,7 V y V<sub>CE(sat)</sub> = 0,2 V: I<sub>C(sat)</sub> = (15 − 0,2) / 1500 = 9,87 mA; I<sub>B(mín)</sub> = 9,87 / 80 = 0,123 mA, y R<sub>B(máx)</sub> = (15 − 0,7) / 0,123 mA ≈ 116 kΩ.</p>
 <p>Con estas premisas, podremos realizar nuestros ejercicios. Haremos uno de ejemplo paso a paso:</p>
 <h2>Ejemplo resuelto</h2>
 <table border="1" style="width: 90%; border-style: none; margin-left: auto; margin-right: auto;">
@@ -672,7 +679,7 @@
 <ul>
 <li>Ahora el transistor conducirá, pero no sabemos a priori si estará en activa o en saturación. Tendremos que suponer uno de los dos estados y comprobar luego si estábamos en lo cierto o no.</li>
 <li>Como el problema nos da datos de tensiones de saturación del transistor, vamos a suponer que está en ese estado y ya conoceremos las tensiones de las uniones B-E y C-E. Sería así:</li>
-<li><img src="../content/resources/ejemplo_transistor_iec.svg" alt="Ejercicio: fuente de 30 V, R1 = 100 kΩ a la base, R2 = 2 kΩ al colector y un interruptor S1 entre base y masa; VBE = 0,7 V y VCE = 0,2 V marcados." width="355" height="441" style="display: block; margin-left: auto; margin-right: auto;"><a class="ampliar-fig" href="../content/resources/ejemplo_transistor_iec.svg" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a>Para calculas las tres corrientes del transistor vamos a usar tres ecuaciones de Kirchhoff:</li>
+<li><img src="../content/resources/ejemplo_transistor_iec.svg" alt="Ejercicio: fuente de 30 V, R1 = 100 kΩ a la base, R2 = 2 kΩ al colector y un interruptor S1 entre base y masa; VBE = 0,7 V y VCE = 0,2 V marcados." width="355" height="441" style="display: block; margin-left: auto; margin-right: auto;"><a class="ampliar-fig" href="../content/resources/ejemplo_transistor_iec.svg" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a>Para calcular las tres corrientes del transistor vamos a usar tres ecuaciones de las leyes de Kirchhoff (LK): la 1.ª LK es la ley de nudos, y la 2.ª LK, la de mallas:</li>
 </ul>
 <p style="padding-left: 60px;">1ª LK en el transistor:</p>
 <table border="0" style="width: 0%; margin-left: auto; margin-right: auto;">

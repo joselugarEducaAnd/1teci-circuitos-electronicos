@@ -60,7 +60,7 @@
 </button></header>
 <div class="box-content">
 <div id="idevice-msszgrsw-2aqrnkrqz" class="idevice_node udl-content" data-idevice-path="../idevices/udl-content/" data-idevice-type="udl-content">
-<style>.exe-content{--chrome:#a24a2f;--chrome-osc:#7f351f;--chrome-tinte:#faf0ed;--chrome-linea:#e8cdc4}</style><div class="exe-udlContent exe-udlContent-representation"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><p>Los condensadores son componentes capaces de <strong>almacenar pequeñas cantidades recuperables de energía eléctrica.</strong> Están construidos con dos placas metálicas paralelas, denominadas <strong>armaduras</strong>, separadas entre sí por un material aislante conocido como <strong>dieléctrico</strong>.</p>
+<style>.exe-content{--chrome:#a24a2f;--chrome-osc:#7f351f;--chrome-tinte:#faf0ed;--chrome-linea:#e8cdc4}</style><div class="exe-udlContent exe-udlContent-representation"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><p>Los condensadores son componentes capaces de <strong>almacenar pequeñas cantidades recuperables de energía eléctrica.</strong> Están construidos con dos placas metálicas paralelas, denominadas <strong>armaduras</strong>, separadas entre sí por un material aislante conocido como <strong>dieléctrico</strong>.</p>
 <p><img src="../content/resources/esquemaCondensador.png" alt="Esquema de un condensador: dos armaduras (placas) separadas por un dieléctrico, con un terminal en cada armadura." width="273" height="235" style="display: block; margin-left: auto; margin-right: auto;"></p>
 <p>El símbolo eléctrico del condensador representa precisamente esas dos placas paralelas:</p>
 <p><img src="../content/resources/simboloCondensador.png" alt="Símbolo del condensador: dos líneas paralelas con un terminal cada una." width="90" height="118" style="display: block; margin-left: auto; margin-right: auto;"></p>
@@ -115,9 +115,10 @@
 </tr>
 </tbody>
 </table>
+<p>Por ejemplo, un condensador de 100 µF conectado a una fuente de 12 V almacena una carga q = C · V = 100 · 10<sup>-6</sup> · 12 = 1,2 · 10<sup>-3</sup> C.</p>
 <p>La capacidad (C)&nbsp;depende de cómo está construido el condensador. En concreto, depende:</p>
 <ul>
-<li>Del tipo de material utilizado como <strong>dieléctrico</strong> (a <strong>mayor permitividad absoluta, ε</strong>, mayor capacidad)</li>
+<li>Del tipo de material utilizado como <strong>dieléctrico</strong> (la <strong>permitividad absoluta, ε</strong>, mide cuánto favorece ese aislante que se almacene carga: a mayor permitividad, mayor capacidad)</li>
 <li>Del área de las armaduras (a <strong>mayor área, A</strong>, mayor capacidad)</li>
 <li>De la distancia que separa las armaduras (a <strong>menor distancia, d,</strong> mayor capacidad)</li>
 </ul>
@@ -307,7 +308,7 @@
 <p>Este tipo de condensadores son muy utilizados por sus importantes&nbsp;<strong>ventajas</strong>:</p>
 <ul>
 <li>Puede adaptarse a circuitos de mayor frecuencia que un condensador cerámico debido a sus altos valores de capacidad.</li>
-<li>Son mejores que los supercondensadores en el manejo de la corriente de rizado, por lo que se usan siempre en rectificadores de corriente cotinua.</li>
+<li>Son mejores que los supercondensadores en el manejo de la corriente de rizado, por lo que se usan siempre en rectificadores de corriente continua.</li>
 <li>Son muy compactos para su alta capacidad, lo que ahorra mucho espacio en una placa, ahorrando costes directos.</li>
 </ul>
 <p>Los&nbsp;<strong>inconvenientes</strong> que tienen estos condensadores son, principalmente:</p>
@@ -328,8 +329,8 @@
 <div id="idevice-msszgrsw-9u4tmnzyx" class="idevice_node udl-content" data-idevice-path="../idevices/udl-content/" data-idevice-type="udl-content">
 <div class="exe-udlContent exe-udlContent-representation"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><p>Un condensador no se carga y se descarga instantáneamente, sino que los electrones requieren un tiempo para ir de una placa a otra a través del circuito exterior. El tiempo que tarde en cargarse o descargarse un condensador dependerá de los siguientes factores:</p>
 <ul>
-<li><strong>Capacidad del condensador (C):</strong> mientras <strong>mayor sea la capacidad</strong>, más cargas habrá que mover para cargar o descargar el condensador y, por lo tardo, se <strong>tardará más tiempo</strong>.</li>
-<li><strong>Resistencia del circuito exterior (R):</strong>&nbsp;mientras <strong>más resistencia</strong> tenga el circuito exterior, más trabajo le constará a las cargas moverse de una placa a la otra y, por lo tanto, el proceso <strong>durará más tiempo</strong>.</li>
+<li><strong>Capacidad del condensador (C):</strong> mientras <strong>mayor sea la capacidad</strong>, más cargas habrá que mover para cargar o descargar el condensador y, por lo tanto, se <strong>tardará más tiempo</strong>.</li>
+<li><strong>Resistencia del circuito exterior (R):</strong>&nbsp;mientras <strong>más resistencia</strong> tenga el circuito exterior, más trabajo le costará a las cargas moverse de una placa a la otra y, por lo tanto, el proceso <strong>durará más tiempo</strong>.</li>
 </ul>
 <p>De hecho, <strong>el producto R·C tiene dimensiones de tiempo</strong> y se conoce como <strong>constante de tiempo</strong> de carga (o descarga) del condensador. Se representa mediante la <strong>letra griega tau (τ)</strong>&nbsp;y se mide en <strong>segundos (s)</strong>. En efecto, <strong>un ohmio (Ω) multiplicado por un faradio (F) es igual a un segundo (s)</strong>.</p>
 <table border="1" style="width: 0%; border-style: none; margin-left: auto; margin-right: auto;">
@@ -372,6 +373,7 @@
 </tr>
 </tbody>
 </table>
+<p>En estas expresiones, t es el tiempo desde que empieza la carga o la descarga, y e es el número e (≈ 2,718; en la calculadora, la tecla e<sup>x</sup>). I<sub>0</sub> es la <strong>intensidad en el primer instante</strong>: al empezar la carga el condensador todavía no tiene tensión, así que toda la de la fuente queda en R<sub>1</sub> e I<sub>0</sub> = V<sub>cc</sub> / R<sub>1</sub>; al empezar la descarga, toda la tensión del condensador queda en R<sub>2</sub> e I<sub>0</sub> = V<sub>0</sub> / R<sub>2</sub> (el signo menos indica que la corriente va en sentido contrario al de la carga). Con el tiempo la intensidad cae a cero y la tensión se acerca a V<sub>cc</sub> en la carga y a 0 en la descarga. Por ejemplo, si un condensador de 330 µF se carga desde una fuente de 15 V a través de 10 kΩ, τ = 10 000 · 330 · 10<sup>-6</sup> = 3,3 s; la corriente empieza en I<sub>0</sub> = 15 / 10 000 = 1,5 mA y, a los 5 s, la tensión es V = 15 · (1 − e<sup>−5/3,3</sup>) = 15 · (1 − 0,220) = 11,7 V.</p>
 <p>Si nos centramos en la curva de carga del <strong>voltaje</strong> entre placas podemos ver que, cuando ha transcurrido un tiempo igual a la <strong>constante de tiempo del circuito de carga</strong> (tau), el valor del voltaje es el <a href="#tda1cbea7-1666-8666-f4b5-1ec4f2b529fb" id="linkda1cbea7-1666-8666-f4b5-1ec4f2b529fb" class="exe-tooltip definition-tt">63 % del máximo</a> (que sería el voltaje de la fuente con la que cargamos el condensador). Para que podamos considerar que el condensador está ya prácticamente cargado al 100 % tendrá que transcurrir un tiempo igual a <strong>5 constantes de tiempo</strong>. Ese será el <strong>tiempo de carga (t<sub>c</sub>) </strong>del condensador:</p>
 <table border="1" style="width: 0%; border-style: none; margin-left: auto; margin-right: auto;">
 <tbody>
