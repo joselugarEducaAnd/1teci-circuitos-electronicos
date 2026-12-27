@@ -56,60 +56,34 @@
 </button></header>
 <div class="box-content">
 <div id="idevice-msszgrsw-19oee5e2v" class="idevice_node udl-content" data-idevice-path="../idevices/udl-content/" data-idevice-type="udl-content">
-<style>.exe-content{--chrome:#a24a2f;--chrome-osc:#7f351f;--chrome-tinte:#faf0ed;--chrome-linea:#e8cdc4}</style><div class="exe-udlContent exe-udlContent-representation"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><p>Un <strong>transistor</strong> es un dispositivo electrónico <strong>semiconductor</strong> que cumple funciones de <strong>amplificación</strong>, <strong>conmutación</strong> o <strong>regulación</strong> de señales eléctricas. Es decir, puede funcionar como un amplificador o como un interruptor que podemos controlar con electricidad. Consiste en un pequeño trozo de material semiconductor con <strong>al menos tres terminales</strong> para la conexión a un circuito externo.</p>
-<p>La historia del transistor se remonta a la década de 1940, cuando un equipo de investigadores de los Laboratorios Bell, liderado por William Shockley, John Bardeen y Walter Brattain, desarrolló el primer transistor funcional en diciembre de 1947. Este dispositivo, hecho de germanio y con una configuración de punto de contacto, reemplazó las grandes y frágiles válvulas de vacío utilizadas en la época, que eran los componentes electrónicos que se utilizaban para <strong>amplificar</strong>, <strong>conmutar</strong>, o <strong>modificar</strong> una&nbsp;señal eléctrica.</p>
-<p>Este avance revolucionario permitió la <strong>miniaturización</strong> de los circuitos electrónicos y allanó el camino para el desarrollo de la electrónica moderna. En 1956, los investigadores Bell recibieron el Premio Nobel de Física por su invención del transistor.</p>
-<p>Posteriormente, la industria de semiconductores evolucionó rápidamente, llevando a la introducción de nuevos tipos de transistores, como los <strong>bipolares</strong> y los de <strong>efecto de campo</strong>, y dando lugar a la era de la electrónica digital y de consumo masivo de dispositivos electrónicos. Desde entonces, los transistores han sido fundamentales en el desarrollo de tecnologías como los ordenadores, los teléfonos móviles, los dispositivos médicos y muchos otros dispositivos electrónicos que forman parte de nuestra vida cotidiana.</p>
-<h1>Tipos de transistores</h1>
-<p>Existen varios tipos de transistores, cada uno con características y aplicaciones específicas. Estos son los principales tipos de transistores y sus usos:</p>
-<dl class="exe-dl">
-<dt>Transistores Bipolares (<strong>BJT</strong> - Bipolar Junction Transistor)</dt>
-<dd>
-<p>NPN (Negativo-Positivo-Negativo) y PNP (Positivo-Negativo-Positivo) son los dos tipos principales.<br>Se utilizan en aplicaciones de <strong>amplificación de señales</strong>, como en etapas de amplificación de audio y radiofrecuencia, además de en <strong>interruptores de baja potencia</strong>.</p>
-</dd>
-<dt>Transistores de Efecto de Campo (<strong>FET</strong> - Field Effect Transistor)</dt>
-<dd>
-<p>Los tipos más comunes son MOSFET (Transistor de Efecto de Campo de Metal-Óxido-Semiconductor) y JFET (Transistor de Efecto de Campo de Unión).<br>Se utilizan en aplicaciones de <strong>amplificación</strong> y <strong>conmutación</strong> de señales, así como en circuitos integrados digitales, tales como en <strong>memorias</strong> y <strong>microprocesadores.</strong></p>
-</dd>
-</dl>
-<dl class="exe-dl">
-<dd></dd>
-</dl>
-<dl class="exe-dl">
-<dt>Transistores de Unión Bipolar de Puerta Aislada (<strong>IGBT</strong> - Isolated Gate Bipolar Transistor):</dt>
-<dd>
-<p>Combina características de los transistores bipolares y de efecto de campo.<br>Se utilizan en aplicaciones de <strong>alta potencia</strong>, como en sistemas de control de motores, inversores de potencia y fuentes de alimentación conmutadas.</p>
-</dd>
-<dt>Transistores de alta movilidad de electrones (<strong>HEMT</strong> - High electron mobility transistor)</dt>
-<dd>
-<p>También conocidos como FET de&nbsp;Heteroestructura (HFET - Heterostructure FET).<br>Se utilizan en aplicaciones de <strong>alta frecuencia</strong>, como en dispositivos de comunicación de radiofrecuencia y en amplificadores de microondas.</p>
-</dd>
-</dl>
-<p>En este curso nos vamos a centrar en el estudio de los <strong>transistores de unión bipolar</strong>.</p></div></div></section></div>
+<style>.exe-content{--chrome:#a24a2f;--chrome-osc:#7f351f;--chrome-tinte:#faf0ed;--chrome-linea:#e8cdc4}</style><div class="exe-udlContent exe-udlContent-representation"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><p>Con un pulsador enciendes un motor con el dedo. ¿Y si quieres que se encienda solo cuando hay luz? Para eso sirve un <strong>transistor</strong>: es un interruptor que no se acciona con el dedo, sino con una corriente muy pequeña. Además puede quedarse a medias, y entonces sirve para <strong>amplificar</strong>, es decir, para convertir una señal pequeña en otra igual pero más grande.</p>
+<p>Está hecho con los mismos semiconductores que el diodo. El diodo tiene dos zonas, una P y una N; el transistor tiene tres.</p>
+<p>En esta página harás tres cosas, en este orden:</p>
+<ol>
+<li><strong>Aprender cómo funciona el transistor NPN</strong> y calcular si está apagado, a medias o encendido del todo. Lo practicas con un ejemplo resuelto, la relación de ejercicios y el test.</li>
+<li><strong>Prepararlo para amplificar.</strong> Aprenderás a elegir sus resistencias (la polarización) y a juntar dos transistores para conseguir mucha más ganancia (el par Darlington).</li>
+<li><strong>Usarlo en dos circuitos</strong>, una alarma y un sensor de luz. Primero los simulas y después los montas: es la TAREA 5, y cuenta para la nota.</li>
+</ol>
+<p>Al final, en «Para ampliar», tienes la historia del transistor, otros tipos y otros circuitos.</p></div></div></section></div>
 </div>
 </div>
 </article><article id="block-msszgrsw-yivzrpm3i" class="box">
 <header class="box-head no-icon">
-<h1 class="box-title">El transistor BJT</h1>
+<h1 class="box-title">El transistor NPN y sus terminales</h1>
 <button class="box-toggle box-toggle-on" title="Toggle content">
 <span>Toggle content</span>
 </button></header>
 <div class="box-content">
 <div id="idevice-msszgrsw-sz912vauh" class="idevice_node udl-content" data-idevice-path="../idevices/udl-content/" data-idevice-type="udl-content">
-<div class="exe-udlContent exe-udlContent-representation"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><p>Un transistor de unión bipolar (BJT) está formado por <strong>dos&nbsp;uniones PN&nbsp;en un solo cristal semiconductor</strong>, separados por una región muy estrecha. De esta manera quedan formadas tres regiones:</p>
+<div class="exe-udlContent exe-udlContent-representation"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><p>El transistor que vas a usar es el <strong>transistor bipolar</strong>, o <strong>BJT</strong> (del inglés <em>Bipolar Junction Transistor</em>). Por dentro es un cristal de silicio con tres zonas, una a continuación de otra. Cada zona está unida a una patilla, o terminal, que se llama igual que ella:</p>
 <ul>
-<li><strong>Emisor, </strong>que se diferencia de las otras dos por estar fuertemente&nbsp;dopada, comportándose como un metal. Su nombre se debe a que esta terminal funciona como&nbsp;emisor&nbsp;de portadores de carga.</li>
-<li><strong>Base,</strong> la intermedia, muy estrecha, que separa el emisor del colector.</li>
-<li><strong>Colector, </strong>de extensión mucho mayor.</li>
+<li><strong>Emisor (E):</strong> es la zona con más impurezas. De ella salen las cargas que se mueven por el transistor.</li>
+<li><strong>Base (B):</strong> está en medio y es muy estrecha. Es la que manda: una corriente pequeña en la base controla la corriente grande que pasa entre las otras dos.</li>
+<li><strong>Colector (C):</strong> es la zona más grande. Recoge las cargas que salen del emisor.</li>
 </ul>
-<p>Según el <strong>tipo de dopado</strong> de cada región, podemos tener dos clases de transistores BJT:</p>
-<ul>
-<li><strong>PNP:</strong> emisor tipo P, base tipo N, colector tipo P</li>
-<li><strong>NPN:</strong>&nbsp;emisor tipo N, base tipo P, colector tipo N</li>
-</ul>
-<p>Cada región del semiconductor está conectada a un terminal, denominado igual que ella: <strong>emisor (E)</strong>, <strong>base (B)</strong> o <strong>colector (C).&nbsp;</strong>En esta imagen puedes ver la estructura que tendría un <strong>BJT de tipo NPN</strong>:</p>
+<p>Esta es la estructura de un transistor <strong>NPN</strong>: el emisor y el colector son de tipo N y la base, de tipo P.</p>
 <p><img src="../content/resources/Npn_BJT_cross_section.png" alt="Corte de un transistor NPN: zonas n (emisor), p (base) y n (colector) con sus terminales E, B y C." width="455" height="188" style="display: block; margin-left: auto; margin-right: auto;"></p>
-<p>Los <strong>símbolos</strong> de los dos tipos de transistores BJT son los siguientes:</p>
+<p>También existe al revés, el <strong>PNP</strong>, con el emisor y el colector de tipo P y la base de tipo N. En los esquemas se distinguen por la flecha:</p>
 <table style="width: 400px; margin-left: auto; margin-right: auto;">
 <tbody>
 <tr>
@@ -122,641 +96,278 @@
 </tr>
 </tbody>
 </table>
-<p>Como puedes ver, es sencillo identificar los tres terminales simplemente viendo los símbolos:</p>
+<p>Para reconocer los tres terminales en el símbolo:</p>
 <ul>
-<li><strong>Base: </strong>es el terminal central.</li>
-<li><strong>Emisor: </strong>es el terminal que tiene una flecha.
-<ul>
-<li>Si la flecha apunta hacia la base, es PNP.</li>
-<li>Si la flecha apunta hacia fuera del emisor, es NPN.</li>
+<li>La <strong>base</strong> es el terminal del centro.</li>
+<li>El <strong>emisor</strong> es el que lleva la flecha. Si la flecha apunta hacia fuera, el transistor es NPN; si apunta hacia la base, es PNP.</li>
+<li>El <strong>colector</strong> es el que queda, sin flecha.</li>
 </ul>
-</li>
-<li><strong>Colector: </strong>es el tercer terminal que queda, sin flecha.</li>
-</ul>
-<p>En este vídeo tienes una explicación muy buena de cómo funcionan estos tipos de transistores y del aspecto que tienen físicamente:</p>
-<p style="text-align: center;"><iframe title="Vídeo: cómo funciona un transistor" width="560" height="314" src="https://www.youtube.com/embed/zh7PeHAZRLY" referrerpolicy="strict-origin-when-cross-origin"></iframe></p>
-<p>Aunque los dos tipos de transistores de unión funcionan bajo el mismo principio y lo único que los diferencia son los sentidos de los voltajes y corrientes, para no complicar las cosas <strong>nos vamos a centrar en uno solo de ellos: el transistor NPN.</strong></p></div></div></section></div>
+<p>Los dos tipos funcionan igual, pero con las tensiones y las corrientes en sentido contrario. A partir de aquí trabajarás solo con el <strong>NPN</strong>.</p>
+<p>En este vídeo puedes ver cómo funcionan y qué aspecto tienen:</p>
+<p style="text-align: center;"><iframe title="Vídeo: cómo funciona un transistor" width="560" height="314" src="https://www.youtube.com/embed/zh7PeHAZRLY" referrerpolicy="strict-origin-when-cross-origin"></iframe></p></div></div></section></div>
 </div>
 </div>
 </article><article id="block-msszgrsw-t7ux6e98c" class="box">
 <header class="box-head no-icon">
-<h1 class="box-title">El transistor de unión NPN</h1>
+<h1 class="box-title">Cómo funciona: del pulsador a la luz</h1>
 <button class="box-toggle box-toggle-on" title="Toggle content">
 <span>Toggle content</span>
 </button></header>
 <div class="box-content">
 <div id="idevice-msszgrsw-3f07cvybc" class="idevice_node udl-content" data-idevice-path="../idevices/udl-content/" data-idevice-type="udl-content">
-<div class="exe-udlContent exe-udlContent-representation"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><p>En el transistor BJT de tipo NPN las corrientes que pueden circular por sus terminales llevan el siguiente sentido (recuerda que siempre utilizamos el criterio de sentido convencional de la corriente):</p>
-<p><img src="../content/resources/BJT_symbol_NPN-Corrientes.svg.png" alt="Símbolo del transistor NPN con sus corrientes: IB entra por la base, IC entra por el colector e IE sale por el emisor." width="200" height="235" style="display: block; margin-left: auto; margin-right: auto;">Como se puede ver, siempre se cumple que:</p>
-<table border="1" style="width: 0%; border-style: none; margin-left: auto; margin-right: auto;">
-<tbody>
-<tr>
-<td style="width: 100%; background-color: #ffe3c2; border-color: #db6600; border-style: solid; border-radius: 8px; -moz-border-radius: 8px; -webkit-border-radius: 8px; box-shadow: 5px 5px 5px gray; padding: 5px;">\[I_{C}+I_{B}=I_{E}\]</td>
-</tr>
-</tbody>
-</table>
-<p>En la práctica,&nbsp;I<sub>C</sub>&nbsp;≈ I<sub>E</sub>, ya que I<sub>B</sub> es muy pequeña en comparación con ambas.</p>
-<p>En un transistor <strong>la corriente principal es la que circula entre el colector y el emisor (I<sub>C</sub>&nbsp;≈ I<sub>E</sub>)</strong>, activando el dispositivo de salida conectado al circuito. Para que esto suceda <strong>es necesario que circule una corriente a través de la base del transistor (I<sub>B</sub>)</strong>, si esto no ocurre, el transistor no permitirá el paso de corriente entre el colector y el emisor y por lo tanto el circuito no funcionará.</p>
-<p>En el siguiente montaje en 3D puedes ver lo que ocurre dentro del transistor. Sube poco a poco la tensión de la pila de la base (V<sub>BB</sub>) y observa cómo una corriente de base pequeña controla la corriente de colector, mucho mayor, que enciende la lámpara:</p>
+<div class="exe-udlContent exe-udlContent-representation"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><h3>Las tres corrientes</h3>
+<p>Recuerda que siempre dibujamos el sentido convencional de la corriente, contrario al de los electrones. En un NPN los electrones van del emisor al colector; por eso la corriente entra por el colector y por la base, y sale por el emisor:</p>
+<p><img src="../content/resources/BJT_symbol_NPN-Corrientes.svg.png" alt="Símbolo del transistor NPN con sus corrientes: IB entra por la base, IC entra por el colector e IE sale por el emisor." width="200" height="235" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p>Por el emisor sale todo lo que ha entrado:</p>
+<div class="marco-formula"><p class="formula-bloque">\[I_{E}=I_{C}+I_{B}\]</p></div>
+<p>La corriente de la base, I<sub>B</sub>, es muy pequeña comparada con las otras dos. Por eso, en la práctica, I<sub>C</sub> ≈ I<sub>E</sub>.</p>
+<p>La corriente grande, la que hace funcionar el motor o la lámpara, es la que va <strong>del colector al emisor</strong>. Pero solo pasa <strong>si entra corriente por la base</strong>. Si por la base no entra nada, el transistor no deja pasar nada.</p>
+<p>En este montaje en 3D puedes ver lo que ocurre dentro del transistor. Sube poco a poco la tensión de la pila de la base (V<sub>BB</sub>) y fíjate en cómo una corriente de base pequeña controla la corriente de colector, mucho mayor, que enciende la lámpara:</p>
 <iframe class="sda07-sim3d" src="../content/resources/sim_transistor_npn.html" title="Transistor NPN en 3D: la corriente de base controla la corriente de colector que enciende una lámpara" width="100%" height="640" loading="lazy" style="display: block; width: 100%; max-width: 980px; margin: 1rem auto .4rem; border: 0; border-radius: 12px; background: #ffffff;"></iframe>
 <p style="text-align: center; font-size: .92em;"><a href="../content/resources/sim_transistor_npn.html" target="_blank" rel="noopener">Abrir a pantalla completa</a></p>
-<p>Para comprender mejor el funcionamiento del transistor vamos a analizar el siguiente circuito:</p>
-<p><img src="../content/resources/transistor_motor_pulsador_iec.svg" alt="El transistor como interruptor: al cerrar el pulsador entra corriente de base IB por la resistencia y pasa la corriente de colector IC por el motor M." width="335" height="243" style="display: block; margin-left: auto; margin-right: auto;"><a class="ampliar-fig" href="../content/resources/transistor_motor_pulsador_iec.svg" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a>Tenemos una pila que alimenta un circuito con un motor, un transistor, una resistencia y un pulsador. Queremos que la corriente pase por el motor, es decir, que haya intensidad en el colector (I<sub>C</sub>), y tenemos dos posibilidades, que el pulsador esté accionado o no:</p>
+<h3>Un motor con pulsador</h3>
+<p>En este circuito hay una pila, un motor, un transistor, una resistencia y un pulsador. El motor está en el colector y el pulsador, en la base:</p>
+<p><img src="../content/resources/transistor_motor_pulsador_iec.svg" alt="El transistor como interruptor: al cerrar el pulsador entra corriente de base IB por la resistencia y pasa la corriente de colector IC por el motor M." width="335" height="243" style="display: block; margin-left: auto; margin-right: auto;"><a class="ampliar-fig" href="../content/resources/transistor_motor_pulsador_iec.svg" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a></p>
 <ul>
-<li>No accionamos el pulsador: como por la base no entra corriente, no es posible que la corriente pase del colector al emisor, y por lo tanto el motor no gira. En este caso se dice que el transistor está en <strong>corte</strong>.</li>
-<li>Accionamos el pulsador: ahora entra corriente por la base (I<sub>B</sub>) que hará que el transistor permita el paso de corriente del colector al emisor, y por lo tanto que el motor gire, se dice que el transistor está en <strong>activa</strong>.</li>
+<li><strong>Sin pulsar:</strong> no entra corriente por la base, así que no pasa corriente del colector al emisor. El motor está parado. Se dice que el transistor está en <strong>corte</strong>.</li>
+<li><strong>Pulsando:</strong> entra corriente por la base, el transistor deja pasar la corriente del colector al emisor y el motor gira. Se dice que el transistor <strong>conduce</strong>.</li>
 </ul>
-<p>Con este sencillo circuito podemos entender el funcionamiento básico del transistor, aunque no es muy útil, ya que si ponemos el pulsador en serie con el motor el efecto sería exactamente el mismo, realmente el transistor no nos aporta nada útil.</p>
-<p>Hacemos ahora un pequeño cambio, eliminamos el pulsador y la resistencia, y colocamos una LDR (resistencia que cambia su valor óhmico con la luz). Cuando la LDR recibe luz su resistencia disminuye, y cuando la LDR está en oscuridad su resistencia aumenta.</p>
-<p><img src="../content/resources/transistor_motor_ldr_iec.svg" alt="Circuito con una LDR en la base del transistor que gobierna un motor M." width="313" height="243" style="display: block; margin-left: auto; margin-right: auto;"><a class="ampliar-fig" href="../content/resources/transistor_motor_ldr_iec.svg" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a>Si montamos físicamente este circuito y lo analizamos, encontramos los siguientes casos:</p>
-<div class="exe-fx exe-accordion">
-<h2>Con oscuridad</h2>
-<div class="page" title="Page 19">
-<div class="section">
-<div class="layoutArea">
-<div class="column">
-<p><span>La LDR ofrece una <strong>gran resistencia</strong>, por lo que por la base casi no hay intensidad, <strong>I</strong></span><strong><sub>B </sub>≈ 0</strong><span>, el </span><span>transistor está en <strong>corte</strong></span><span>, y el motor <strong>no gira</strong>. La intensidad del colector </span><span>es cero (<strong>I<sub>C</sub> = 0</strong>): </span></p>
+<p>Así el transistor todavía no aporta nada: pasaría lo mismo si el pulsador estuviera junto al motor. Lo interesante empieza al cambiar el pulsador por algo que no necesite un dedo.</p>
+<h3>Un motor que se enciende con la luz</h3>
+<p>Ahora, en lugar del pulsador y la resistencia, hay una LDR. Recuerda que la LDR es una resistencia que cambia con la luz: con luz, su resistencia baja; a oscuras, sube.</p>
+<p><img src="../content/resources/transistor_motor_ldr_iec.svg" alt="Circuito con una LDR en la base del transistor que gobierna un motor M." width="313" height="243" style="display: block; margin-left: auto; margin-right: auto;"><a class="ampliar-fig" href="../content/resources/transistor_motor_ldr_iec.svg" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a></p>
+<p><strong>A oscuras.</strong> La LDR tiene mucha resistencia y por la base casi no entra corriente (I<sub>B</sub> ≈ 0). El transistor está en <strong>corte</strong>, por el colector no pasa nada (I<sub>C</sub> = 0) y el motor no gira:</p>
 <p><img src="../content/resources/transistor_motor_oscuridad_iec.svg" alt="El mismo circuito a oscuras: la LDR tiene mucha resistencia, IB = 0 e IC = 0, y el motor no gira." width="353" height="242" style="display: block; margin-left: auto; margin-right: auto;"><a class="ampliar-fig" href="../content/resources/transistor_motor_oscuridad_iec.svg" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a></p>
-</div>
-</div>
-</div>
-</div>
-<h2>Con luz</h2>
-<div class="page" title="Page 20">
-<div class="section">
-<div class="layoutArea">
-<div class="column">
-<p><span>La LDR disminuye su resistencia, por lo que aumenta la intensidad de la base hasta que el transistor comienza a conducir corriente entre colector y emisor. Ahora el transistor </span><span>está en <strong>activa</strong></span><span>. Aparece intensidad por el colector y el motor empieza a girar.</span></p>
-<p><span><img src="../content/resources/transistor_motor_luz_iec.svg" alt="El mismo circuito con luz: la LDR conduce, entra IB por la base y pasa IC por el motor." width="335" height="243" style="display: block; margin-left: auto; margin-right: auto;"><a class="ampliar-fig" href="../content/resources/transistor_motor_luz_iec.svg" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a></span></p>
-<p><span>Si aumentamos más la luz, la resistencia de la LDR disminuye y la I<sub>B</sub> aumenta.&nbsp; Si disminuimos la luz, la resistencia aumenta y la I<sub>B</sub> disminuye. M</span><span>edimos la corriente de base y la corriente de colector en varios momentos y observamos lo siguiente:</span></p>
-<table border="1" style="height: 122px; width: 400px; margin-left: auto; margin-right: auto;" class="exe-table">
+<p><strong>Con luz.</strong> La resistencia de la LDR baja, entra corriente por la base y el transistor empieza a conducir. El motor gira:</p>
+<p><img src="../content/resources/transistor_motor_luz_iec.svg" alt="El mismo circuito con luz: la LDR conduce, entra IB por la base y pasa IC por el motor." width="335" height="243" style="display: block; margin-left: auto; margin-right: auto;"><a class="ampliar-fig" href="../content/resources/transistor_motor_luz_iec.svg" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a></p>
+<p>Si vas aumentando la luz y mides las dos corrientes, encuentras esto: con I<sub>B</sub> = 2 mA pasan I<sub>C</sub> = 400 mA; con 3 mA pasan 600 mA, y con 4 mA, 800 mA. La corriente de colector es siempre <strong>200 veces</strong> la de base. Ese número se llama <strong>ganancia en corriente</strong> del transistor y se escribe con la letra griega <strong>beta (β)</strong>; en las hojas de características del fabricante aparece también como <strong>h<sub>FE</sub></strong>. Cada modelo de transistor tiene la suya.</p>
+<div class="marco-formula"><p class="formula-bloque">\[\beta = \frac{I_{C}}{I_{B}}\]</p></div>
+<p>Cuando el transistor trabaja así, con I<sub>C</sub> proporcional a I<sub>B</sub>, se dice que está en <strong>zona activa</strong>.</p>
+<p><strong>Con mucha más luz.</strong> Si I<sub>B</sub> sigue subiendo, esperas que I<sub>C</sub> suba también. Pero llega un momento en que I<sub>C</sub> se queda fija, en este circuito en 850 mA, por mucho que aumente I<sub>B</sub>. El circuito ya no puede dar más corriente y la fórmula de β deja de cumplirse. Se dice que el transistor está en <strong>saturación</strong>.</p>
+<p>Esta tabla reúne todas las medidas. Cada fila es un nivel de luz, de menos a más; fíjate en qué hacen I<sub>B</sub> e I<sub>C</sub> al pasar de un color a otro:</p>
+<table border="1" style="width: 90%; margin-left: auto; margin-right: auto;" class="exe-table">
 <thead>
-<tr style="height: 27px;">
-<td style="width: 153.409px; height: 27px;"><strong>&nbsp;NIVEL DE LUZ</strong></td>
-<td style="width: 125.341px; height: 27px;"><strong>Valor de IB</strong></td>
-<td style="width: 120.341px; height: 27px;"><strong>Valor de IC</strong></td>
+<tr>
+<th style="text-align: center;">NIVEL DE LUZ</th>
+<th style="text-align: center;">I<sub>B</sub></th>
+<th style="text-align: center;">MOTOR</th>
+<th style="text-align: center;">I<sub>C</sub></th>
+<th style="text-align: center;">ESTADO DEL TRANSISTOR</th>
 </tr>
 </thead>
 <tbody>
-<tr style="height: 27px;">
-<td style="width: 153.409px; height: 27px;">BAJO</td>
-<td style="width: 125.341px; height: 27px;">2 mA</td>
-<td style="width: 120.341px; height: 27px;">400 mA</td>
+<tr>
+<td>0 %</td>
+<td>0 mA</td>
+<td style="text-align: center;">PARADO</td>
+<td>0 mA</td>
+<td style="text-align: center; background-color: #c62839;"><span style="color: #ffffff;">CORTE</span></td>
 </tr>
-<tr style="height: 41px;">
-<td style="width: 153.409px; height: 41px;">MEDIO</td>
-<td style="width: 125.341px; height: 41px;">3 mA</td>
-<td style="width: 120.341px; height: 41px;">600 mA</td>
+<tr>
+<td>5 %</td>
+<td>≈ 0 mA</td>
+<td style="text-align: center;">PARADO</td>
+<td>0 mA</td>
+<td style="text-align: center; background-color: #c62839;"><span style="color: #ffffff;">CORTE</span></td>
 </tr>
-<tr style="height: 27px;">
-<td style="width: 153.409px; height: 27px;">ALTO</td>
-<td style="width: 125.341px; height: 27px;">4 mA</td>
-<td style="width: 120.341px; height: 27px;">800 mA</td>
+<tr>
+<td>20 %</td>
+<td>2 mA</td>
+<td style="text-align: center;">GIRA DESPACIO</td>
+<td>400 mA</td>
+<td style="text-align: center; background-color: #fce90f;">ACTIVA</td>
+</tr>
+<tr>
+<td>30 %</td>
+<td>3 mA</td>
+<td style="text-align: center;">AUMENTA VELOCIDAD</td>
+<td>600 mA</td>
+<td style="text-align: center; background-color: #fce90f;">ACTIVA</td>
+</tr>
+<tr>
+<td>40 %</td>
+<td>4 mA</td>
+<td style="text-align: center;">AUMENTA VELOCIDAD</td>
+<td>800 mA</td>
+<td style="text-align: center; background-color: #fce90f;">ACTIVA</td>
+</tr>
+<tr>
+<td>50 %</td>
+<td>5 mA</td>
+<td style="text-align: center;">VELOCIDAD MÁXIMA</td>
+<td>850 mA</td>
+<td style="text-align: center; background-color: #2e7d32;"><span style="color: #ffffff;">SATURACIÓN</span></td>
+</tr>
+<tr>
+<td>60 %</td>
+<td>6 mA</td>
+<td style="text-align: center;">VELOCIDAD MÁXIMA</td>
+<td>850 mA</td>
+<td style="text-align: center; background-color: #2e7d32;"><span style="color: #ffffff;">SATURACIÓN</span></td>
+</tr>
+<tr>
+<td>70 %</td>
+<td>7 mA</td>
+<td style="text-align: center;">VELOCIDAD MÁXIMA</td>
+<td>850 mA</td>
+<td style="text-align: center; background-color: #2e7d32;"><span style="color: #ffffff;">SATURACIÓN</span></td>
 </tr>
 </tbody>
 </table>
-<p>Como ves, el valor de <strong>I<sub>C</sub> siempre es proporcional al de I<sub>B</sub></strong>. La constante de proporcionalidad se denomina <strong>ganancia en corriente del transistor</strong> y se designa mediante la letra griega <strong>beta (β)</strong>, o bien mediante <strong>h<sub>FE</sub></strong>.</p>
-<p>La ganancia de corriente para un transistor BJT en <strong>zona de trabajo activa</strong> es, por lo tanto:</p>
-<table border="1" style="width: 0%; border-style: none; margin-left: auto; margin-right: auto;">
-<tbody>
-<tr>
-<td style="width: 100%; background-color: #ffe3c2; border-color: #db6600; border-style: solid; border-radius: 8px; -moz-border-radius: 8px; -webkit-border-radius: 8px; box-shadow: 5px 5px 5px gray; padding: 5px;">\[\beta = \frac{I_{C}}{I_{B}}\]</td>
-</tr>
-</tbody>
-</table>
-<p>En este ejemplo, el transistor tiene una&nbsp;β = 200, pero hay otros transistores con otros valores de ganancia. En la hoja de características del fabricante se encuentra la ganancia de cada transistor, entre otras muchas propiedades.</p>
-</div>
-</div>
-</div>
-</div>
-<h2>Con mucha más luz</h2>
-<p>Si seguimos aumentando el nivel de luminosidad, la corriente de base sigue aumentando. Como ya hemos visto que la corriente de colector es proporcional a ella <strong>(I<sub>C</sub> = β·I<sub>B</sub>)</strong>, podemos esperar que siga aumentando IC. Sin embargo, llega un momento en que, por más que aumentemos I<sub>B</sub> ya no aumenta I<sub>C</sub>.</p>
-<p>Imagina que, por ejemplo, el valor de I<sub>C</sub> se queda en 850 mA por más que siga aumentando I<sub>B</sub>. El transistor no puede proporcionar más corriente de colector y ya no se cumple la fórmula anterior. Decimos que el transistor ha entrado en <strong>saturación</strong>.</p>
-</div>
-<p>Podemos resumir en una tabla el funcionamiento observado y los valores medidos en el circuito para diversos estados de funcionamiento:</p>
-<table border="1" style="width: 69.5187%; margin-left: auto; margin-right: auto;" class="exe-table">
-<tbody>
-<tr>
-<td style="width: 11.96%; text-align: center;"><strong>NIVEL DE LUZ</strong></td>
-<td style="width: 14.02%; text-align: center;"><strong>I<sub>B</sub></strong></td>
-<td style="width: 28.9204%; text-align: center;"><strong>MOTOR</strong></td>
-<td style="width: 15.2866%; text-align: center;"><strong>I<sub>C</sub></strong></td>
-<td style="width: 6.28699%; text-align: center;"><strong>ESTADO DEL TRANSISTOR</strong></td>
-</tr>
-<tr>
-<td style="width: 11.96%;">0 %</td>
-<td style="width: 14.02%;">0 mA</td>
-<td style="width: 28.9204%; text-align: center;">PARADO</td>
-<td style="width: 15.2866%;">0 mA</td>
-<td style="width: 6.28699%; text-align: center; background-color: #fa2d3e;"><span style="color: #ffffff;">CORTE</span></td>
-</tr>
-<tr>
-<td style="width: 11.96%;">5 %</td>
-<td style="width: 14.02%;">1 mA</td>
-<td style="width: 28.9204%; text-align: center;">PARADO</td>
-<td style="width: 15.2866%;">0 mA</td>
-<td style="width: 6.28699%; text-align: center; background-color: #fa2d3e;"><span style="color: #ffffff;">CORTE</span></td>
-</tr>
-<tr>
-<td style="width: 11.96%;">20 %</td>
-<td style="width: 14.02%;">2 mA</td>
-<td style="width: 28.9204%; text-align: center;">GIRA DESPACIO</td>
-<td style="width: 15.2866%;">400 mA</td>
-<td style="width: 6.28699%; text-align: center; background-color: #fce90f;">ACTIVA</td>
-</tr>
-<tr>
-<td style="width: 11.96%;">30 %</td>
-<td style="width: 14.02%;">3 mA</td>
-<td style="width: 28.9204%; text-align: center;">AUMENTA VELOCIDAD</td>
-<td style="width: 15.2866%;">600 mA</td>
-<td style="width: 6.28699%; text-align: center; background-color: #fce90f;">ACTIVA</td>
-</tr>
-<tr>
-<td style="width: 11.96%;">40 %</td>
-<td style="width: 14.02%;">4 mA</td>
-<td style="width: 28.9204%; text-align: center;">AUMENTA VELOCIDAD</td>
-<td style="width: 15.2866%;">800 mA</td>
-<td style="width: 6.28699%; text-align: center; background-color: #fce90f;">ACTIVA</td>
-</tr>
-<tr>
-<td style="width: 11.96%;">50 %</td>
-<td style="width: 14.02%;">5 mA</td>
-<td style="width: 28.9204%; text-align: center;">VELOCIDAD MÁXIMA</td>
-<td style="width: 15.2866%;">850 mA</td>
-<td style="width: 6.28699%; text-align: center; background-color: #14c90e;"><span style="color: #ffffff;">SATURACIÓN</span></td>
-</tr>
-<tr>
-<td style="width: 11.96%;">60 %</td>
-<td style="width: 14.02%;">6 mA</td>
-<td style="width: 28.9204%; text-align: center;">VELOCIDAD MÁXIMA</td>
-<td style="width: 15.2866%;">850 mA</td>
-<td style="width: 6.28699%; text-align: center; background-color: #14c90e;"><span style="color: #ffffff;">SATURACIÓN</span></td>
-</tr>
-<tr>
-<td style="width: 11.96%;">70 %</td>
-<td style="width: 14.02%;">7 mA</td>
-<td style="width: 28.9204%; text-align: center;">VELOCIDAD MÁXIMA</td>
-<td style="width: 15.2866%;">850 mA</td>
-<td style="width: 6.28699%; text-align: center; background-color: #14c90e;"><span style="color: #ffffff;">SATURACIÓN</span></td>
-</tr>
-</tbody>
-</table></div></div></section></div>
+<p>En la segunda fila ya hay algo de luz, pero el motor no gira. Con muy poca luz, la tensión en la base no llega a 0,7 V y todavía no entra corriente: el transistor sigue en corte.</p></div></div></section></div>
 </div>
 </div>
 </article><article id="block-msszgrsw-db7k6zp89" class="box">
 <header class="box-head no-icon">
-<h1 class="box-title">Zonas de trabajo de un transistor</h1>
+<h1 class="box-title">Las tres zonas de trabajo</h1>
 <button class="box-toggle box-toggle-on" title="Toggle content">
 <span>Toggle content</span>
 </button></header>
 <div class="box-content">
 <div id="idevice-msszgrsw-hx9rmm3yp" class="idevice_node udl-content" data-idevice-path="../idevices/udl-content/" data-idevice-type="udl-content">
-<div class="exe-udlContent exe-udlContent-representation"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><p>Como hemos visto, existen tres zonas posibles de trabajo de un transistor:</p>
-<div class="exe-fx exe-tabs">
-<h2>Zona de CORTE</h2>
-<p><span>La zona de corte es el estado en el que el transistor BJT no está conduciendo corriente entre su colector y su emisor. En este estado, el transistor está "apagado" y actúa como un circuito abierto entre estos dos terminales. Esto significa que no hay flujo de corriente a través del transistor, y el dispositivo tiene una alta resistencia entre el colector y el emisor.</span></p>
-<p>La zona de corte se alcanza cuando la tensión aplicada entre la base y el emisor (V<sub>BE</sub>) es menor que el umbral necesario para que el transistor comience a conducir. En un BJT de tipo NPN, esto significa que <strong>la tensión entre base y emisor no llega a la tensión de conducción, unos 0,7 V (V<sub>BE</sub> < 0,7 V).</strong></p>
-<p>Cuando el transistor está en la zona de corte:</p>
-<ol>
-<li>No hay corriente de colector-emisor significativa, lo que significa que el transistor no está conduciendo (<strong>I<sub>C</sub> = I<sub>E</sub> = 0</strong>)</li>
-<li>La corriente de base (I<sub>B</sub>) es muy baja, ya que no hay flujo de corriente importante a través de la unión base-emisor <strong>(I<sub>B</sub> ≈ 0)</strong>.</li>
-<li>La resistencia entre colector y emisor es muy alta, por lo que la tensión entre colector y emisor (<strong>V<sub>CE</sub></strong>) puede ser de bastantes voltios y la establecerá el circuito externo.</li>
-</ol>
-<h2>Zona ACTIVA</h2>
-<p><span>La zona activa es el estado típico de funcionamiento de un transistor BJT cuando se utiliza como <strong>amplificador</strong> lineal de señales. En este estado, el transistor controla la corriente de colector en función de la corriente de base, lo que permite la amplificación de señales.</span></p>
-<p>Hay corriente en la base y en el colector <strong>siendo ambas proporcionales</strong>.<span style="font-size: 1.05em;">&nbsp;Se cumple la fórmula&nbsp;<strong>I<sub>C</sub> = β·I<sub>B</sub></strong></span>.</p>
-<p>Cuando el transistor está en zona activa:</p>
-<ol>
-<li>
-<p><strong>La corriente de la base controla la corriente del colector:</strong> la corriente que fluye entre el colector y el emisor está controlada por la corriente que fluye entre la base y el emisor. La corriente de base es la corriente que controla la cantidad de corriente que fluye a través del transistor, y la relación&nbsp;<span style="font-size: 1.05em;"><strong>I<sub>C</sub> = β·I<sub>B</sub></strong></span> es fundamental para la operación del transistor como amplificador.</p>
-</li>
-<li>
-<p><strong>Ganancia de corriente controlada: </strong>En la zona activa, el transistor BJT puede amplificar señales eléctricas. La amplificación de señal se logra mediante la relación entre la corriente de colector y la corriente de base, conocida como ganancia de corriente (β). Por ejemplo, si la ganancia de corriente de un transistor es 100, significa que un pequeño cambio en la corriente de base produce un cambio 100 veces mayor en la corriente de colector.</p>
-</li>
-<li>
-<p><strong>La tensión base-emisor (V<sub>BE)</sub> es mayor que el umbral de conducción: </strong>En la zona activa, la tensión aplicada entre la base y el emisor (V<sub>BE</sub>) es mayor que el umbral necesario para que el transistor comience a conducir. Para un transistor BJT de tipo NPN, esto generalmente es al menos aproximadamente <strong>0.7 voltios</strong>.</p>
-</li>
-</ol>
-<h2>Zona de SATURACIÓN</h2>
-<p><span>En este estado, el transistor está completamente encendido y permite un <strong>flujo máximo de corriente</strong> entre su colector y su emisor.</span></p>
-<p>Para que un transistor BJT entre en la zona de saturación, la tensión aplicada entre la base y el emisor (V<sub>BE</sub>) debe ser suficientemente alta para que el transistor conduzca completamente, y la tensión entre el colector y el emisor (V<sub>CE</sub>) debe ser lo más baja posible. En la práctica, esto significa que la corriente de base (I<sub>B</sub>) debe ser lo suficientemente alta para "saturar" la unión base-emisor y permitir que la corriente fluya libremente del colector al emisor.</p>
-<p>Cuando el transistor está en la zona de saturación:</p>
-<ol>
-<li>
-<p>La corriente de colector (<strong>I</strong><sub><strong>C</strong>)</sub> es <strong>máxima</strong> y está limitada principalmente por la resistencia de carga externa: es la <strong>corriente de colector de saturación</strong>, I<sub>C(sat)</sub>, que aprenderás a calcular en los ejercicios de esta página.</p>
-</li>
-<li>
-<p>La caída de voltaje entre el colector y el emisor (<strong>V<sub>CE</sub></strong>) es mínima, típicamente de unos <strong>0,2 voltios</strong>.</p>
-</li>
-<li>
-<p>La corriente de base (I<sub>B</sub>) es lo suficientemente alta como para "saturar" la unión base-emisor, lo que permite un flujo máximo de corriente entre el colector y el emisor.</p>
-</li>
-</ol>
-</div></div></div></section></div>
+<div class="exe-udlContent exe-udlContent-representation"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><p>Corte, activa y saturación son las tres <strong>zonas de trabajo</strong> del transistor. Para entenderlas, imagina una tubería grande que va del colector al emisor y que está cerrada por una compuerta. A su lado llega una tubería pequeña, la base. Lo que entra por la base empuja una paleta, y la paleta abre la compuerta.</p>
+<p>El dibujo usa los valores de la tabla anterior. Mira en cada caso cuánto se abre la compuerta y qué suma sale por el emisor:</p>
+<figure style="max-width: 760px; margin: 1.4em auto;"><img src="../content/resources/transistor_zonas_compuerta.svg" alt="Cuatro estados de una compuerta que abre la corriente de base. Corte: sin IB, cerrada. Activa: IB = 2 mA la abre en parte, IC = 400 mA, IE = 402 mA. Saturación: IB = 5 mA, abierta del todo, IC = 850 mA, IE = 855 mA. Con IB = 7 mA, IC sigue en 850 mA e IE = 857 mA." width="760" height="825" style="display: block; margin-left: auto; margin-right: auto;"><a class="ampliar-fig" href="../content/resources/transistor_zonas_compuerta.svg" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a><figcaption>El transistor como una compuerta: la abre la corriente de la base. Elaboración propia.</figcaption></figure>
+<p>La tabla siguiente resume las tres zonas. Cada fila es una zona y cada columna responde a una pregunta. V<sub>BE</sub> es la tensión entre la base y el emisor, y V<sub>CE</sub>, la tensión entre el colector y el emisor. La usarás para decidir en qué zona está un transistor:</p>
+<table border="1" style="width: 100%;" class="exe-table">
+<thead>
+<tr>
+<th>Zona</th>
+<th>¿Entra corriente por la base?</th>
+<th>¿Cuánta pasa por el colector?</th>
+<th>¿Cuánto vale V<sub>CE</sub>?</th>
+<th>¿A qué se parece?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Corte</strong></td>
+<td>No. V<sub>BE</sub> no llega a 0,7 V.</td>
+<td>Ninguna: I<sub>C</sub> = 0.</td>
+<td>Lo que ponga el circuito; en los circuitos de esta página, la tensión de la fuente.</td>
+<td>Compuerta cerrada: un interruptor abierto.</td>
+</tr>
+<tr>
+<td><strong>Activa</strong></td>
+<td>Sí. V<sub>BE</sub> ≈ 0,7 V.</td>
+<td>β veces la de la base: I<sub>C</sub> = β · I<sub>B</sub>.</td>
+<td>Un valor intermedio, entre 0,2 V y la tensión de la fuente.</td>
+<td>Compuerta a medio abrir: un grifo a medias.</td>
+</tr>
+<tr>
+<td><strong>Saturación</strong></td>
+<td>Sí, de sobra. V<sub>BE</sub> ≈ 0,7 V.</td>
+<td>La máxima que permite el circuito, menor que β · I<sub>B</sub>.</td>
+<td>Casi nada: unos 0,2 V.</td>
+<td>Compuerta abierta del todo: un interruptor cerrado.</td>
+</tr>
+</tbody>
+</table>
+<p>«Saturado» quiere decir que ya deja pasar todo lo que el circuito puede dar: aunque metas más corriente en la base, por el colector no pasa más.</p></div></div></section></div>
 </div>
 </div>
 </article><article id="block-msszgrsw-j4ams4nze" class="box">
 <header class="box-head no-icon">
-<h1 class="box-title">Aplicaciones básicas del transistor</h1>
+<h1 class="box-title">Para qué se usa: interruptor y amplificador</h1>
 <button class="box-toggle box-toggle-on" title="Toggle content">
 <span>Toggle content</span>
 </button></header>
 <div class="box-content">
 <div id="idevice-msszgrsw-tnyt8rajr" class="idevice_node udl-content" data-idevice-path="../idevices/udl-content/" data-idevice-type="udl-content">
-<div class="exe-udlContent exe-udlContent-representation"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><p><span style="font-size: 1.05em;">Teniendo en cuenta las tres zonas de funcionamiento, el transistor puede utilizarse para dos finalidades muy distintas:</span></p>
-<div class="exe-fx exe-tabs">
-<h2>Uso como AMPLIFICADOR</h2>
-<p>Una de las aplicaciones más comunes de los transistores BJT es <strong>amplificar señales eléctricas.</strong>&nbsp;Para trabajar como amplificador, hay que diseñar el circuito de tal manera que <strong>el transistor funcione en todo momento en zona activa.</strong></p>
-<p>La corriente de colector I<sub>C</sub> será igual que la de base I<sub>B</sub>, pero multiplicada por la ganancia&nbsp;β del transistor.</p>
-<h3>Polarización del transistor</h3>
-<p>Si el transistor entra en saturación en algún momento, la señal se verá recortada y ya no será igual que la original, por lo que la amplificación tendrá errores. Si esto ocurre, por ejemplo, en un amplificador de audio, esas distorsiones se notan claramente en el sonido resultante, que pierde mucha calidad. Decimos que la señal está <strong>distorsionada</strong>. Igualmente, tampoco podemos permitir que el transistor entre en corte, pues dejará de amplificar y la señal de salida se hará cero aunque la corriente de base no sea cero.</p>
-<ul>
-<li>Cuando el transistor está en corte, su tensión colector-emisor (V<sub>CE</sub>) será prácticamente la de la fuente de alimentación del circuito (V<sub>CE</sub> = V<sub>CC</sub>).</li>
-<li>Cuando el transistor está en saturación, su tensión colector emisor es muy pequeña (del orden de 0,2 V), por lo que podemos considerar que VCE&nbsp;≈ 0.&nbsp;</li>
-</ul>
-<p>Por lo tanto, para evitar que el transistor entre en corte o en saturación, se emplean unas resistencias externas que se calculan para que la VCE esté lo más alejada posible de los dos valores extremos, es decir, para que V<sub>CE</sub>&nbsp;≈ V/2. Existen diferentes circuitos de polarización:</p>
-<dl class="exe-dl">
-<dt>Polarización fija</dt>
-<dd>
-<p>Se utilizan solo dos resistencias, una en la base (RB) y otra en el colector (RC). Es el circuito más simple, pero es muy inestable y suele dar problemas con la temperatura.</p>
-<p><img src="../content/resources/polariz01_iec.svg" alt="Polarización fija: resistencia de base RB y de colector RC con el transistor Q1 entre VCC y GND." width="209" height="324" style="display: block; margin-left: auto; margin-right: auto;"><a class="ampliar-fig" href="../content/resources/polariz01_iec.svg" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a></p>
-</dd>
-<dt>Polarización por realimentación del emisor</dt>
-<dd>
-<p>Para mejorar la estabilidad del circuito anterior, se puede añadir una resistencia en el emisor (RE). Así, si por alguna razón la corriente aumenta demasiado, la tensión en el emisor aumentará (por la caída de tensión en RE), por lo que VBE será menor y la corriente en la unión base-emisor disminuirá, disminuyendo la corriente del transistor y evitando la saturación.</p>
-<p><img src="../content/resources/polariz02_iec.svg" alt="Polarización por realimentación del emisor: RB, RC y una resistencia de emisor RE." width="209" height="410" style="display: block; margin-left: auto; margin-right: auto;"><a class="ampliar-fig" href="../content/resources/polariz02_iec.svg" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a></p>
-</dd>
-<dt>Polarización por realimentación del colector</dt>
-<dd>
-<p>Análogamente, podemos realimenta la tensión en el colector si conectamos la resistencia de base directamente al terminal de colector. Si la corriente de colector aumenta, la tensión del colector disminuye (por la caída en la resistencia RC) y, por tanto, la corriente de base también disminuirá, corrigiéndose ese aumento de I<sub>C</sub>.</p>
-<p><img src="../content/resources/polariz03_iec.svg" alt="Polarización por realimentación del colector: RB va del colector a la base de Q2; RC al positivo." width="209" height="331" style="display: block; margin-left: auto; margin-right: auto;"><a class="ampliar-fig" href="../content/resources/polariz03_iec.svg" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a></p>
-</dd>
-<dt>Polarización universal</dt>
-<dd>
-<p>Es el circuito más estable. Un divisor de tensión formado por R1 y R2 fija la tensión de la base, y la resistencia de emisor RE realimenta el circuito como en la polarización por realimentación del emisor: si la corriente aumenta, sube la tensión del emisor, disminuye V<sub>BE</sub> y la corriente se corrige.</p>
-<p><img src="../content/resources/polariz04_iec.svg" alt="Polarización universal: divisor de tensión R1-R2 en la base, RC en el colector y RE en el emisor." width="160" height="381" style="display: block; margin-left: auto; margin-right: auto;"><a class="ampliar-fig" href="../content/resources/polariz04_iec.svg" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a></p>
-</dd>
-</dl>
-<h3>Configuración de la entrada y la salida</h3>
-<p>Existen tres posibles configuraciones para conectar un transistor como amplificador: base común, emisor común y colector común:</p>
-<dl class="exe-dl">
-<dt>Base común</dt>
-<dd>
-<p>La señal de entrada se aplica entre el emisor y la base, mientras que la de salida se obtiene entre el colector y la base (la base aparece en las dos, por eso se llama "base común").</p>
-<p><img src="../content/resources/amp_base_comun_iec.svg" alt="Amplificador en base común: la entrada se aplica entre emisor y base y la salida se toma entre colector y base." width="324" height="387" style="display: block; margin-left: auto; margin-right: auto;"><a class="ampliar-fig" href="../content/resources/amp_base_comun_iec.svg" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a></p>
-<p>En esta configuración observamos lo siguiente:</p>
-<p>&nbsp; - <strong>Prácticamente no obtenemos amplificación de corriente:</strong> como la corriente de entrada es I<sub>E</sub> y la de salida es I<sub>C</sub>, y sabemos que, en un transistor, I<sub>E</sub>&nbsp;≈ I<sub>C</sub>, no tenemos ganancia en corriente de la señal.</p>
-<p>&nbsp; - <strong>Sí tenemos amplificación de la tensión</strong>, puesto que V<sub>BE</sub> es pequeño (del orden de 0,7 V), mientras que V<sub>CB</sub> puede ser bastante elevada.</p>
-<p>&nbsp; - Este montaje tiene un elevado <strong>ancho de banda,</strong> lo que significa que es capaz de amplificar señales tanto de bajas como de altas frecuencias. Esto los hace especialmente indicados como amplificadores de la señal de cualquier <strong>antena</strong>.</p>
-</dd>
-<dt>Emisor común</dt>
-<dd>
-<p>La señal de entrada se aplica entre la base y el emisor, mientras que la de salida se obtiene entre el colector y el emisor.&nbsp;</p>
-<p><img src="../content/resources/amp_emisor_comun_iec.svg" alt="Amplificador en emisor común: la entrada se aplica entre base y emisor y la salida se toma entre colector y emisor." width="433" height="387" style="display: block; margin-left: auto; margin-right: auto;"><a class="ampliar-fig" href="../content/resources/amp_emisor_comun_iec.svg" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a></p>
-<p>En este caso, observamos que:</p>
-<p>&nbsp; - <strong>Tenemos amplificación de corriente: </strong>al ser la entrada I<sub>B</sub> y la salida I<sub>C</sub>, amplificamos la señal con la ganancia en corriente del transistor (β = I<sub>C</sub>/I<sub>B</sub>)</p>
-<p>&nbsp; - <strong>También tenemos amplificación en tensión,</strong> pues la entrada es V<sub>BE</sub>, que es pequeña (unos 0,7 V) y la salida es V<sub>CE</sub> que puede ser de varios voltios.</p>
-<p>&nbsp; - El <strong>ancho de banda es menor</strong> que en la configuración de base común, por lo que se utilizan para amplificar frecuencias más concretas.</p>
-</dd>
-<dt>Colector común</dt>
-<dd>
-<p>La señal de entrada se aplica entre la base y el colector, mientras que la de salida se obtiene entre el colector y el emisor.&nbsp;</p>
-<p><img src="../content/resources/amp_colector_comun_iec.svg" alt="Amplificador en colector común: la entrada se aplica en la base y la salida se toma en el emisor." width="397" height="387" style="display: block; margin-left: auto; margin-right: auto;"><a class="ampliar-fig" href="../content/resources/amp_colector_comun_iec.svg" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a></p>
-<p>En este caso, observamos que:</p>
-<p>&nbsp; - <strong>Tenemos amplificación de corriente: </strong>al ser la entrada I<sub>B</sub> y la salida I<sub>E</sub>, amplificamos la señal prácticamente con la ganancia en corriente del transistor (β = I<sub>C</sub>/I<sub>B</sub> ≈ I<sub>E</sub>/I<sub>B</sub>)</p>
-<p>&nbsp; - <strong>No tenemos amplificación en tensión,</strong> pues la entrada es V<sub>CB&nbsp;</sub>y la salida es V<sub>CE</sub>&nbsp;. La diferencia entre estas dos tensiones es V<sub>BE</sub>, que es muy pequeña (0,6-0,7 V), por lo que son prácticamente iguales y no hay amplificación.</p>
-</dd>
-</dl>
-<p>La configuración más común para utilizar un BJT como amplificador es la configuración de <strong>emisor común.</strong> En esta configuración, tenemos amplificación tanto de corriente como de tensión. La base está polarizada positivamente con respecto al emisor, de modo que <strong>la corriente de base controla la corriente de colector</strong>. Aquí tienes un ejemplo de circuito amplificador en emisor común, con polarización universal:</p>
-<p><iframe src="https://www.falstad.com/circuit/circuitjs.html?lang=es&amp;whiteBackground=true&amp;conventionalCurrent=true&amp;editable=false&amp;ctz=CQAgjCAMB0l3BWcA2aYDMZIA5nrzgEzYCcIyk4SC6ICApgLRhgBQA7iIQCyXfYh0+EPyisATl14iBPSoRxRwWeBKnzFcwQkJKVcVgBd1XRUOSmBlCIwTRuYbtwDsJBAjAl0kEoTBIYCjBXL2QnIQQBFRAAE3oAMwBDAFcAG0MOE3QdQWFs3UhWAHMsnK10bG4lQoAlE1FHKtFKPg1qqGgENXMZXItPAvB4Qskewh4+7UH9VgBjEwUoiktq2GHuEk2t7Z3+zrdvQhpkf2wfZ1oYODY6sGXF5V0H6xAzjoDVrvmegZE78F8q2GkA2OzBW36VxIrkg6A22COyAQJAsV0gbAA8n9+oDuGEAYMRtiCcTCM5psDCiUHBYyboaYIQdVWAB7IbkKqtEhWaDII4dYbQpF8j66LCCVngXT4rlRFprOBChAi8DgVhAA" title="Simulación: transistor NPN como amplificador de una señal alterna" width="100%" height="560" loading="lazy" style="border: 1px solid #c9d4de; max-width: 900px;"></iframe><br><a href="https://www.falstad.com/circuit/circuitjs.html?lang=es&amp;whiteBackground=true&amp;conventionalCurrent=true&amp;editable=false&amp;ctz=CQAgjCAMB0l3BWcA2aYDMZIA5nrzgEzYCcIyk4SC6ICApgLRhgBQA7iIQCyXfYh0+EPyisATl14iBPSoRxRwWeBKnzFcwQkJKVcVgBd1XRUOSmBlCIwTRuYbtwDsJBAjAl0kEoTBIYCjBXL2QnIQQBFRAAE3oAMwBDAFcAG0MOE3QdQWFs3UhWAHMsnK10bG4lQoAlE1FHKtFKPg1qqGgENXMZXItPAvB4Qskewh4+7UH9VgBjEwUoiktq2GHuEk2t7Z3+zrdvQhpkf2wfZ1oYODY6sGXF5V0H6xAzjoDVrvmegZE78F8q2GkA2OzBW36VxIrkg6A22COyAQJAsV0gbAA8n9+oDuGEAYMRtiCcTCM5psDCiUHBYyboaYIQdVWAB7IbkKqtEhWaDII4dYbQpF8j66LCCVngXT4rlRFprOBChAi8DgVhAA" target="_blank" rel="noopener">Abrir la simulación en una pestaña nueva</a><br><br></p>
-<p><span style="font-size: 1.05em;">La fuente da un voltaje máximo de 0,5 V, mientras que a la carga llegan casi 5 V.</span></p>
-<h3><span style="font-size: 1.05em;">Aplicaciones</span></h3>
-<p><span style="font-size: 1.05em;">Se utilizan en etapas de amplificación de baja, media o alta potencia en una variedad de dispositivos, como amplificadores de audio, amplificadores de radiofrecuencia (RF), amplificadores de señal débil en instrumentación, entre otros.</span></p>
-<h2>Uso como INTERRUPTOR</h2>
-<p>Los transistores BJT también se utilizan para conmutar circuitos. En este caso, el transistor actúa como un interruptor electrónico que puede estar en uno de dos estados:</p>
-<ul>
-<li>Encendido (el transistor estará en saturación)</li>
-<li>Apagado (el transistor estará en corte).</li>
-</ul>
-<p>En este caso hay que diseñar el circuito para que el transistor funcione todo el tiempo o bien en <strong>corte</strong> (para interrumpir totalmente la corriente) o bien en <strong>saturación</strong> (para permitir el máximo paso de corriente posible), nunca en activa.</p>
-<p>La configuración más común para utilizar un BJT como interruptor es la configuración de <strong>emisor común</strong>. En esta configuración, el BJT se coloca entre la carga (el componente o dispositivo que se controla) y la tierra o el suministro de voltaje. La señal de control (que puede ser una señal digital o analógica) se aplica entre la base y el emisor. Aquí tienes un circuito de ejemplo, en el que la señal de control la simulamos con un interruptor manual:</p>
+<div class="exe-udlContent exe-udlContent-representation"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><p>Con esas tres zonas, el transistor se puede usar de dos maneras.</p>
+<h3>Como interruptor</h3>
+<p>El transistor solo está <strong>apagado (corte)</strong> o <strong>encendido del todo (saturación)</strong>, nunca a medias. Una señal pequeña en la base enciende o apaga algo que necesita mucha más corriente: un LED, un motor o un relé. Así lo usarás en la alarma de la TAREA 5. También funcionan así los chips de un ordenador, con millones de transistores que se encienden y se apagan.</p>
+<p>En esta simulación, la señal de la base se da con un interruptor. Haz clic sobre él y mira qué ocurre en el colector:</p>
 <p><iframe src="https://www.falstad.com/circuit/circuitjs.html?lang=es&amp;whiteBackground=true&amp;conventionalCurrent=true&amp;editable=false&amp;ctz=CQAgjCAMB0l3BWcMBMcUHYMGZIA4UA2ATmIxAUgoqoQFMBaMMAKADdwAWTkbBFLjzxURITrSiSYCFgHdBIYSBQJCikSwAuy1TrXZCePZIgNO0DMOx8EnA2EiFDUaCjDEndyBkgIHhTgJkKgATOgAzAEMAVwAbTRYAJ2MlFTUwDDUqB3gWAGdjDLU042yQKNi8ujkUqgMjJUgk3mcleuVxSVwm+XbMAXa+AR6WoyGFcaagA" title="Simulación: transistor NPN como interruptor accionado desde la base" width="100%" height="560" loading="lazy" style="border: 1px solid #c9d4de; max-width: 900px;"></iframe><br><a href="https://www.falstad.com/circuit/circuitjs.html?lang=es&amp;whiteBackground=true&amp;conventionalCurrent=true&amp;editable=false&amp;ctz=CQAgjCAMB0l3BWcMBMcUHYMGZIA4UA2ATmIxAUgoqoQFMBaMMAKADdwAWTkbBFLjzxURITrSiSYCFgHdBIYSBQJCikSwAuy1TrXZCePZIgNO0DMOx8EnA2EiFDUaCjDEndyBkgIHhTgJkKgATOgAzAEMAVwAbTRYAJ2MlFTUwDDUqB3gWAGdjDLU042yQKNi8ujkUqgMjJUgk3mcleuVxSVwm+XbMAXa+AR6WoyGFcaagA" target="_blank" rel="noopener">Abrir la simulación en una pestaña nueva</a></p>
-<p>Se usan en aplicaciones como interruptores electrónicos en circuitos digitales (la base de los ordenadores y la informática), controladores de motores, relés electrónicos, etc.</p>
-</div></div></div></section></div>
-</div>
-</div>
-</article><article id="block-msszgrsx-u3pjw3fzk" class="box">
-<header class="box-head no-icon">
-<h1 class="box-title">Ejemplos de circuitos con transistores</h1>
-<button class="box-toggle box-toggle-on" title="Toggle content">
-<span>Toggle content</span>
-</button></header>
-<div class="box-content">
-<div id="idevice-msszgrsx-u9vzewpnd" class="idevice_node udl-content" data-idevice-path="../idevices/udl-content/" data-idevice-type="udl-content">
-<div class="exe-udlContent exe-udlContent-representation"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><p>Vamos a ver algunos ejemplos de uso de transistores BJT en circuitos, lo que nos ayudará a entender mejor su funcionamiento. Después simularás dos de ellos y los montarás en la protoboard (TAREA 5).</p></div></div></section><section class="exe-udlContent-block js-hidden"><header class="exe-udlContent-header"><h2>Alarma por desconexión</h2></header><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><div class="exe-fx exe-accordion">
-<h2>Montaje 1: alarma visual con LED</h2>
-<p>El esquema del circuito es el siguiente:</p>
-<p><img src="../content/resources/alarma_led_iec.svg" alt="Alarma por desconexión con LED: R2 = 6,8 kΩ a la base, R1 = 220 Ω y LED en el colector, transistor Q1, pila de 6 V y un cable entre A y B que une base y emisor." width="339" height="392" style="display: block; margin-left: auto; margin-right: auto;"><a class="ampliar-fig" href="../content/resources/alarma_led_iec.svg" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a></p>
-<h3>Funcionamiento</h3>
-<p>Entre los puntos A y B hay un cable que puede soltarse fácilmente. Cuando se corta el cable se dispara la alarma y se enciende el led.&nbsp;</p>
-<ul>
-<li>Mientras tenemos conectado el cable entre los puntos A y B, la unión base-emisor está cortocircuitada y, por lo tanto, no conduce corriente (V<sub>BE</sub> = 0). La intensidad de base I<sub>B</sub> = 0 y el transistor se comporta como un i<strong>nterruptor abierto</strong>.</li>
-<li>Cuando cortamos el cable, la base deja de estar a 0 V y la V<sub>BE</sub><span style="font-size: 1.05em;"> puede aumentar sin problemas hasta los 0,6-0,7 V aproximadamente que se necesita para que la unión base-emisor conduzca y entre intensidad por la base. El transistor se satura y se comporta como un </span><strong>interruptor cerrado</strong><span style="font-size: 1.05em;">, con lo que el led se enciende.</span></li>
-</ul>
-<p>Las resistencias se emplean para proteger al led (R1) y para limitar la corriente de base y proteger al transistor (R2).</p>
-<h2>Montaje 2: alarma acústica con zumbador</h2>
-<p>Si queremos modificar el circuito para que la alarma sea acústica, podemos usar un zumbador. El problema es que puede que el zumbador necesite una corriente muy alta para funcionar y el transistor no sea capaz de proporcionar tanta corriente.</p>
-<p>En casos como este, podemos utilizar un <strong>relé</strong>&nbsp;, que puede activarse con una corriente típica del transistor para abrir o cerrar otro circuito por el que circule mucha más corriente para la carga que la demande.</p>
-<p>El montaje quedaría así:</p>
-<p><img src="../content/resources/alarma_rele_iec.svg" alt="Alarma por desconexión acústica: el transistor Q3 activa un relé K1 con un diodo D1 de protección, y el contacto del relé alimenta un zumbador; R1 = 6,8 kΩ, 6 V y cable A-B." width="447" height="492" style="display: block; margin-left: auto; margin-right: auto;"><a class="ampliar-fig" href="../content/resources/alarma_rele_iec.svg" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a></p>
-<p>Funcionamiento</p>
-<p>Cuando se corta el cable entre A y B se dispara la alarma y suena el zumbador.</p>
-<p>El circuito es análogo al del montaje 1, con los siguientes cambios:</p>
-<ul>
-<li>El LED y su resistencia de protección se han sustituido por un <strong>relé</strong> y un <strong>diodo</strong> D1. La función del diodo D1 es proteger al transistor de una posible sobretensión al desactivarse el relé. Cuando se corta la corriente de una bobina puede aparecer una tensión bastante mayor que la de la fuente del circuito (en este caso 6 V). En ese caso el diodo D1 se polariza directamente y conduce la posible corriente hacia arriba, manteniendo el colector del transistor a una tensión controlada. Si en vez de un relé hubiéramos puesto un motor, también tendríamos que haber puesto un diodo de protección.</li>
-<li>Se ha añadido un zumbador en el circuito del contacto del relé. Cuando el relé está en reposo (tal y como está dibujado su símbolo), el zumbador está apagado. Cuando el relé conmuta, llega corriente al zumbador y suena.</li>
-</ul>
-<p>Por lo tanto, el funcionamiento es igual al caso anterior:</p>
-<ul>
-<li>Cuando el cable está intacto, el transistor está en corte y no pasa corriente por el relé, por lo que el zumbador no suena.</li>
-<li>Cuando el cable se rompe el transistor entra en saturación, la corriente de colector pasa por el relé y hace que conmute su contacto, permitiendo el paso de corriente a través del zumbador, haciéndolo sonar.</li>
-</ul>
-</div></div></div></section><section class="exe-udlContent-block js-hidden"><header class="exe-udlContent-header"><h2>Sensor de luz</h2></header><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><div class="exe-fx exe-accordion">
-<h2>Montaje 1: sensor de luminosidad</h2>
-<p>El circuito será el siguiente:</p>
-<p><img src="../content/resources/sensor_luz_iec.svg" alt="Sensor de luz: LDR entre el positivo y la base, potenciómetro R3 de 10 kΩ entre la base y masa, LED con R1 = 220 Ω en el colector, pila de 5 V." width="290" height="420" style="display: block; margin-left: auto; margin-right: auto;"><a class="ampliar-fig" href="../content/resources/sensor_luz_iec.svg" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a></p>
-<h3>Funcionamiento</h3>
-<p>Cuando se ilumina lo suficiente la LDR, el LED se enciende. Si la LDR permanece a oscuras, el LED se apaga.</p>
-<p>La clave está en que la LDR y el potenciómetro están en serie entre el positivo y masa: forman un <strong>divisor de tensión</strong>, como los circuitos en serie de la unidad anterior. La tensión de la pila se reparte entre los dos en proporción a sus resistencias: el que tiene más resistencia se queda con más tensión. Por ejemplo, con 12 V y dos resistencias en serie de 2 kΩ y 4 kΩ, la de 2 kΩ tiene 4 V y la de 4 kΩ, 8 V. La base del transistor está en el punto de unión, así que su tensión es la que queda en el potenciómetro (la pequeña corriente de base apenas cambia el reparto).</p>
-<ul>
-<li>Cuando la LDR está a oscuras, su resistencia es alta y la tensión en la base es demasiado pequeña para que el transistor conduzca.</li>
-<li>Cuando la LDR se ilumina su resistencia va bajando y, por tanto, la tensión en la base del transistor va subiendo, hasta que llega un momento en que llega a unos 0,7 V y el transistor comienza a conducir, encendiéndose el LED.</li>
-<li>El transistor comenzará a conducir en activa, por lo que la IC será proporcional a la IB. Así, a medida que la LDR se ilumine más, su resistencia bajará y la corriente por la base aumentará, brillando más el LED. Esto ocurrirá hasta que el transistor sature, momento en que el LED ya tendrá su brillo máximo y no aumentará por más que aumentemos la luz sobre la LDR.</li>
-<li>El potenciómetro lo podremos regular para que el LED se ilumine con más o menos luz sobre la LDR. Nos sirve para ajustar la sensibilidad de nuestro circuito (mientras más resistencia tenga, menos luz necesitaremos para que el transistor conduzca).</li>
-</ul>
-<h2>Montaje 2: sensor de oscuridad</h2>
-<p>Si modificamos el circuito anterior y intercambiamos la LDR y el potenciómetro (el potenciómetro queda entre el positivo y la base, y la LDR entre la base y masa), el circuito ahora funcionará al revés:</p>
-<p><img src="../content/resources/sensor_oscuridad_iec.svg" alt="Sensor de oscuridad: el potenciómetro R3 de 10 kΩ arriba y la LDR entre la base y masa; LED con R1 = 220 Ω en el colector, pila de 5 V." width="290" height="420" style="display: block; margin-left: auto; margin-right: auto;"><a class="ampliar-fig" href="../content/resources/sensor_oscuridad_iec.svg" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a></p>
-<ul>
-<li>Cuando la LDR está a oscuras, su resistencia es alta y la tensión en la base del transistor es suficiente para que entre en conducción y se encienda el LED.</li>
-<li>Cuando vamos iluminando la LDR su resistencia va disminuyendo, con lo que cada vez se va más corriente a través de ella y entra menos a la base del transistor. El LED cada vez ilumina menos. Cuando la corriente de base sea demasiado pequeña, el transistor se cortará y el LED se apagará del todo.</li>
-</ul>
-</div></div></div></section><section class="exe-udlContent-block js-hidden"><header class="exe-udlContent-header"><h2>Sensor táctil con par Darlington</h2></header><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><p>En este caso solo veremos un montaje, que es el de la siguiente figura:</p>
-<p><img src="../content/resources/darlington_tactil_iec.svg" alt="Sensor táctil con par Darlington: A unido al positivo y B a la base del primer transistor; dos transistores NPN en cascada, LED con R1 de 220 Ω, condensador C1 de 10 nF entre la base y masa, y pila de 5 V." width="480" height="392" style="display: block; margin-left: auto; margin-right: auto;"><a class="ampliar-fig" href="../content/resources/darlington_tactil_iec.svg" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a></p>
-<h3>Funcionamiento</h3>
-<p>Al tocar con el dedo entre los puntos A y B, el LED se ilumina. Al quitar el dedo, el LED se apaga.</p>
-<ul>
-<li>Cuando no tocamos nada, la base del primer transistor está aislada, por lo que el transistor está cortado. Si el primer transistor está cortado, el segundo también lo estará y, por lo tanto, el LED estará apagado.</li>
-<li>Cuando tocamos entre A y B cerramos el circuito a través de la piel de nuestro dedo. Aunque la resistencia de la piel humana es grande, puede circular algo de corriente entre A y B y llegar a la base del primer transistor, haciendo que conduzca. Esa mínima corriente de base se amplifica con la&nbsp;β<sub>1</sub> del primer transistor y se utiliza como corriente de base del segundo transistor, que vuelve a amplificarla ahora con su β<sub>2</sub>, con lo que la corriente que pasa por el LED es suficiente ya para hacerlo lucir.</li>
-</ul>
-<p>El montaje con los dos transistores conectados de esta forma se llama conexión o par Darlington. Este montaje nos permite conseguir unas amplificaciones muy grandes, porque estamos combinando las ganancias en corriente de los dos transistores.</p>
-<p>En efecto, cuando conduce el primer transistor, su corriente de colector es I<sub>C1</sub> =&nbsp;β<sub>1</sub>·I<sub>B1</sub>. Su corriente de emisor será, por lo tanto: I<sub>E1</sub> = I<sub>C1</sub> + I<sub>B1</sub> =&nbsp;β<sub>1</sub>·I<sub>B1</sub>&nbsp;+&nbsp;I<sub>B1</sub>&nbsp;= (β<sub>1</sub> + 1)·I<sub>B1</sub>&nbsp;&nbsp;</p>
-<p>Esta corriente de emisor del primer transistor es la corriente de base del segundo: I<sub>B2</sub> = I<sub>E1&nbsp;</sub>=(β<sub>1</sub> + 1)·I<sub>B1</sub></p>
-<p>La corriente de colector del segundo transistor será, por lo tanto:</p>
-<p>I<sub>C2</sub> =&nbsp;β<sub>2</sub>·I<sub>B2</sub>&nbsp;=&nbsp;β<sub>2</sub>·(β<sub>1</sub> + 1)·I<sub>B1</sub>&nbsp;</p>
-<p>Si consideramos el par Darlington como un solo transistor grande:</p>
-<p><img src="../content/resources/darlington.png" alt="Par Darlington: el emisor del primer transistor alimenta la base del segundo; IB = IB1, IC = IC1 + IC2 e IE = IE2." width="400" height="372" style="display: block; margin-left: auto; margin-right: auto;"></p>
-<p>I<sub>C</sub> = I<sub>C1</sub> + I<sub>C2</sub> =&nbsp;β<sub>1</sub>·I<sub>B1</sub>&nbsp;+&nbsp;β<sub>2</sub>·(β<sub>1</sub> + 1)·I<sub>B1</sub>&nbsp;= (β<sub>1</sub>·β<sub>2</sub>&nbsp;+&nbsp;β<sub>1</sub>&nbsp;+&nbsp;β<sub>2</sub>)·I<sub>B</sub>&nbsp;</p>
-<p>Como las ganancias de los transistores son bastante mayores que 1, podemos aproximar la expresión anterior y decir que <strong>I<sub>C</sub> =&nbsp;β<sub>1</sub>·β<sub>2</sub>·I<sub>B</sub></strong>&nbsp; . Por lo tanto, la ganancia de un par Darlington es, aproximadamente, el <strong>producto</strong> de las ganancias de los dos transistores que lo componen.</p>
-<table border="1" style="width: 180px; border-style: none; margin-left: auto; margin-right: auto;" cellpadding="5px">
-<tbody>
-<tr>
-<td style="width: 100%; background-color: #ffe3c2; border-color: #db6600; border-style: solid; border-radius: 8px; box-shadow: gray 5px 5px 5px; padding: 5px; text-align: center;"><strong>β<sub>DARLINGTON ≈</sub>&nbsp;β<sub>1</sub>·β<sub>2</sub></strong></td>
-</tr>
-</tbody>
-</table>
-<p style="text-align: left;">Si, por ejemplo, las ganancias de los transistores son&nbsp;β<sub>1&nbsp;</sub>= 100 y β<sub>2&nbsp;</sub>= 50, la ganancia del par sería&nbsp;β = 5000.</p></div></div></section><section class="exe-udlContent-block js-hidden"><header class="exe-udlContent-header"><h2>Multivibrador astable</h2></header><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><p>Consiste en un circuito como este:</p>
-<p><img src="../content/resources/multivibrador_astable_iec.svg" alt="Multivibrador astable con dos transistores TR1 y TR2, LED1 y LED2 con R1 y R4 de 330 Ω, R2 y R3 de 22 kΩ, condensadores C1 y C2 de 100 µF cruzados, a 9 V; salida Y." width="600" height="598" style="display: block; margin-left: auto; margin-right: auto;"><a class="ampliar-fig" href="../content/resources/multivibrador_astable_iec.svg" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a></p>
-<p>La salida de este circuito sería la tensión obtenida en el terminal "Y", que será una <strong>onda cuadrada</strong>. Nosotros le hemos añadido unos LEDs para visualizar bien el funcionamiento cuando lo montemos con elementos reales, pero no son necesarios si usamos el circuito para su función primordial de generar ondas.</p>
-<p>Veamos cómo funciona.</p>
-<p>Cuando lo ponemos en marcha, parece no hacer nada durante los primeros instantes. Esto es porque la configuración del montaje es&nbsp;simétrica&nbsp;por lo que, si los componentes fueran&nbsp;ideales&nbsp;(perfectos, todos iguales, sin tolerancia ninguna), el circuito, efectivamente, se quedaría en reposo indefinidamente. Pero no es así: los componentes, dadas las características de la fabricación, son algo diferentes.</p>
-<p>Al aplicar la&nbsp;tensión&nbsp;de alimentación (9 V), los dos&nbsp;transistores&nbsp;iniciarán la conducción, ya que sus bases reciben un potencial positivo a través de las resistencias R2 y R3, pero como los transistores <strong>no serán exactamente idénticos</strong>, por el propio proceso de fabricación y el grado de impurezas del material&nbsp;semiconductor, uno conducirá antes o más rápido que el otro.</p>
-<p>Supongamos que es TR1 el que conduce primero. En estas condiciones el voltaje en su colector estará próximo a 0&nbsp;voltios, por lo que C1 comenzará a cargarse a través de R2, creando al principio una muy pequeña diferencia de potencial entre sus placas y, por tanto, trasladando el voltaje próximo a 0 hasta la base de TR2, que se pondrá en <strong>corte</strong>.</p>
-<p>Cuando el voltaje en C1 alcance los 0,6 V, el transistor TR2 comenzará a conducir, pasando su tensión de colector (salida Y del circuito) a <strong>nivel bajo</strong> (tensión próxima a 0V). El condensador C2, que se había cargado a través de R4 y de la unión base-emisor de TR1, se descargará ahora provocando el bloqueo de TR1 al bajar la tensión en su base.</p>
-<p>C2 comienza a cargarse vía R3 y, al alcanzar la tensión de 0,6 V, provocará nuevamente la conducción de TR1, la descarga de C1, el bloqueo de TR2 y el pase a <strong>nivel alto</strong> (tensión próxima a Vcc (+) de la salida Y).</p>
-<p>A partir de aquí la secuencia se repite indefinidamente, dependiendo los tiempos de conducción y bloqueo de cada transistor de los productos R2·C1 y R3·C2. Estos tiempos no son necesariamente iguales, por lo que pueden obtenerse distintos ciclos de trabajo actuando sobre los valores de dichos componentes.</p>
-<p>A los pocos segundos el circuito se pone en marcha (se rompe la presunta simetría), y vemos cómo los LEDs se encienden <strong>alternativamente</strong>. En ningún caso se permanece indefinidamente en un estado, es decir, los estados "decaen" por sí mismos, <strong>no son estables</strong>&nbsp;(por lo tanto son "astables")</p>
-<p>Es por esto que a este circuito se le llama<strong>&nbsp;multivibrador astable&nbsp;</strong>u <strong>oscilador</strong>, y es muy usado en electrónica, especialmente para generar&nbsp;señales PWM (modulación por ancho de pulso, la que viste para regular la velocidad del motor de CC). En ese caso no se utilizan LEDs, que aquí están simplemente para que veamos cómo funciona el circuito cuando lo montemos con componentes reales.</p></div></div></section></div>
-</div>
-</div>
-</article><article id="block-msszgrsx-w2a9wxssg" class="box">
-<header class="box-head no-icon">
-<h1 class="box-title">Tarea 5  - Montajes de circuitos con transistor</h1>
-<button class="box-toggle box-toggle-on" title="Toggle content">
-<span>Toggle content</span>
-</button></header>
-<div class="box-content">
-<div id="idevice-msszgrsx-ir5ysao3r" class="idevice_node udl-content" data-idevice-path="../idevices/udl-content/" data-idevice-type="udl-content">
-<div class="exe-udlContent exe-udlContent-expression"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><p data-circuitjs="T5" data-v="5">Esta tarea tiene tres partes. En las dos primeras, que son <strong>individuales</strong>, simularás dos de los circuitos de ejemplo para ver al transistor en corte, en zona activa y en saturación; tus respuestas, cálculos y tablas van en la <a href="https://docs.google.com/document/d/1QAQ7yJUiuCvv8WPE_Hek-pVogA6F9EgrMVA1K0bZl7E/copy" target="_blank" rel="noopener">hoja de respuestas de la TAREA 5</a> (al abrir el enlace se crea tu propia copia). En la tercera, <strong>con tu grupo de taller</strong>, montaréis los dos circuitos en la protoboard con componentes reales. Si es tu primera vez con el simulador, ten abierta la ficha <a href="../content/resources/ficha_circuitjs_3_gestos.pdf" target="_blank" rel="noopener">CircuitJS en 3 gestos (PDF)</a>.</p>
-<h3>Parte 1. Alarma por desconexión (simulación)</h3>
-<p>Abre la <a href="https://www.falstad.com/circuit/circuitjs.html?lang=es&amp;whiteBackground=true&amp;conventionalCurrent=true&amp;ctz=DwYwlgTgBAZgvAIgIwKgFwM6IAwDpsEECsqYIiSeATAVQOx0DM2AHFQGwCcndqIARoiLZUAB0EJhqAG4QhqALaYhAUwC0SFAD4AUFCjBpUAB6J2AFiiMiVKBbvnU8BCKgB3Z64UBDY9PkA9Lr6wG4mZpb2VETsDk44CEF6BmGmCNGx9ubmLHGwCUkh0GkZDlClVOaunqhyCOwsBInBBsWI2blZOVBIVCzxLrWIVDTNycAAMgCiACLhCB09fVCLNP356YoA9ogAJiow3gCuADZoaicqu3x1KFAgAOYJ9xJe-OQu+CiFKfOrrCtuiNHBsRD9gGh5tZbJVsIDcrCBq5RAA7CiofgqChNKAKHYIfaHU5oGSY57Sd4FFqheYVKpWGzlKpIsYhDC0mJMuGlaEs8GpdpAzmLXmg1m-NL2aHlTmimr8jmxaUimx86nGeZIdhw5jcqicKzYRgDEEYMAUdioNBYhAgbz8S5QACCagAQmNgAFwBBdEA" target="_blank" rel="noopener">simulación de la alarma</a>. Es el montaje 1 de la alarma por desconexión, alimentado a 5 V: el cable entre A y B está representado por un interruptor cerrado. Si pasas el ratón por encima del transistor, abajo a la derecha aparecen sus datos: la región en la que trabaja (<em>cutoff</em> es el corte; <em>saturación</em> y <em>Región activa</em> salen en castellano), Ic, Ib, Vbe y Vce.</p>
-<p><img src="../content/resources/cjs-t5-alarma-intacto.png" alt="CircuitJS: alarma por desconexión con el cable A-B puesto; LED apagado y datos del transistor: cutoff (corte), Ic ≈ 0, Vce = 4,99 V." width="760" height="516" style="display: block; margin-left: auto; margin-right: auto;"></p>
-<ol>
-<li>Con el cable intacto, anota Ib, Ic y Vce. ¿En qué región trabaja el transistor? ¿Está encendido el LED?</li>
-<li>«Corta» el cable: haz clic sobre el interruptor para abrirlo. Anota de nuevo Ib, Ic, Vce y la región.</li>
-<li>Calcula: (a) la Ib con R<sub>B</sub> = 6,8 kΩ y V<sub>BE</sub> ≈ 0,7 V; (b) la Ic de saturación, si el LED necesita unos 1,8 V y en saturación V<sub>CE</sub> ≈ 0,2 V; (c) la Ib mínima para saturar, con la β que indica el simulador; (d) la <strong>R<sub>B</sub> máxima</strong> que garantiza la saturación. Compara (a) y (b) con lo que marca el simulador.</li>
-<li>Comprueba tu R<sub>B</sub> máxima: cambia la resistencia de base (doble clic, valor, <em>OK</em>) por un valor algo menor que tu R<sub>B</sub> máxima y por otro claramente mayor (por ejemplo, <strong>27k</strong> y <strong>100k</strong>). Anota en cada caso la región, Ic y Vce, y explica qué le pasa al LED.</li>
-</ol>
-<h3>Parte 2. Sensor de luz (simulación)</h3>
-<p>Abre la <a href="https://www.falstad.com/circuit/circuitjs.html?lang=es&amp;whiteBackground=true&amp;conventionalCurrent=true&amp;ctz=DwYwlgTgBAZgvAIgIwKgFwM6IAwDpsEECsqYIiSeATAVQOx0DM2AHFQGwCcndqIARoiLZUAB0EJhqAG4QhqALaYhAUwC0SFAD4AUFCjBpUAB6J2AFiiMiVKBbvnU8BCKgB3Z64UBDY9PkA9Lr6wG4mZpb2VETsDk44CEF6BmGmCNGx9ubmLHGwCUkhADIAIgBK4ekxDlAZtVSO+S5iWC64JFAYaIgAQhBgADYDAPaJwSmVdVQNtdUNrp5jycDQaVPm2LOx1lTxzVByyIQihQariNm5WTlQSFQse66H0yfjwEUAoiWVl7f3UL8aA8mrsoAphogACYqGDeACuAzQagGKkhfEOKCgIAA5gksRIvPxyG1sChTqEfjcgQCqQ1HksQmhKjtahsabl5vSoKIAHYUVD8FQUAiKCEIaGwhFoGSCvHSIkFN6pRDrTYszlNV7LZUIQHVX47enknX2dXVQ2ahkTNbmmzsqw2I26YABcAQXRAA" target="_blank" rel="noopener">simulación del sensor de luz</a>: es el montaje 1 del sensor de luz, con R3 = 10 kΩ en lugar del potenciómetro. La luz que recibe la LDR se cambia con el deslizador <em>Brillo</em> de abajo, en la columna de la derecha (el que hay más arriba con el mismo nombre está en gris y aquí no hace nada). Junto al símbolo de la LDR aparece su resistencia, que baja cuanta más luz recibe.</p>
-<p><img src="../content/resources/cjs-t5-sensor.png" alt="CircuitJS: sensor de luz con la LDR, que marca 50,5 kΩ junto a su símbolo, y R3 = 10 kΩ; a la derecha, un deslizador Brillo en gris arriba y el de la LDR abajo; datos del transistor: región activa, Ic = 2,484 mA." width="760" height="436" style="display: block; margin-left: auto; margin-right: auto;"></p>
-<ol start="5">
-<li>Ve subiendo el brillo y anota la resistencia de la LDR en el momento en que el LED empieza a encenderse y en el momento en que el transistor entra en saturación (pasa el ratón por encima del transistor para ver su región).</li>
-<li>Cambia R3 a <strong>22k</strong> y después a <strong>4.7k</strong> y repite. Si con 22k el LED ya luce con el brillo al mínimo, anota «encendido ya con 100 kΩ». ¿Con cuál necesitas menos luz para encender el LED, es decir, con cuál se enciende aunque la LDR tenga más resistencia? Explícalo con el divisor de tensión que forman la LDR y R3.</li>
-</ol>
-<h3>Parte 3. Montaje en la protoboard (en grupo de taller)</h3>
-<ol start="7">
-<li>Montad la alarma con el material del taller: un transistor <strong>NPN</strong> (patillas en la tabla), un LED con su resistencia de unos <strong>220 Ω</strong> (vale cualquiera entre 150 y 330 Ω), una resistencia de base de entre <strong>4,7 y 10 kΩ</strong> y un cable entre A y B. Alimentad la protoboard con los <strong>5 V de una placa Arduino</strong> conectada por USB al ordenador: el pin <strong>5V</strong> al bus + y el pin <strong>GND</strong> al bus −. Antes de montarla, comprobad con los cálculos del paso 3 que, con las resistencias que vais a usar, el transistor satura.</li>
-<li>Con el multímetro, medid V<sub>BE</sub> y V<sub>CE</sub> con el cable puesto y con el cable quitado.</li>
-<li>Cambiad el montaje por el del sensor de luz: la <strong>LDR</strong> y una resistencia de <strong>1 kΩ</strong> en serie entre el bus + y la base (la de 1 kΩ, que no está en la simulación, limita la corriente de base cuando la LDR recibe mucha luz), una resistencia de unos <strong>10 kΩ</strong> entre la base y el bus − (en lugar de R3) y el mismo LED con su resistencia en el colector. Medid V<sub>BE</sub> y V<sub>CE</sub> con la LDR iluminada y tapada con la mano. Si el LED no se apaga al tapar la LDR, poned una resistencia más pequeña en lugar de la de 10 kΩ; si no se enciende con luz, una más grande. Anotad cuál usáis.</li>
-<li>Grabad un vídeo corto (sin que salga ninguna cara) con los dos montajes funcionando: la alarma, con el LED apagado con el cable puesto y encendido al quitarlo, y el sensor, con el LED encendido con luz y apagado al tapar la LDR. Llamad al vídeo <strong>T5-montajes</strong>.</li>
-</ol>
-<table border="1" style="border-collapse: collapse; margin-left: auto; margin-right: auto;">
-<thead><tr><th style="padding: 4px 10px;">Transistor NPN</th><th style="padding: 4px 10px;">Patillas (cara plana de frente, patillas hacia abajo, de izquierda a derecha)</th></tr></thead>
-<tbody>
-<tr><td style="padding: 4px 10px;">2N2222 · 2N3904 · S8050</td><td style="padding: 4px 10px;">E · B · C</td></tr>
-<tr><td style="padding: 4px 10px;">C1815</td><td style="padding: 4px 10px;">E · C · B</td></tr>
-<tr><td style="padding: 4px 10px;">BC337-25</td><td style="padding: 4px 10px;">C · B · E</td></tr>
-</tbody>
-</table>
-<p>En el taller también hay transistores <strong>PNP</strong> (S8550, BC327-25, A1015, 2N2907, 2N3906): con ellos estos circuitos no funcionan.</p>
-<p><strong>Entrega individual (partes 1 y 2)</strong>, en la tarea <strong>«Circuitos electrónicos: entregas individuales»</strong> de Moodle: la hoja de respuestas descargada en PDF (en el documento, <em>Archivo → Descargar → Documento PDF</em>); y en el texto en línea, una línea que empiece por <strong>TAREA 5:</strong> con los enlaces de tus dos simulaciones (<em>Archivo → Exportar como enlace… → Copiar al portapapeles</em>).</p>
-<p><strong>Entrega del grupo (parte 3)</strong>, en la tarea <strong>«Circuitos electrónicos: entregas en grupo»</strong> de Moodle (una sola entrega por grupo: la puede hacer cualquiera de los tres y cuenta para todos): el vídeo <strong>T5-montajes</strong>, como archivo; y en el texto en línea, debajo de lo que ya haya de otras TAREAS, estas líneas completadas con vuestros datos:</p>
-<p style="margin-left: 2em;">TAREA 5:<br>Transistor: … · Resistencia del LED: … · Resistencia de base: … · Resistencia en lugar de R3: …<br>R<sub>B</sub> máxima con vuestra resistencia del LED (paso 7): …<br>Alarma con el cable puesto: V<sub>BE</sub> = … · V<sub>CE</sub> = …<br>Alarma con el cable quitado: V<sub>BE</sub> = … · V<sub>CE</sub> = …<br>Sensor con la LDR iluminada: V<sub>BE</sub> = … · V<sub>CE</sub> = …<br>Sensor con la LDR tapada: V<sub>BE</sub> = … · V<sub>CE</sub> = …<br>¿Coinciden con la simulación? …</p>
-<p>Cómo se valora: las partes 1 y 2, con la <a href="../content/resources/rubrica_alumno_TIND.pdf" target="_blank" rel="noopener">rúbrica de las entregas individuales (PDF)</a>; la parte 3, con la <a href="../content/resources/rubrica_alumno_TGRP.pdf" target="_blank" rel="noopener">rúbrica de las entregas en grupo (PDF)</a>.</p></div></div></section></div>
+<h3>Como amplificador</h3>
+<p>El transistor trabaja en la <strong>zona activa</strong>. Como I<sub>C</sub> es siempre β veces I<sub>B</sub>, una señal pequeña en la base sale igual, pero más grande, por el colector. Es lo que hace falta entre un micrófono y un altavoz:</p>
+<figure style="max-width: 620px; margin: 1.4em auto;"><img src="../content/resources/concierto_microfono_altavoces.jpg" alt="Micrófono en su pie sobre un escenario vacío, con dos altavoces grandes sobre trípodes detrás." width="620" height="413" style="display: block; margin-left: auto; margin-right: auto;"><figcaption>La señal de un micrófono es de unos pocos milivoltios. Para mover los altavoces hay que amplificarla. Imagen generada con IA (Gemini) y revisada por mí.</figcaption></figure>
+<p>El circuito tiene que evitar que el transistor llegue al corte o a la saturación. Si llega, la señal sale recortada y el sonido se oye <strong>distorsionado</strong>. Cómo se consigue lo verás más abajo, en «La polarización».</p>
+<p>En esta simulación la fuente da una señal de 0,5 V como máximo y a la carga llegan casi 5 V:</p>
+<p><iframe src="https://www.falstad.com/circuit/circuitjs.html?lang=es&amp;whiteBackground=true&amp;conventionalCurrent=true&amp;editable=false&amp;ctz=CQAgjCAMB0l3BWcA2aYDMZIA5nrzgEzYCcIyk4SC6ICApgLRhgBQA7iIQCyXfYh0+EPyisATl14iBPSoRxRwWeBKnzFcwQkJKVcVgBd1XRUOSmBlCIwTRuYbtwDsJBAjAl0kEoTBIYCjBXL2QnIQQBFRAAE3oAMwBDAFcAG0MOE3QdQWFs3UhWAHMsnK10bG4lQoAlE1FHKtFKPg1qqGgENXMZXItPAvB4Qskewh4+7UH9VgBjEwUoiktq2GHuEk2t7Z3+zrdvQhpkf2wfZ1oYODY6sGXF5V0H6xAzjoDVrvmegZE78F8q2GkA2OzBW36VxIrkg6A22COyAQJAsV0gbAA8n9+oDuGEAYMRtiCcTCM5psDCiUHBYyboaYIQdVWAB7IbkKqtEhWaDII4dYbQpF8j66LCCVngXT4rlRFprOBChAi8DgVhAA" title="Simulación: transistor NPN como amplificador de una señal alterna" width="100%" height="560" loading="lazy" style="border: 1px solid #c9d4de; max-width: 900px;"></iframe><br><a href="https://www.falstad.com/circuit/circuitjs.html?lang=es&amp;whiteBackground=true&amp;conventionalCurrent=true&amp;editable=false&amp;ctz=CQAgjCAMB0l3BWcA2aYDMZIA5nrzgEzYCcIyk4SC6ICApgLRhgBQA7iIQCyXfYh0+EPyisATl14iBPSoRxRwWeBKnzFcwQkJKVcVgBd1XRUOSmBlCIwTRuYbtwDsJBAjAl0kEoTBIYCjBXL2QnIQQBFRAAE3oAMwBDAFcAG0MOE3QdQWFs3UhWAHMsnK10bG4lQoAlE1FHKtFKPg1qqGgENXMZXItPAvB4Qskewh4+7UH9VgBjEwUoiktq2GHuEk2t7Z3+zrdvQhpkf2wfZ1oYODY6sGXF5V0H6xAzjoDVrvmegZE78F8q2GkA2OzBW36VxIrkg6A22COyAQJAsV0gbAA8n9+oDuGEAYMRtiCcTCM5psDCiUHBYyboaYIQdVWAB7IbkKqtEhWaDII4dYbQpF8j66LCCVngXT4rlRFprOBChAi8DgVhAA" target="_blank" rel="noopener">Abrir la simulación en una pestaña nueva</a></p>
+<p>Cuando la corriente es grande, el transistor se calienta mucho. Por eso los de potencia van atornillados a una pieza de metal que reparte el calor, el disipador:</p>
+<figure style="max-width: 560px; margin: 1.4em auto;"><img src="../content/resources/transistor_potencia_disipador.jpg" alt="Transistor negro de tres patas atornillado a un disipador negro con aletas verticales, sobre una placa de circuito verde." width="560" height="373" style="display: block; margin-left: auto; margin-right: auto;"><figcaption>Transistor de potencia (encapsulado TO-220) atornillado a su disipador de aluminio. La lámina y el casquillo blanco lo aíslan eléctricamente; las aletas aumentan la superficie para evacuar el calor. Imagen generada con IA (Gemini) y revisada por mí.</figcaption></figure></div></div></section></div>
 </div>
 </div>
 </article><article id="block-msszgrsx-y2as05hx8" class="box">
 <header class="box-head no-icon">
-<h1 class="box-title">Ejercicios con transistores</h1>
+<h1 class="box-title">Cómo se calcula</h1>
 <button class="box-toggle box-toggle-on" title="Toggle content">
 <span>Toggle content</span>
 </button></header>
 <div class="box-content">
 <div id="idevice-msszgrsx-zoa1qsb77" class="idevice_node udl-content" data-idevice-path="../idevices/udl-content/" data-idevice-type="udl-content">
-<div class="exe-udlContent exe-udlContent-representation"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><p>Para resolver ejercicios de transistores utilizaremos las siguientes fórmulas:</p>
+<div class="exe-udlContent exe-udlContent-representation"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><p>En los ejercicios te darán un circuito y tendrás que decir en qué zona está el transistor y cuánto valen sus corrientes. Aquí tienes el método.</p>
+<h3>Lo que necesitas</h3>
 <ul>
-<li>Ganancia del transistor en corriente (sólo si está en activa): I<sub>C</sub> =&nbsp;β · I<sub>B</sub></li>
-<li>Primera ley de Kirchhoff (ley de los nudos) en el transistor: I<sub>E</sub> = I<sub>C</sub> + I<sub>B</sub></li>
-<li>Leyes de Kirchhoff y de Ohm en el circuito externo al transistor.</li>
+<li>La ley de los nudos (1.ª ley de Kirchhoff) en el transistor: I<sub>E</sub> = I<sub>C</sub> + I<sub>B</sub>. Se cumple siempre.</li>
+<li>La ganancia: I<sub>C</sub> = β · I<sub>B</sub>. Se cumple <strong>solo en zona activa</strong>.</li>
+<li>La ley de Ohm y la ley de las mallas (2.ª ley de Kirchhoff) en el resto del circuito.</li>
+<li>Dos tensiones que suelen venir como dato: V<sub>BE</sub> ≈ 0,7 V cuando el transistor conduce y V<sub>CE</sub> ≈ 0,2 V cuando está saturado. En los enunciados aparecen como V<sub>BE(sat)</sub> y V<sub>CE(sat)</sub>.</li>
 </ul>
-<p>En ocasiones, no sabremos en qué estado se encuentra el transistor, por lo que tendremos que suponer que está en alguno de los estados posibles (corte, activa o saturación) y, si todos los valores salen compatibles, habremos acertado, mientras que si obtenemos alguna incongruencia, es que no está en ese estado y tenemos que probar con otro.</p>
-<p>Dependiendo de en qué estado esté el transistor, tendremos en cuenta lo siguiente:</p>
-<dl class="exe-dl">
-<dt>En corte</dt>
-<dd>
-<p>Para que esté en corte, debe cumplirse que:</p>
-<ul>
-<li>I<sub>B</sub> ≈ 0</li>
-<li>V<sub>BE</sub> < 0,6 V</li>
-</ul>
-</dd>
-</dl>
-<dl class="exe-dl">
-<dt>En activa</dt>
-<dd>
-<p>Se cumple:</p>
-<ul>
-<li>I<sub>C</sub> =&nbsp;β · I<sub>B</sub></li>
-<li>V<sub>BE</sub> ≈ 0,6 - 0,7 V&nbsp;</li>
-</ul>
-</dd>
-</dl>
-<dl class="exe-dl">
-<dt>En saturación</dt>
-<dd>
-<p>Se cumple:</p>
-<ul>
-<li>I<sub>C</sub> <&nbsp;β · I<sub>B</sub></li>
-<li>V<sub>BE</sub> ≈ 0,7 V (normalmente tendrás el dato V<sub>BE(sat)</sub>)</li>
-<li>VCE&nbsp;≈ 0,2 V&nbsp;(normalmente tendrás el dato V<sub>CE(sat)</sub>)</li>
-</ul>
-</dd>
-</dl>
-<p><strong>Corriente de colector de saturación.</strong> Para decidir la zona conviene calcular antes la <strong>corriente de colector de saturación</strong>, I<sub>C(sat)</sub>: la mayor corriente que deja pasar el circuito del colector, la que circularía con el transistor saturado (V<sub>CE</sub> = V<sub>CE(sat)</sub>). Sale de la 2.ª ley de Kirchhoff en la malla del colector: la tensión de la fuente, menos V<sub>CE(sat)</sub> y menos la de cualquier otro elemento de esa malla con una tensión fija (como un LED), queda en la resistencia de colector. Después se compara con β · I<sub>B</sub>:</p>
-<ul>
-<li>Si β · I<sub>B</sub> ≥ I<sub>C(sat)</sub>, el transistor está <strong>saturado</strong>: I<sub>C</sub> = I<sub>C(sat)</sub> y V<sub>CE</sub> = V<sub>CE(sat)</sub>.</li>
-<li>Si β · I<sub>B</sub> &lt; I<sub>C(sat)</sub>, está en <strong>zona activa</strong>: I<sub>C</sub> = β · I<sub>B</sub>, y V<sub>CE</sub> se despeja de la misma malla del colector.</li>
-</ul>
-<p>Al revés, para que el transistor se sature hace falta una corriente de base de al menos I<sub>B(mín)</sub> = I<sub>C(sat)</sub> / β. Si la base se alimenta con una tensión V a través de una resistencia R<sub>B</sub>, I<sub>B</sub> = (V − V<sub>BE</sub>) / R<sub>B</sub>: cuanto mayor es R<sub>B</sub>, menor es I<sub>B</sub>. Por eso hay una <strong>resistencia de base máxima</strong> que todavía garantiza la saturación, R<sub>B(máx)</sub> = (V − V<sub>BE</sub>) / I<sub>B(mín)</sub>; con una R<sub>B</sub> mayor, el transistor queda en zona activa. Por ejemplo, con una fuente de 15 V que alimenta la base y el colector, una resistencia de colector de 1,5 kΩ, β = 80, V<sub>BE</sub> = 0,7 V y V<sub>CE(sat)</sub> = 0,2 V: I<sub>C(sat)</sub> = (15 − 0,2) / 1500 = 9,87 mA; I<sub>B(mín)</sub> = 9,87 / 80 = 0,123 mA, y R<sub>B(máx)</sub> = (15 − 0,7) / 0,123 mA ≈ 116 kΩ.</p>
-<p>Con estas premisas, podremos realizar nuestros ejercicios. Haremos uno de ejemplo paso a paso:</p>
-<h2>Ejemplo resuelto</h2>
-<table border="1" style="width: 90%; border-style: none; margin-left: auto; margin-right: auto;">
-<tbody>
-<tr>
-<td style="border: 3px solid blue; border-radius: 10px; border-collapse: collapse; border-style: solid;">
-<p>Ejercicio resuelto: En el circuito de la figura, el transistor tiene las siguiente características:&nbsp;V<sub>CE(sat)</sub> = 0,2 V; V<sub>BE(sat)</sub> = 0,7 V; β = 60.</p>
-<p>Calcular las corrientes&nbsp;I<sub>B</sub>, I<sub>C</sub>, I<sub>E</sub> y el estado del transistor en los siguientes casos:</p>
-<ol style="list-style-type: lower-alpha;">
-<li>Interruptor S1 cerrado</li>
-<li>Interruptor S1 abierto</li>
+<h3>Primero, mira si está en corte</h3>
+<p>Si V<sub>BE</sub> no llega a 0,7 V, no entra corriente por la base. El transistor está en corte y las tres corrientes valen 0. Ya has terminado.</p>
+<p>Si por la base entra corriente, el transistor conduce, y hay que averiguar si está en activa o en saturación. Para eso se comparan dos corrientes: la que <em>pediría</em> la base, β · I<sub>B</sub>, y la mayor que <em>puede dar</em> el circuito del colector.</p>
+<h3>Corriente de colector de saturación</h3>
+<p>La mayor corriente que deja pasar el circuito del colector se llama <strong>corriente de colector de saturación</strong>, I<sub>C(sat)</sub>. Se calcula como si el transistor estuviera saturado:</p>
+<ol>
+<li>Parte de la tensión de la fuente que alimenta el colector.</li>
+<li>Réstale V<sub>CE</sub>, que en saturación vale unos 0,2 V.</li>
+<li>Si en el colector hay un LED, resta también la tensión del LED.</li>
+<li>Lo que queda está en la resistencia del colector. Divídelo entre esa resistencia (ley de Ohm).</li>
 </ol>
-</td>
-</tr>
-</tbody>
-</table>
-<h2>Solución</h2>
-<p><strong>Caso (a): Interruptor cerrado.</strong></p>
+<h3>Compara</h3>
+<p>Calcula I<sub>B</sub> con la resistencia de la base. Si la base se alimenta con una tensión V a través de R<sub>B</sub>, I<sub>B</sub> = (V − V<sub>BE</sub>) / R<sub>B</sub>. Multiplícala por β y compara:</p>
 <ul>
-<li>Al cerrar el interruptor, estamos cortocircuitando la base del transistor a tierra, por lo que la tensión base-emisor será de 0 V.</li>
-<li>Como VBE = 0, el transistor está en <strong>corte</strong>.</li>
-<li>Al estar cortado el transistor, <strong>I<sub>B</sub> = I<sub>C</sub> = I<sub>E</sub> = 0</strong>&nbsp;</li>
+<li>Si β · I<sub>B</sub> es <strong>igual o mayor</strong> que I<sub>C(sat)</sub>, el transistor está en <strong>saturación</strong>: I<sub>C</sub> = I<sub>C(sat)</sub> y V<sub>CE</sub> ≈ 0,2 V.</li>
+<li>Si β · I<sub>B</sub> es <strong>menor</strong> que I<sub>C(sat)</sub>, está en <strong>zona activa</strong>: I<sub>C</sub> = β · I<sub>B</sub>. Para calcular V<sub>CE</sub>, a la tensión de la fuente réstale la que se queda en la resistencia del colector (y la del LED, si lo hay).</li>
 </ul>
-<p>Por lo tanto, la solución a este apartado sería:</p>
-<table border="1" style="width: 191px; border-style: none; margin-left: auto; margin-right: auto;">
-<tbody>
-<tr>
-<td style="border: 3px solid blue; border-radius: 10px; border-collapse: collapse; width: 179.915px;">
-<p><strong>IB = 0 mA</strong></p>
-<p><strong>IC = 0 mA</strong></p>
-<p><strong>IE = 0 mA</strong></p>
-<p><strong>Transistor en CORTE</strong></p>
-</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Caso (b): interruptor abierto</strong></p>
-<ul>
-<li>Ahora el transistor conducirá, pero no sabemos a priori si estará en activa o en saturación. Tendremos que suponer uno de los dos estados y comprobar luego si estábamos en lo cierto o no.</li>
-<li>Como el problema nos da datos de tensiones de saturación del transistor, vamos a suponer que está en ese estado y ya conoceremos las tensiones de las uniones B-E y C-E. Sería así:</li>
-<li><img src="../content/resources/ejemplo_transistor_iec.svg" alt="Ejercicio: fuente de 30 V, R1 = 100 kΩ a la base, R2 = 2 kΩ al colector y un interruptor S1 entre base y masa; VBE = 0,7 V y VCE = 0,2 V marcados." width="355" height="441" style="display: block; margin-left: auto; margin-right: auto;"><a class="ampliar-fig" href="../content/resources/ejemplo_transistor_iec.svg" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a>Para calcular las tres corrientes del transistor vamos a usar tres ecuaciones de las leyes de Kirchhoff (LK): la 1.ª LK es la ley de nudos, y la 2.ª LK, la de mallas:</li>
-</ul>
-<p style="padding-left: 60px;">1ª LK en el transistor:</p>
-<table border="0" style="width: 0%; margin-left: auto; margin-right: auto;">
-<tbody>
-<tr>
-<td style="width: 100%;">\[I_{E}=I_{B}+I_{C}\]</td>
-</tr>
-</tbody>
-</table>
-<p style="padding-left: 60px;">2ª LK en dos mallas del circuito. Vamos a elegir dos mallas en las que estén las tensiones datos del problema: la malla exterior del circuito y la malla que incluye la unión base-emisor. Las tienes indicadas en esta figura:</p>
-<p style="padding-left: 60px;"><img src="../content/resources/ejemplo_transistor_mallas_iec.svg" alt="El mismo ejercicio con las dos mallas dibujadas: la malla de base (por R1 y la unión base-emisor) y la malla exterior (por R2 y el colector-emisor)." width="399" height="479" style="display: block; margin-left: auto; margin-right: auto;"><a class="ampliar-fig" href="../content/resources/ejemplo_transistor_mallas_iec.svg" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a></p>
-<p style="padding-left: 60px;">2ª LK en malla exterior:</p>
-<table border="0" style="width: 0%; margin-left: auto; margin-right: auto;">
-<tbody>
-<tr>
-<td style="width: 100%;">\[30\text{ V} - \text{0,2 V}=R2\cdot I_{C}\]</td>
-</tr>
-</tbody>
-</table>
-<p style="padding-left: 60px;">Se puede despejar directamente el valor de I<sub>C</sub>:</p>
-<table border="0" style="width: 0%; margin-left: auto; margin-right: auto;">
-<tbody>
-<tr>
-<td style="width: 100%;">\[I_{C}=\frac{(30 - \text{0,2})\text{ V}}{2\text{ k}\Omega} =\text{14,9 mA}\]</td>
-</tr>
-</tbody>
-</table>
-<p style="padding-left: 60px;">2ª LK en la malla de la base:</p>
-<table border="0" style="width: 0%; margin-left: auto; margin-right: auto;">
-<tbody>
-<tr>
-<td style="width: 100%;">\[30\text{ V} - \text{0,7 V}=R1\cdot I_{B}\]</td>
-</tr>
-</tbody>
-</table>
-<p style="padding-left: 60px;">Despejamos directamente la corriente de base:</p>
-<table border="0" style="width: 0%; margin-left: auto; margin-right: auto;">
-<tbody>
-<tr>
-<td style="width: 100%;">\[I_{B}=\frac{(30 - \text{0,7})\text{ V}}{100\text{ k}\Omega} =\text{0,293 mA}\]</td>
-</tr>
-</tbody>
-</table>
-<ul>
-<li>Como tenemos I<sub>B</sub> e I<sub>C</sub>, podemos comprobar si estamos efectivamente en saturación o no. Para que esté en saturación, debe cumplirse que&nbsp;β·I<sub>B</sub> > I<sub>C</sub>. Lo calculamos:</li>
-</ul>
-<table border="0" style="width: 0%; margin-left: auto; margin-right: auto;">
-<tbody>
-<tr>
-<td style="width: 100%;">\[\beta \cdot I_{B}= 60\cdot \text{0,293 mA} = \text{17,58 mA}>\text{14,9 mA}\]</td>
-</tr>
-</tbody>
-</table>
-<p style="padding-left: 60px;">Se comprueba que hemos acertado y que, efectivamente, el transistor está en <strong>saturación</strong>.</p>
-<ul>
-<li>Calculamos la última corriente con la 1ª LK:</li>
-</ul>
-<table border="0" style="width: 0%; margin-left: auto; margin-right: auto;">
-<tbody>
-<tr>
-<td style="width: 100%;">\[I_{E} = I_{C}+I_{B}=\text{14,9}+\text{0,293}= \text{15,193 mA}\]</td>
-</tr>
-</tbody>
-</table>
-<p>Por lo tanto, la solución a este apartado es:</p>
-<table border="1" style="width: 239px; border-style: none; margin-left: auto; margin-right: auto;">
-<tbody>
-<tr>
-<td style="border: 3px solid blue; border-radius: 10px; border-collapse: collapse; width: 227.919px;">
-<p><strong>IB = 0,293 mA</strong></p>
-<p><strong>IC = 14,9 mA</strong></p>
-<p><strong>IE = 15,193 mA</strong></p>
-<p><strong>Transistor en SATURACIÓN</strong></p>
-</td>
-</tr>
-</tbody>
-</table></div></div></section></div>
+<h3>Resistencia de base máxima</h3>
+<p>A veces la pregunta es al revés: quieres que el transistor se sature y buscas qué resistencia poner en la base. Cuanto mayor es R<sub>B</sub>, menos corriente entra. Si te pasas, el transistor se queda en activa. La mayor resistencia con la que todavía satura es la <strong>resistencia de base máxima</strong>:</p>
+<ol>
+<li>Calcula I<sub>C(sat)</sub>.</li>
+<li>Divide entre β: es la corriente de base mínima para saturar, I<sub>B(mín)</sub> = I<sub>C(sat)</sub> / β.</li>
+<li>Con ella, despeja la resistencia: R<sub>B(máx)</sub> = (V − V<sub>BE</sub>) / I<sub>B(mín)</sub>.</li>
+</ol>
+<div class="bloque bloque-resuelto"><p class="marco-titulo">Ejemplo: resistencia de base máxima</p>
+<p>Una fuente de 15 V alimenta la base y el colector. La resistencia del colector es de 1,5 kΩ y los datos del transistor son β = 80, V<sub>BE</sub> = 0,7 V y V<sub>CE(sat)</sub> = 0,2 V.</p>
+<ol>
+<li>I<sub>C(sat)</sub> = (15 − 0,2) / 1500 = 0,00987 A = 9,87 mA</li>
+<li>I<sub>B(mín)</sub> = 9,87 / 80 = 0,123 mA</li>
+<li>R<sub>B(máx)</sub> = (15 − 0,7) V / 0,123 mA ≈ 116 kΩ</li>
+</ol>
+<p>Con una resistencia de base de hasta 116 kΩ el transistor se satura. Con una mayor, se queda en zona activa.</p>
+</div>
+<h2>Ejemplo resuelto</h2>
+<div class="marco-actividad"><p>En el circuito de la figura, el transistor tiene estas características: V<sub>CE(sat)</sub> = 0,2 V; V<sub>BE(sat)</sub> = 0,7 V; β = 60.</p>
+<p>Calcula las corrientes I<sub>B</sub>, I<sub>C</sub> e I<sub>E</sub> y di en qué zona está el transistor:</p>
+<ol style="list-style-type: lower-alpha;">
+<li>con el interruptor S1 cerrado;</li>
+<li>con el interruptor S1 abierto.</li>
+</ol>
+</div>
+<p><img src="../content/resources/ejemplo_transistor_iec.svg" alt="Ejercicio: fuente de 30 V, R1 = 100 kΩ a la base, R2 = 2 kΩ al colector y un interruptor S1 entre base y masa; VBE = 0,7 V y VCE = 0,2 V marcados." width="355" height="441" style="display: block; margin-left: auto; margin-right: auto;"><a class="ampliar-fig" href="../content/resources/ejemplo_transistor_iec.svg" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a></p>
+<h3>a) Interruptor cerrado</h3>
+<p>El interruptor une la base con el emisor, así que entre los dos no hay tensión: V<sub>BE</sub> = 0. No llega a 0,7 V y no entra corriente por la base.</p>
+<p><strong>Resultado: I<sub>B</sub> = I<sub>C</sub> = I<sub>E</sub> = 0. El transistor está en CORTE.</strong></p>
+<h3>b) Interruptor abierto</h3>
+<p>Ahora entra corriente por la base a través de R1 y el transistor conduce. No sabemos todavía si está en activa o en saturación. <strong>Suponemos que está saturado</strong>, calculamos y al final comprobamos si es verdad.</p>
+<p>Usamos la ley de las mallas en dos mallas: la exterior, que pasa por el colector, y la de la base. Están dibujadas en esta figura:</p>
+<p><img src="../content/resources/ejemplo_transistor_mallas_iec.svg" alt="El mismo ejercicio con las dos mallas dibujadas: la malla de base (por R1 y la unión base-emisor) y la malla exterior (por R2 y el colector-emisor)." width="399" height="479" style="display: block; margin-left: auto; margin-right: auto;"><a class="ampliar-fig" href="../content/resources/ejemplo_transistor_mallas_iec.svg" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a></p>
+<p><strong>1. Malla exterior.</strong> De los 30 V, 0,2 V se quedan en el transistor y el resto en R2. De ahí sale la corriente de colector de saturación:</p>
+<p class="formula-bloque">\[30\text{ V}-\text{0,2 V}=R_{2}\cdot I_{C}\]</p>
+<p class="formula-bloque">\[I_{C}=\frac{(30-\text{0,2})\text{ V}}{2\text{ k}\Omega}=\text{14,9 mA}\]</p>
+<p><strong>2. Malla de la base.</strong> De los 30 V, 0,7 V se quedan entre la base y el emisor y el resto en R1:</p>
+<p class="formula-bloque">\[30\text{ V}-\text{0,7 V}=R_{1}\cdot I_{B}\]</p>
+<p class="formula-bloque">\[I_{B}=\frac{(30-\text{0,7})\text{ V}}{100\text{ k}\Omega}=\text{0,293 mA}\]</p>
+<p><strong>3. Comprobación.</strong> Está saturado si β · I<sub>B</sub> es mayor que la corriente de colector que hemos calculado:</p>
+<p class="formula-bloque">\[\beta\cdot I_{B}=60\cdot\text{0,293}=\text{17,58 mA}\]</p>
+<p>17,58 mA es mayor que 14,9 mA. La suposición era correcta: está en saturación e I<sub>C</sub> se queda en 14,9 mA.</p>
+<p><strong>4. Corriente del emisor.</strong> Con la ley de los nudos:</p>
+<p class="formula-bloque">\[I_{E}=I_{C}+I_{B}=\text{14,9}+\text{0,293}=\text{15,193 mA}\]</p>
+<p><strong>Resultado: I<sub>B</sub> = 0,293 mA, I<sub>C</sub> = 14,9 mA, I<sub>E</sub> = 15,193 mA. El transistor está en SATURACIÓN.</strong></p>
+<h2>Ahora tú</h2>
+<p>Debajo tienes la relación de ejercicios. Haz ahora el 2, el 4 y el 5. Deja el 3 y el 6 para después de «La polarización» y el 7 para después de «El par Darlington». En el 6, la resistencia R1 va del colector a la base: tienes ese montaje en «Para ampliar», en «Otras dos formas de polarizar». Fíjate en que por Rcc pasan dos corrientes, la del colector y la de R1, y en que la de R1 se reparte después entre la base y R2: aquí la de R2 sí cuenta. El 8 es el más difícil.</p></div></div></section></div>
 </div>
 </div>
 </article><article id="block-msszgrsx-lrqewaktl" class="box">
@@ -769,8 +380,8 @@
 <span>Toggle content</span>
 </button></header>
 <div class="box-content">
-<div id="idevice-msszgrsx-zhz9asnmx" class="idevice_node file-attachment" data-idevice-path="../idevices/file-attachment/" data-idevice-type="file-attachment" data-idevice-component-type="json" data-idevice-json-data="{&quot;intro&quot;:&quot;&lt;p&gt;Aquí tenéis una relación de ejercicios de transistores. El primero es el que viene resuelto en la sección anterior, los otros los haremos en clase.&lt;/p&gt;&quot;,&quot;showDescriptions&quot;:true,&quot;attachments&quot;:[{&quot;url&quot;:&quot;../content/resources/EJERCICIOS TRANSISTORES.pdf&quot;,&quot;filename&quot;:&quot;EJERCICIOS TRANSISTORES.pdf&quot;,&quot;mimeType&quot;:&quot;&quot;,&quot;size&quot;:0,&quot;title&quot;:&quot;&quot;,&quot;description&quot;:&quot;&quot;}]}" data-idevice-template="file-attachment.html">
-<div class="fileAttachment-IDevice"><div class="fileAttachment-intro"><p>Aquí tenéis una relación de ejercicios de transistores. El primero es el que viene resuelto en la sección anterior, los otros los haremos en clase.</p></div><ul class="fileAttachment-list"><li class="fileAttachment-item fileAttachment-item--file"><a class="fileAttachment-link" href="../content/resources/EJERCICIOS TRANSISTORES.pdf" download="EJERCICIOS TRANSISTORES.pdf"><span class="fileAttachment-text"><span class="fileAttachment-title">EJERCICIOS TRANSISTORES.pdf</span></span></a></li></ul></div>
+<div id="idevice-msszgrsx-zhz9asnmx" class="idevice_node file-attachment" data-idevice-path="../idevices/file-attachment/" data-idevice-type="file-attachment" data-idevice-component-type="json" data-idevice-json-data="{&quot;intro&quot;:&quot;&lt;p&gt;Aquí tienes la relación de ejercicios de transistores. El primero es el ejemplo resuelto del apartado anterior. Sigue el orden que te indico en «Ahora tú».&lt;/p&gt;&quot;,&quot;showDescriptions&quot;:true,&quot;attachments&quot;:[{&quot;url&quot;:&quot;../content/resources/EJERCICIOS TRANSISTORES.pdf&quot;,&quot;filename&quot;:&quot;EJERCICIOS TRANSISTORES.pdf&quot;,&quot;mimeType&quot;:&quot;&quot;,&quot;size&quot;:0,&quot;title&quot;:&quot;&quot;,&quot;description&quot;:&quot;&quot;}]}" data-idevice-template="file-attachment.html">
+<div class="fileAttachment-IDevice"><div class="fileAttachment-intro"><p>Aquí tienes la relación de ejercicios de transistores. El primero es el ejemplo resuelto del apartado anterior. Sigue el orden que te indico en «Ahora tú».</p></div><ul class="fileAttachment-list"><li class="fileAttachment-item fileAttachment-item--file"><a class="fileAttachment-link" href="../content/resources/EJERCICIOS TRANSISTORES.pdf" download="EJERCICIOS TRANSISTORES.pdf"><span class="fileAttachment-text"><span class="fileAttachment-title">EJERCICIOS TRANSISTORES.pdf</span></span></a></li></ul></div>
 </div>
 </div>
 </article><article id="block-1791550278888-8j5yhtp1x" class="box">
@@ -782,6 +393,324 @@
 <div class="box-content">
 <div id="idevice-1791550278952-boo9gzc7k" class="idevice_node quick-questions" data-idevice-path="../idevices/quick-questions/" data-idevice-type="quick-questions">
 <div class="quext-IDevice"><div class="game-evaluation-ids js-hidden" data-id="idevice-1791550278952-boo9gzc7k" data-evaluationb="false" data-evaluationid="ba045cdc-0c42-4929-9f1a-60ed64d395a5"></div><div class="quext-instructions QXTP-instructions"><p>Para saber si un transistor está saturado, compara β · IB con la IC de saturación.</p></div><div class="quext-version js-hidden">2</div><div class="quext-feedback-game"></div><div class="quext-DataGame js-hidden">%E9%B0%F3%E1%FB%F5%FC%F3%E6%E7%E0%F3%B0%A8%B2%B0%B0%BE%B2%B0%F3%E7%E6%FA%FD%E0%B0%A8%B2%B0%B0%BE%B2%B0%F3%E7%E6%FA%FD%E0%C4%FB%F6%F7%FD%B0%A8%B2%B0%B0%BE%B2%B0%E6%EB%E2%F7%D5%F3%FF%F7%B0%A8%B2%B0%C3%E7%D7%EA%E6%B0%BE%B2%B0%F7%FC%F6%C4%FB%F6%F7%FD%B0%A8%B2%A2%BE%B2%B0%FB%F6%C4%FB%F6%F7%FD%B0%A8%B2%B0%B0%BE%B2%B0%E1%E6%F3%E0%E6%C4%FB%F6%F7%FD%B0%A8%B2%A2%BE%B2%B0%FB%FC%E1%E6%E0%E7%F1%E6%FB%FD%FC%E1%D7%EA%F7%B0%A8%B2%B0%B7%A1%D1%E2%B7%A1%D7%C2%F3%E0%F3%B7%A0%A2%E1%F3%F0%F7%E0%B7%A0%A2%E1%FB%B7%A0%A2%E7%FC%B7%A0%A2%E6%E0%F3%FC%E1%FB%E1%E6%FD%E0%B7%A0%A2%F7%E1%E6%B7%D1%A1%B7%D3%A3%B7%A0%A2%E1%F3%E6%E7%E0%F3%F6%FD%B7%A0%D1%B7%A0%A2%F1%FD%FF%E2%F3%E0%F3%B7%A0%A2%B7%D1%D7%B7%D0%A0%B7%A0%A2%B7%D1%A0%B7%D0%A5%B7%A0%A2%DB%D0%B7%A0%A2%F1%FD%FC%B7%A0%A2%FE%F3%B7%A0%A2%DB%D1%B7%A0%A2%F6%F7%B7%A0%A2%E1%F3%E6%E7%E0%F3%F1%FB%B7%D1%A1%B7%D0%A1%FC%BC%B7%A1%D1%B7%A0%D4%E2%B7%A1%D7%B0%BE%B2%B0%FB%FC%E1%E6%E0%E7%F1%E6%FB%FD%FC%E1%B0%A8%B2%B0%C2%F3%E0%F3%B2%E1%F3%F0%F7%E0%B2%E1%FB%B2%E7%FC%B2%E6%E0%F3%FC%E1%FB%E1%E6%FD%E0%B2%F7%E1%E6s%B2%E1%F3%E6%E7%E0%F3%F6%FD%BE%B2%F1%FD%FF%E2%F3%E0%F3%B2%u0320%B2%25%B2%DB%D0%B2%F1%FD%FC%B2%FE%F3%B2%DB%D1%B2%F6%F7%B2%E1%F3%E6%E7%E0%F3%F1%FBa%FC%BC%B0%BE%B2%B0%E1%FA%FD%E5%DF%FB%FC%FB%FF%FB%E8%F7%B0%A8%B2%F4%F3%FE%E1%F7%BE%B2%B0%FD%E2%E6%FB%FD%FC%E1%C0%F3%FF%F6%FD%FC%B0%A8%B2%E6%E0%E7%F7%BE%B2%B0%F3%FC%E1%E5%F7%E0%E1%C0%F3%FF%F6%FD%FC%B0%A8%B2%E6%E0%E7%F7%BE%B2%B0%E1%FA%FD%E5%C1%FD%FE%E7%E6%FB%FD%FC%B0%A8%B2%E6%E0%E7%F7%BE%B2%B0%E6%FB%FF%F7%C1%FA%FD%E5%C1%FD%FE%E7%E6%FB%FD%FC%B0%A8%B2%A0%A6%BE%B2%B0%E7%E1%F7%DE%FB%E4%F7%E1%B0%A8%B2%E6%E0%E7%F7%BE%B2%B0%FC%E7%FF%F0%F7%E0%DE%FB%E4%F7%E1%B0%A8%B2%A1%BE%B2%B0%FB%E6%FB%FC%F7%E0%F3%E0%EB%B0%A8%B2%E9%B0%E1%FA%FD%E5%D1%FE%E7%F7%B0%A8%B2%F4%F3%FE%E1%F7%BE%B2%B0%F1%FE%E7%F7%D5%F3%FF%F7%B0%A8%B2%B0%B0%BE%B2%B0%E2%F7%E0%F1%F7%FC%E6%F3%F5%F7%D1%FE%E7%F7%B0%A8%B2%A6%A2%BE%B2%B0%E1%FA%FD%E5%D1%FD%F6%F7%D3%F1%F1%F7%E1%E1%B0%A8%B2%F4%F3%FE%E1%F7%BE%B2%B0%F1%FD%F6%F7%D3%F1%F1%F7%E1%E1%B0%A8%B2%B0%B0%BE%B2%B0%FF%F7%E1%E1%F3%F5%F7%D1%FD%F6%F7%D3%F1%F1%F7%E1%E1%B0%A8%B2%B0%B0%EF%BE%B2%B0%E3%E7%F7%E1%E6%FB%FD%FC%E1%D5%F3%FF%F7%B0%A8%B2%C9%E9%B0%E6%EB%E2%F7%B0%A8%B2%A2%BE%B2%B0%E6%FB%FF%F7%B0%A8%B2%A1%BE%B2%B0%FC%E7%FF%F0%F7%E0%DD%E2%E6%FB%FD%FC%E1%B0%A8%B2%A1%BE%B2%B0%EA%B0%A8%B2%A2%BE%B2%B0%EB%B0%A8%B2%A2%BE%B2%B0%F3%E7%E6%FA%FD%E0%B0%A8%B2%B0%B0%BE%B2%B0%F3%FE%E6%B0%A8%B2%B0%B0%BE%B2%B0%F1%E7%E1%E6%FD%FF%C1%F1%FD%E0%F7%B0%A8%B2%A3%BE%B2%B0%E7%E0%FE%B0%A8%B2%B0%B0%BE%B2%B0%F3%E7%F6%FB%FD%B0%A8%B2%B0%B0%BE%B2%B0%E1%FD%E7%FC%F6%C4%FB%F6%F7%FD%B0%A8%B2%A3%BE%B2%B0%FB%FF%F3%F5%F7%C4%FB%F6%F7%FD%B0%A8%B2%A3%BE%B2%B0%FB%C4%FB%F6%F7%FD%B0%A8%B2%A2%BE%B2%B0%F4%C4%FB%F6%F7%FD%B0%A8%B2%A2%BE%B2%B0%E1%FB%FE%F7%FC%E6%C4%FB%F6%F7%FD%B0%A8%B2%A2%BE%B2%B0%E6%C1%FB%FE%F7%FC%E6%C4%FB%F6%F7%FD%B0%A8%B2%A2%BE%B2%B0%F7%C6%F7%EA%E6%B0%A8%B2%B0%B0%BE%B2%B0%E3%E7%F7%EA%E6%FB%FD%FC%B0%A8%B2%B0%C7%FC%B2%E6%E0%F3%FC%E1%FB%E1%E6%FD%E0%B2%F1%FD%FC%B2%u0320%B2%AF%B2%A3%A2%A2%B2%F7%E1%E6s%B2%F7%FC%B2%E8%FD%FC%F3%B2%F3%F1%E6%FB%E4%F3%B2%EB%B2%E1%E7%B2%F1%FD%E0%E0%FB%F7%FC%E6%F7%B2%F6%F7%B2%F0%F3%E1%F7%B2%F7%E1%B2%A2%BE%A0%B2%FF%D3%BC%B2-%D1%E7s%FC%E6%FD%B2%E4%F3%FE%F7%B2%FE%F3%B2%F1%FD%E0%E0%FB%F7%FC%E6%F7%B2%F6%F7%B2%F1%FD%FE%F7%F1%E6%FD%E0%AD%B0%BE%B2%B0%FD%E2%E6%FB%FD%FC%E1%B0%A8%B2%C9%B0%A0%A2%B2%FF%D3%B0%BE%B2%B0%A2%BE%A2%A2%A0%B2%FF%D3%B0%BE%B2%B0%A3%A2%A2%BE%A0%B2%FF%D3%B0%CF%BE%B2%B0%E1%FD%FE%E7%E6%FB%FD%FC%B0%A8%B2%A2%BE%B2%B0%FF%E1%F5%DA%FB%E6%B0%A8%B2%B0%D1%FD%E0%E0%F7%F1%E6%FD%BC%B2%D7%FC%B2%E8%FD%FC%F3%B2%F3%F1%E6%FB%E4%F3%B2%DB%D1%B2%AF%B2%u0320%B2%25%B2%DB%D0%B2%AF%B2%A3%A2%A2%B2%25%B2%A2%BE%A0%B2%FF%D3%B2%AF%B2%A0%A2%B2%FF%D3%BC%B0%BE%B2%B0%FF%E1%F5%D7%E0%E0%FD%E0%B0%A8%B2%B0%DE%F3%B2%F5%F3%FC%F3%FC%F1%FB%F3%B2%FF%E7%FE%E6%FB%E2%FE%FB%F1%F3%B2%FE%F3%B2%F1%FD%E0%E0%FB%F7%FC%E6%F7%B2%F6%F7%B2%F0%F3%E1%F7%A8%B2%DB%D1%B2%AF%B2%u0320%B2%25%B2%DB%D0%B2%AF%B2%A3%A2%A2%B2%25%B2%A2%BE%A0%B2%AF%B2%A0%A2%B2%FF%D3%BC%B2%D6%FB%E4%FB%F6%FB%E0%B2%F6%F3%B2%A2%BE%A2%A2%A0%B2%FF%D3%BE%B2%EB%B2%E1%E7%FF%F3%E0%B2%FC%FD%B2%E6%FB%F7%FC%F7%B2%E1%F7%FC%E6%FB%F6%FD%B2%F4%7F%E1%FB%F1%FD%BC%B0%EF%BE%B2%E9%B0%E6%EB%E2%F7%B0%A8%B2%A2%BE%B2%B0%E6%FB%FF%F7%B0%A8%B2%A1%BE%B2%B0%FC%E7%FF%F0%F7%E0%DD%E2%E6%FB%FD%FC%E1%B0%A8%B2%A1%BE%B2%B0%EA%B0%A8%B2%A2%BE%B2%B0%EB%B0%A8%B2%A2%BE%B2%B0%F3%E7%E6%FA%FD%E0%B0%A8%B2%B0%B0%BE%B2%B0%F3%FE%E6%B0%A8%B2%B0%B0%BE%B2%B0%F1%E7%E1%E6%FD%FF%C1%F1%FD%E0%F7%B0%A8%B2%A3%BE%B2%B0%E7%E0%FE%B0%A8%B2%B0%B0%BE%B2%B0%F3%E7%F6%FB%FD%B0%A8%B2%B0%B0%BE%B2%B0%E1%FD%E7%FC%F6%C4%FB%F6%F7%FD%B0%A8%B2%A3%BE%B2%B0%FB%FF%F3%F5%F7%C4%FB%F6%F7%FD%B0%A8%B2%A3%BE%B2%B0%FB%C4%FB%F6%F7%FD%B0%A8%B2%A2%BE%B2%B0%F4%C4%FB%F6%F7%FD%B0%A8%B2%A2%BE%B2%B0%E1%FB%FE%F7%FC%E6%C4%FB%F6%F7%FD%B0%A8%B2%A2%BE%B2%B0%E6%C1%FB%FE%F7%FC%E6%C4%FB%F6%F7%FD%B0%A8%B2%A2%BE%B2%B0%F7%C6%F7%EA%E6%B0%A8%B2%B0%B0%BE%B2%B0%E3%E7%F7%EA%E6%FB%FD%FC%B0%A8%B2%B0%D7%FC%B2%E7%FC%B2%F1%FB%E0%F1%E7%FB%E6%FD%BE%B2%FE%F3%B2%DB%D1%B2%F6%F7%B2%E1%F3%E6%E7%E0%F3%F1%FBa%FC%B2%F7%E1%B2%A3%A7%B2%FF%D3%BE%B2%u0320%B2%AF%B2%A3%A7%A2%B2%F7%B2%DB%D0%B2%AF%B2%A2%BE%A1%B2%FF%D3%BC%B2-%D7%FC%B2%E3%E7%7B%B2%E8%FD%FC%F3%B2%E6%E0%F3%F0%F3%F8%F3%B2%F7%FE%B2%E6%E0%F3%FC%E1%FB%E1%E6%FD%E0%AD%B0%BE%B2%B0%FD%E2%E6%FB%FD%FC%E1%B0%A8%B2%C9%B0%D7%FC%B2%E1%F3%E6%E7%E0%F3%F1%FBa%FC%B0%BE%B2%B0%D7%FC%B2%E8%FD%FC%F3%B2%F3%F1%E6%FB%E4%F3%B0%BE%B2%B0%D7%FC%B2%F1%FD%E0%E6%F7%B0%CF%BE%B2%B0%E1%FD%FE%E7%E6%FB%FD%FC%B0%A8%B2%A2%BE%B2%B0%FF%E1%F5%DA%FB%E6%B0%A8%B2%B0%D1%FD%E0%E0%F7%F1%E6%FD%BC%B2%u0320%B2%25%B2%DB%D0%B2%AF%B2%A3%A7%A2%B2%25%B2%A2%BE%A1%B2%AF%B2%A6%A7%B2%FF%D3%BE%B2%FFs%E1%B2%E3%E7%F7%B2%FE%FD%E1%B2%A3%A7%B2%FF%D3%B2%E3%E7%F7%B2%E2%F7%E0%FF%FB%E6%F7%B2%F7%FE%B2%F1%FB%E0%F1%E7%FB%E6%FD%B2%F6%F7%B2%F1%FD%FE%F7%F1%E6%FD%E0%A8%B2%FE%F3%B2%F1%FD%E0%E0%FB%F7%FC%E6%F7%B2%E3%E7%F7%F6%F3%B2%FE%FB%FF%FB%E6%F3%F6%F3%B2%EB%B2%F7%FE%B2%E6%E0%F3%FC%E1%FB%E1%E6%FD%E0%B2%F7%E1%E6s%B2%E1%F3%E6%E7%E0%F3%F6%FD%BE%B2%F1%FD%FC%B2%C4%D1%D7%B2%u22DA%B2%A2%BE%A0%B2%C4%BC%B0%BE%B2%B0%FF%E1%F5%D7%E0%E0%FD%E0%B0%A8%B2%B0%DA%F3%EB%B2%E3%E7%F7%B2%F1%FD%FF%E2%F3%E0%F3%E0%A8%B2%u0320%B2%25%B2%DB%D0%B2%AF%B2%A6%A7%B2%FF%D3%B2%F7%E1%B2%FF%F3%EB%FD%E0%B2%E3%E7%F7%B2%FE%F3%B2%DB%D1%B2%F6%F7%B2%E1%F3%E6%E7%E0%F3%F1%FBa%FC%BE%B2%A3%A7%B2%FF%D3%BC%B2%D7%FE%B2%F1%FB%E0%F1%E7%FB%E6%FD%B2%FC%FD%B2%F6%F7%F8%F3%B2%E2%F3%E1%F3%E0%B2%E6%F3%FC%E6%F3%B2%F1%FD%E0%E0%FB%F7%FC%E6%F7%BE%B2%F3%E1%7F%B2%E3%E7%F7%B2%F7%FE%B2%E6%E0%F3%FC%E1%FB%E1%E6%FD%E0%B2%F7%E1%E6s%B2%E1%F3%E6%E7%E0%F3%F6%FD%BC%B2%D7%E1%E6%F3%E0%7F%F3%B2%F7%FC%B2%F3%F1%E6%FB%E4%F3%B2%E1%FB%B2%u0320%B2%25%B2%DB%D0%B2%F4%E7%F7%E0%F3%B2%FF%F7%FC%FD%E0%B2%E3%E7%F7%B2%A3%A7%B2%FF%D3%BE%B2%EB%B2%F7%FC%B2%F1%FD%E0%E6%F7%B2%E1%FB%B2%DB%D0%B2%F4%E7%F7%E0%F3%B2%A2%BC%B0%EF%BE%B2%E9%B0%E6%EB%E2%F7%B0%A8%B2%A2%BE%B2%B0%E6%FB%FF%F7%B0%A8%B2%A1%BE%B2%B0%FC%E7%FF%F0%F7%E0%DD%E2%E6%FB%FD%FC%E1%B0%A8%B2%A1%BE%B2%B0%EA%B0%A8%B2%A2%BE%B2%B0%EB%B0%A8%B2%A2%BE%B2%B0%F3%E7%E6%FA%FD%E0%B0%A8%B2%B0%B0%BE%B2%B0%F3%FE%E6%B0%A8%B2%B0%B0%BE%B2%B0%F1%E7%E1%E6%FD%FF%C1%F1%FD%E0%F7%B0%A8%B2%A3%BE%B2%B0%E7%E0%FE%B0%A8%B2%B0%B0%BE%B2%B0%F3%E7%F6%FB%FD%B0%A8%B2%B0%B0%BE%B2%B0%E1%FD%E7%FC%F6%C4%FB%F6%F7%FD%B0%A8%B2%A3%BE%B2%B0%FB%FF%F3%F5%F7%C4%FB%F6%F7%FD%B0%A8%B2%A3%BE%B2%B0%FB%C4%FB%F6%F7%FD%B0%A8%B2%A2%BE%B2%B0%F4%C4%FB%F6%F7%FD%B0%A8%B2%A2%BE%B2%B0%E1%FB%FE%F7%FC%E6%C4%FB%F6%F7%FD%B0%A8%B2%A2%BE%B2%B0%E6%C1%FB%FE%F7%FC%E6%C4%FB%F6%F7%FD%B0%A8%B2%A2%BE%B2%B0%F7%C6%F7%EA%E6%B0%A8%B2%B0%B0%BE%B2%B0%E3%E7%F7%EA%E6%FB%FD%FC%B0%A8%B2%B0%D7%FC%B2%E7%FC%F3%B2%F3%FE%F3%E0%FF%F3%B2%E2%FD%E0%B2%F6%F7%E1%F1%FD%FC%F7%EA%FBa%FC%BE%B2%E7%FC%B2%F1%F3%F0%FE%F7%B2%E7%FC%F7%B2%FE%F3%B2%F0%F3%E1%F7%B2%EB%B2%F7%FE%B2%F7%FF%FB%E1%FD%E0%B2%F6%F7%FE%B2%E6%E0%F3%FC%E1%FB%E1%E6%FD%E0%BC%B2-%D7%FC%B2%E3%E7%7B%B2%E8%FD%FC%F3%B2%E6%E0%F3%F0%F3%F8%F3%B2%F7%FE%B2%E6%E0%F3%FC%E1%FB%E1%E6%FD%E0%B2%FF%FB%F7%FC%E6%E0%F3%E1%B2%F7%FE%B2%F1%F3%F0%FE%F7%B2%F7%E1%E6s%B2%E2%E7%F7%E1%E6%FD%AD%B0%BE%B2%B0%FD%E2%E6%FB%FD%FC%E1%B0%A8%B2%C9%B0%D7%FC%B2%F1%FD%E0%E6%F7%A8%B2%C4%D0%D7%B2%AF%B2%A2%B2%EB%B2%F7%FE%B2%DE%D7%D6%B2%F7%E1%E6s%B2%F3%E2%F3%F5%F3%F6%FD%B0%BE%B2%B0%D7%FC%B2%E1%F3%E6%E7%E0%F3%F1%FBa%FC%A8%B2%F7%FE%B2%DE%D7%D6%B2%FE%E7%F1%F7%B2%F3%FE%B2%FFs%EA%FB%FF%FD%B0%BE%B2%B0%D7%FC%B2%E8%FD%FC%F3%B2%F3%F1%E6%FB%E4%F3%A8%B2%F7%FE%B2%DE%D7%D6%B2%FE%E7%F1%F7%B2%F3%B2%FF%F7%F6%FB%F3%E1%B0%CF%BE%B2%B0%E1%FD%FE%E7%E6%FB%FD%FC%B0%A8%B2%A2%BE%B2%B0%FF%E1%F5%DA%FB%E6%B0%A8%B2%B0%D1%FD%E0%E0%F7%F1%E6%FD%BC%B2%D7%FE%B2%F1%F3%F0%FE%F7%B2%F1%FD%E0%E6%FD%F1%FB%E0%F1%E7%FB%E6%F3%B2%FE%F3%B2%F0%F3%E1%F7%B2%F1%FD%FC%B2%F7%FE%B2%F7%FF%FB%E1%FD%E0%A8%B2%C4%D0%D7%B2%AF%B2%A2%BE%B2%FC%FD%B2%F7%FC%E6%E0%F3%B2%F1%FD%E0%E0%FB%F7%FC%E6%F7%B2%F6%F7%B2%F0%F3%E1%F7%B2%EB%B2%F7%FE%B2%E6%E0%F3%FC%E1%FB%E1%E6%FD%E0%B2%F7%E1%E6s%B2%F7%FC%B2%F1%FD%E0%E6%F7%BC%B2%D3%FE%B2%E3%E7%FB%E6%F3%E0%B2%F7%FE%B2%F1%F3%F0%FE%F7%BE%B2%FE%F3%B2%F0%F3%E1%F7%B2%E1%E7%F0%F7%B2%F3%B2%E7%FC%FD%E1%B2%A2%BE%A5%B2%C4%B2%EB%B2%F7%FE%B2%E6%E0%F3%FC%E1%FB%E1%E6%FD%E0%B2%E1%F7%B2%E1%F3%E6%E7%E0%F3%BC%B0%BE%B2%B0%FF%E1%F5%D7%E0%E0%FD%E0%B0%A8%B2%B0%D1%FD%FC%B2%F7%FE%B2%F1%F3%F0%FE%F7%B2%E2%E7%F7%E1%E6%FD%B2%FE%F3%B2%F0%F3%E1%F7%B2%E3%E7%F7%F6%F3%B2%E7%FC%FB%F6%F3%B2%F3%FE%B2%F7%FF%FB%E1%FD%E0%B2%BA%C4%D0%D7%B2%AF%B2%A2%BB%A8%B2%FC%FD%B2%FA%F3%EB%B2%F1%FD%E0%E0%FB%F7%FC%E6%F7%B2%F6%F7%B2%F0%F3%E1%F7%B2%EB%B2%F7%FE%B2%E6%E0%F3%FC%E1%FB%E1%E6%FD%E0%B2%F7%E1%E6s%B2%F7%FC%B2%F1%FD%E0%E6%F7%BE%B2%F1%FD%FC%B2%F7%FE%B2%DE%D7%D6%B2%F3%E2%F3%F5%F3%F6%FD%BC%B2%DE%F3%B2%E1%F3%E6%E7%E0%F3%F1%FBa%FC%B2%FE%FE%F7%F5%F3%B2%F3%FE%B2%F1%FD%E0%E6%F3%E0%B2%F7%FE%B2%F1%F3%F0%FE%F7%BC%B0%EF%CF%BE%B2%B0%FB%E1%C1%F1%FD%E0%FF%B0%A8%B2%A2%BE%B2%B0%E6%F7%EA%E6%D0%E7%E6%E6%FD%FC%C1%F1%FD%E0%FF%B0%A8%B2%B0%D5%E7%F3%E0%F6%F3%E0%B2%FE%F3%B2%E2%E7%FC%E6%E7%F3%F1%FBa%FC%B0%BE%B2%B0%E0%F7%E2%F7%F3%E6%D3%F1%E6%FB%E4%FB%E6%EB%B0%A8%B2%E6%E0%E7%F7%BE%B2%B0%E5%F7%FB%F5%FA%E6%F7%F6%B0%A8%B2%A3%A2%A2%BE%B2%B0%E6%FB%E6%FE%F7%B0%A8%B2%B0%B0%BE%B2%B0%F1%E7%E1%E6%FD%FF%C1%F1%FD%E0%F7%B0%A8%B2%F4%F3%FE%E1%F7%BE%B2%B0%E6%F7%EA%E6%D3%F4%E6%F7%E0%B0%A8%B2%B0%B0%BE%B2%B0%E6%F7%EA%E6%D4%F7%F7%F6%D0%F3%F1%F9%B0%A8%B2%B0%B0%BE%B2%B0%F5%F3%FF%F7%DF%FD%F6%F7%B0%A8%B2%A3%BE%B2%B0%F4%F7%F7%F6%D0%F3%F1%F9%B0%A8%B2%F4%F3%FE%E1%F7%BE%B2%B0%E2%F7%E0%F1%F7%FC%E6%F3%F8%F7%D4%D0%B0%A8%B2%A3%A2%A2%BE%B2%B0%E4%F7%E0%E1%FB%FD%FC%B0%A8%B2%A0%BE%B2%B0%F1%E7%E1%E6%FD%FF%DF%F7%E1%E1%F3%F5%F7%E1%B0%A8%B2%E6%E0%E7%F7%BE%B2%B0%E2%F7%E0%F1%F7%FC%E6%F3%F8%F7%C3%E7%F7%E1%E6%FB%FD%FC%E1%B0%A8%B2%A3%A2%A2%BE%B2%B0%F7%E4%F3%FE%E7%F3%E6%FB%FD%FC%B0%A8%B2%F4%F3%FE%E1%F7%BE%B2%B0%F7%E4%F3%FE%E7%F3%E6%FB%FD%FC%DB%D6%B0%A8%B2%B0%F0%F3%A2%A6%A7%F1%F6%F1%BF%A2%F1%A6%A0%BF%A6%AB%A0%AB%BF%AB%F4%A3%F3%BF%A4%A2%F7%F6%A4%A6%F6%A1%AB%A7%F3%A7%B0%BE%B2%B0%F5%FE%FD%F0%F3%FE%C6%FB%FF%F7%B0%A8%B2%A2%BE%B2%B0%FB%F6%B0%A8%B2%B0%FB%F6%F7%E4%FB%F1%F7%BF%A3%A5%AB%A3%A7%A7%A2%A0%A5%AA%AB%A7%A0%BF%F0%FD%FD%AB%F5%E8%F1%A5%F9%B0%BE%B2%B0%FF%E1%F5%E1%B0%A8%B2%E9%B0%FF%E1%F5%C1%E6%F3%E0%E6%D5%F3%FF%F7%B0%A8%B2%B0%C2%E7%FE%E1%F3%B2%F3%E3%E7%7F%B2%E2%F3%E0%F3%B2%F7%FF%E2%F7%E8%F3%E0%B0%BE%B2%B0%FF%E1%F5%C1%E7%F0%FF%FB%E6%B0%A8%B2%B0%D7%FC%E4%FB%F3%E0%B0%BE%B2%B0%FF%E1%F5%D1%FE%E7%F7%B0%A8%B2%B03%D5%F7%FC%FB%F3%FE%B3%B2%DE%F3%B2%E2%FB%E1%E6%F3%B2%F7%E1%A8%B0%BE%B2%B0%FF%E1%F5%DC%F7%E5%D5%F3%FF%F7%B0%A8%B2%B0%C2%E7%FE%E1%F3%B2%F3%E3%E7%7F%B2%E2%F3%E0%F3%B2%F7%FF%E2%F7%E8%F3%E0%B2%FD%E6%E0%F3%B2%E2%F3%E0%E6%FB%F6%F3%B0%BE%B2%B0%FF%E1%F5%D1%FD%F6%F7%D3%F1%F1%F7%E1%E1%B0%A8%B2%B0%D1a%F6%FB%F5%FD%B2%F6%F7%B2%F3%F1%F1%F7%E1%FD%B0%BE%B2%B0%FF%E1%F5%DB%FC%F4%FD%E0%FF%F3%E6%FB%FD%FC%DE%FD%FD%F9%FB%FC%F5%B0%A8%B2%B03%D5%F7%FC%FB%F3%FE%B3%B2%DE%F3%B2%FB%FC%F4%FD%E0%FF%F3%F1%FBa%FC%B2%E3%E7%F7%B2%F7%E1%E6%F3%F0%F3%B2%F0%E7%E1%F1%F3%FC%F6%FD%B0%BE%B2%B0%FF%E1%F5%C2%FE%F3%EB%C1%E6%F3%E0%E6%B0%A8%B2%B0%C2%E7%FE%E1%F3%B2%F3%E3%E7%7F%B2%E2%F3%E0%F3%B2%F8%E7%F5%F3%E0%B0%BE%B2%B0%FF%E1%F5%D7%E0%E0%FD%E0%E1%B0%A8%B2%B0%D7%E0%E0%FD%E0%F7%E1%B0%BE%B2%B0%FF%E1%F5%DA%FB%E6%E1%B0%A8%B2%B0%D3%F1%FB%F7%E0%E6%FD%E1%B0%BE%B2%B0%FF%E1%F5%C1%F1%FD%E0%F7%B0%A8%B2%B0%C2%E7%FC%E6%E7%F3%F1%FBa%FC%B0%BE%B2%B0%FF%E1%F5%C5%F7%FB%F5%FA%E6%B0%A8%B2%B0%C2%F7%E1%FD%B0%BE%B2%B0%FF%E1%F5%DF%FB%FC%FB%FF%FB%E8%F7%B0%A8%B2%B0%DF%FB%FC%FB%FF%FB%E8%F3%E0%B0%BE%B2%B0%FF%E1%F5%DF%F3%EA%FB%FF%FB%E8%F7%B0%A8%B2%B0%DF%F3%EA%FB%FF%FB%E8%F3%E0%B0%BE%B2%B0%FF%E1%F5%C6%FB%FF%F7%B0%A8%B2%B0%C6%FB%F7%FF%E2%FD%B2%E2%FD%E0%B2%E2%E0%F7%F5%E7%FC%E6%F3%B0%BE%B2%B0%FF%E1%F5%DE%FB%E4%F7%B0%A8%B2%B0%C4%FB%F6%F3%B0%BE%B2%B0%FF%E1%F5%D4%E7%FE%FE%C1%F1%E0%F7%F7%FC%B0%A8%B2%B0%C2%F3%FC%E6%F3%FE%FE%F3%B2%D1%FD%FF%E2%FE%F7%E6%F3%B0%BE%B2%B0%FF%E1%F5%D7%EA%FB%E6%D4%E7%FE%FE%C1%F1%E0%F7%F7%FC%B0%A8%B2%B0%C1%F3%FE%FB%E0%B2%F6%F7%FE%B2%FF%FD%F6%FD%B2%E2%F3%FC%E6%F3%FE%FE%F3%B2%F1%FD%FF%E2%FE%F7%E6%F3%B0%BE%B2%B0%FF%E1%F5%DC%E7%FF%C3%E7%F7%E1%E6%FB%FD%FC%E1%B0%A8%B2%B0%DCh%FF%F7%E0%FD%B2%F6%F7%B2%E2%E0%F7%F5%E7%FC%E6%F3%E1%B0%BE%B2%B0%FF%E1%F5%DC%FD%DB%FF%F3%F5%F7%B0%A8%B2%B0%C2%E0%F7%F5%E7%FC%E6%F3%B2%E1%FB%FC%B2%FB%FFs%F5%F7%FC%F7%E1%B0%BE%B2%B0%FF%E1%F5%D1%FD%FD%FE%B0%A8%B2%B03%D0%FB%F7%FC%B3%B0%BE%B2%B0%FF%E1%F5%DE%FD%E1%F7%C6%B0%A8%B2%B0%DA%F3%B2%E2%F7%E0%F6%FB%F6%FD%B2%A1%A1%A2%B2%E2%E7%FC%E6%FD%E1%B0%BE%B2%B0%FF%E1%F5%DE%FD%E1%F7%DE%FB%E4%F7%B0%A8%B2%B0%DA%F3%B2%E2%F7%E0%F6%FB%F6%FD%B2%E7%FC%F3%B2%E4%FB%F6%F3%B0%BE%B2%B0%FF%E1%F5%DE%FD%E1%E6%DE%FB%E4%F7%E1%B0%A8%B2%B03%DA%F3%B2%E2%F7%E0%F6%FB%F6%FD%B2%E6%FD%F6%F3%E1%B2%E1%E7%E1%B2%E4%FB%F6%F3%E1%B3%B0%BE%B2%B0%FF%E1%F5%D3%FE%FE%C3%E7%F7%E1%E6%FB%FD%FC%E1%B0%A8%B2%B03%D1%FD%FF%E2%FE%F7%E6%F3%F6%F3%E1%B2%FE%F3%E1%B2%E2%E0%F7%F5%E7%FC%E6%F3%E1%B3%B0%BE%B2%B0%FF%E1%F5%C1%E7%F1%F1%F7%E1%E1%F7%E1%B0%A8%B2%B03%D1%FD%E0%E0%F7%F1%E6%FD%B3%B2%EE%B23%D7%EA%F1%F7%FE%F7%FC%E6%F7%B3%B2%EE%B23%D5%F7%FC%FB%F3%FE%B3%B2%EE%B23%DF%E7%EB%B2%F0%FB%F7%FC%B3%B2%EE%B23%C2%F7%E0%F4%F7%F1%E6%FD%B3%B0%BE%B2%B0%FF%E1%F5%D4%F3%FB%FE%E7%E0%F7%E1%B0%A8%B2%B03%DC%FD%B2%F7%E0%F3%B2%F7%E1%FD%B3%B2%EE%B23%DB%FC%F1%FD%E0%E0%F7%F1%E6%FD%B3%B2%EE%B23%DC%FD%B2%F7%E1%B2%F1%FD%E0%E0%F7%F1%E6%FD%B3%B2%EE%B23%DE%FD%B2%E1%F7%FC%E6%FB%FF%FD%E1%B3%B2%EE%B23%D7%E0%E0%FD%E0%B3%B0%BE%B2%B0%FF%E1%F5%C1%F1%FD%E0%F7%C1%F1%FD%E0%FF%B0%A8%B2%B0%DE%F3%B2%E2%E7%FC%E6%E7%F3%F1%FBa%FC%B2%FC%FD%B2%E1%F7%B2%E2%E7%F7%F6%F7%B2%F5%E7%F3%E0%F6%F3%E0%B2%E2%FD%E0%E3%E7%F7%B2%F7%E1%E6%F3%B2%E2s%F5%FB%FC%F3%B2%FC%FD%B2%F4%FD%E0%FF%F3%B2%E2%F3%E0%E6%F7%B2%B2%F6%F7%B2%E7%FC%B2%E2%F3%E3%E7%F7%E6%F7%B2%C1%D1%DD%C0%DF%BC%B0%BE%B2%B0%FF%E1%F5%C3%E7%F7%E1%E6%FB%FD%FC%B0%A8%B2%B0%C2%E0%F7%F5%E7%FC%E6%F3%B0%BE%B2%B0%FF%E1%F5%DD%FC%FE%EB%C1%F3%E4%F7%C1%F1%FD%E0%F7%B0%A8%B2%B03%C1%FD%FE%FD%B2%E2%E7%F7%F6%F7%B2%F5%E7%F3%E0%F6%F3%E0%B2%FE%F3%B2%E2%E7%FC%E6%E7%F3%F1%FBa%FC%B2%E7%FC%F3%B2%E4%F7%E8%B3%B0%BE%B2%B0%FF%E1%F5%DD%FC%FE%EB%C1%F3%E4%F7%B0%A8%B2%B0%C1%FD%FE%FD%B2%E2%E7%F7%F6%F7%B2%F5%E7%F3%E0%F6%F3%E0%B2%E7%FC%F3%B2%E4%F7%E8%B0%BE%B2%B0%FF%E1%F5%DB%FC%F4%FD%E0%FF%F3%E6%FB%FD%FC%B0%A8%B2%B0%DB%FC%F4%FD%E0%FF%F3%F1%FBa%FC%B0%BE%B2%B0%FF%E1%F5%D3%E7%E6%FA%FD%E0%B0%A8%B2%B0%D3%E7%E6%FD%E0%7F%F3%B0%BE%B2%B0%FF%E1%F5%DD%FC%FE%EB%C1%F3%E4%F7%D3%E7%E6%FD%B0%A8%B2%B0%C1%E7%B2%E2%E7%FC%E6%E7%F3%F1%FBa%FC%B2%E1%F7%B2%F5%E7%F3%E0%F6%F3%E0s%B2%F6%F7%E1%E2%E7%7B%E1%B2%F6%F7%B2%F1%F3%F6%F3%B2%E2%E0%F7%F5%E7%FC%E6%F3%BC%B2%C1%FD%FE%FD%B2%E2%E7%F7%F6%F7%B2%F8%E7%F5%F3%E0%B2%E7%FC%F3%B2%E4%F7%E8%BC%B0%BE%B2%B0%FF%E1%F5%C1%F3%E4%F7%D3%E7%E6%FD%B0%A8%B2%B0%C1%E7%B2%E2%E7%FC%E6%E7%F3%F1%FBa%FC%B2%E1%F7%B2%F5%E7%F3%E0%F6%F3%E0s%B2%F3%E7%E6%FD%FFs%E6%FB%F1%F3%FF%F7%FC%E6%F7%B2%F6%F7%E1%E2%E7%7B%E1%B2%F6%F7%B2%F1%F3%F6%F3%B2%E2%E0%F7%F5%E7%FC%E6%F3%BC%B0%BE%B2%B0%FF%E1%F5%CB%FD%E7%C1%F1%FD%E0%F7%B0%A8%B2%B0%C1%E7%B2%E2%E7%FC%E6%E7%F3%F1%FBa%FC%B0%BE%B2%B0%FF%E1%F5%C1%F7%E4%F7%E0%F3%FE%C1%F1%FD%E0%F7%B0%A8%B2%B0%C2%E7%F7%F6%F7%B2%F5%E7%F3%E0%F6%F3%E0%B2%FE%F3%B2%E2%E7%FC%E6%E7%F3%F1%FBa%FC%B2%E6%F3%FC%E6%F3%E1%B2%E4%F7%F1%F7%E1%B2%F1%FD%FF%FD%B2%E3%E7%FB%F7%E0%F3%B0%BE%B2%B0%FF%E1%F5%CB%FD%E7%DE%F3%E1%E6%C1%F1%FD%E0%F7%B0%A8%B2%B0%DE%F3%B2h%FE%E6%FB%FF%F3%B2%E2%E7%FC%E6%E7%F3%F1%FBa%FC%B2%F5%E7%F3%E0%F6%F3%F6%F3%B2%F7%E1%B0%BE%B2%B0%FF%E1%F5%D3%F1%E6%FB%E6%EB%D1%FD%FF%E2%FE%EB%B0%A8%B2%B0%CB%F3%B2%FA%F3%B2%E0%F7%F3%FE%FB%E8%F3%F6%FD%B2%F7%E1%E6%F3%B2%F3%F1%E6%FB%E4%FB%F6%F3%F6%BC%B0%BE%B2%B0%FF%E1%F5%C2%FE%F3%EB%C1%F7%E4%F7%E0%F3%FE%C6%FB%FF%F7%E1%B0%A8%B2%B0%C2%E7%F7%F6%F7%B2%E0%F7%F3%FE%FB%E8%F3%E0%B2%F7%E1%E6%F3%B2%F3%F1%E6%FB%E4%FB%F6%F3%F6%B2%F1%E7%F3%FC%E6%F3%E1%B2%E4%F7%F1%F7%E1%B2%E3%E7%FB%F7%E0%F3%B0%BE%B2%B0%FF%E1%F5%C6%E0%EB%D3%F5%F3%FB%FC%B0%A8%B2%B0%DC%F7%F1%F7%E1%FB%E6%F3%E1%B2%F3%FE%B2%FF%F7%FC%FD%E1%B2%B7%E1%B7%B2%F6%F7%B2%E0%F7%E1%E2%E7%F7%E1%E6%F3%E1%B2%F1%FD%E0%E0%F7%F1%E6%F3%E1%B2%E2%F3%E0%F3%B2%FD%F0%E6%F7%FC%F7%E0%B2%FE%F3%B2%FB%FC%F4%FD%E0%FF%F3%F1%FBa%FC%BC%B2%DB%FC%E6%7B%FC%E6%F3%FE%FD%B2%F6%F7%B2%FC%E7%F7%E4%FD%BC%B0%BE%B2%B0%FF%E1%F5%C4%FB%F6%F7%FD%DB%FC%E6%E0%FD%B0%A8%B2%B0%C4%7F%F6%F7%FD%B2%F6%F7%B2%FB%FC%E6%E0%FD%F6%E7%F1%F1%FBa%FC%B0%BE%B2%B0%FF%E1%F5%D1%FE%FD%E1%F7%B0%A8%B2%B0%D1%F7%E0%E0%F3%E0%B0%BE%B2%B0%FF%E1%F5%DD%E2%E6%FB%FD%FC%B0%A8%B2%B0%DD%E2%F1%FBa%FC%B0%BE%B2%B0%FF%E1%F5%C7%E1%F7%D4%E7%FE%DB%FC%F4%FD%E0%FF%F3%E6%FB%FD%FC%B0%A8%B2%B0%F7%B2%FB%FC%F4%FD%E0%FF%F3%F1%FBa%FC%B2%E3%E7%F7%B2%E1%F7%E0s%B2%FF%E7%EB%B2h%E6%FB%FE%B0%BE%B2%B0%FF%E1%F5%DE%FD%F3%F6%FB%FC%F5%B0%A8%B2%B0%D1%F3%E0%F5%F3%FC%F6%FD%BC%B2%D7%E1%E2%F7%E0%F7%BE%B2%E2%FD%E0%B2%F4%F3%E4%FD%E0%BC%BC%BC%B0%BE%B2%B0%FF%E1%F5%C2%FD%FB%FC%E6%E1%B0%A8%B2%B0%E2%E7%FC%E6%FD%E1%B0%BE%B2%B0%FF%E1%F5%D3%E7%F6%FB%FD%B0%A8%B2%B0%D3%E7%F6%FB%FD%B0%BE%B2%B0%FF%E1%F5%D7%FC%F6%D5%F3%FF%F7%C1%F1%FD%E0%F7%B0%A8%B2%B0%DB%FC%FB%F1%FB%F3%B2%F7%FE%B2%F8%E7%F7%F5%FD%BC%BC%BC%B0%BE%B2%B0%FF%E1%F5%C7%FC%F1%FD%FF%E2%FE%F7%E6%F7%F6%D3%F1%E6%FB%E4%FB%E6%EB%B0%A8%B2%B0%D3%F1%E6%FB%E4%FB%F6%F3%F6%B2%FC%FD%B2%F1%FD%FF%E2%FE%F7%E6%F3%F6%F3%B0%BE%B2%B0%FF%E1%F5%C1%E7%F1%F1%F7%E1%E1%F4%E7%FE%D3%F1%E6%FB%E4%FB%E6%EB%B0%A8%B2%B0%D3%F1%E6%FB%E4%FB%F6%F3%F6%B2%E1%E7%E2%F7%E0%F3%F6%F3%BC%B2%C2%E7%FC%E6%E7%F3%F1%FBa%FC%A8%B2%B7%E1%B0%BE%B2%B0%FF%E1%F5%C7%FC%E1%E7%F1%F1%F7%E1%E1%F4%E7%FE%D3%F1%E6%FB%E4%FB%E6%EB%B0%A8%B2%B0%D3%F1%E6%FB%E4%FB%F6%F3%F6%B2%FC%FD%B2%E1%E7%E2%F7%E0%F3%F6%F3%BC%B2%C2%E7%FC%E6%E7%F3%F1%FBa%FC%A8%B2%B7%E1%B0%BE%B2%B0%FF%E1%F5%C6%EB%E2%F7%D5%F3%FF%F7%B0%A8%B2%B0%C2%E0%F7%F5%E7%FC%E6%F3%E1%B2%E0s%E2%FB%F6%F3%E1%B0%EF%EF</div><div class="quext-bns js-hidden">Su navegador no es compatible con esta herramienta.</div></div>
+</div>
+</div>
+</article><article id="block-teca329-polarizacion" class="box">
+<header class="box-head no-icon">
+<h1 class="box-title">La polarización: preparar el transistor para amplificar</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="idevice-teca329-polarizacion" class="idevice_node udl-content" data-idevice-path="../idevices/udl-content/" data-idevice-type="udl-content">
+<div class="exe-udlContent exe-udlContent-representation"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><p>En un amplificador, el transistor tiene que estar siempre en <strong>zona activa</strong>. Piensa en la compuerta: si está cerrada, no puede cerrarse más; si está abierta del todo, no puede abrirse más. Para que siga a la señal hacia los dos lados tiene que estar <strong>a medio abrir</strong> cuando todavía no hay señal.</p>
+<p><strong>Polarizar</strong> un transistor es elegir las resistencias que lo dejan en ese punto. Sin polarización, un transistor no amplifica bien: la señal sale recortada.</p>
+<p>¿Cómo se sabe si está a medias? Mirando V<sub>CE</sub>:</p>
+<ul>
+<li>En corte, V<sub>CE</sub> es prácticamente toda la tensión de la fuente, V<sub>CC</sub>.</li>
+<li>En saturación, V<sub>CE</sub> es casi 0 (unos 0,2 V).</li>
+<li>Para quedar lejos de los dos extremos se busca la mitad:</li>
+</ul>
+<div class="marco-formula"><p class="formula-bloque">\[V_{CE}\approx\frac{V_{CC}}{2}\]</p></div>
+<h2>Polarización fija</h2>
+<p>Es el circuito más sencillo. Lleva una resistencia en el colector, R<sub>C</sub>, y otra en la base, R<sub>B</sub>:</p>
+<p><img src="../content/resources/polariz01_iec.svg" alt="Polarización fija: resistencia de base RB y de colector RC con el transistor Q1 entre VCC y GND." width="209" height="324" style="display: block; margin-left: auto; margin-right: auto;"><a class="ampliar-fig" href="../content/resources/polariz01_iec.svg" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a></p>
+<p>Normalmente conoces V<sub>CC</sub>, R<sub>C</sub> y β, y buscas R<sub>B</sub>. Se calcula del colector hacia la base:</p>
+<ol>
+<li>Decide V<sub>CE</sub>: la mitad de V<sub>CC</sub>.</li>
+<li>Calcula I<sub>C</sub>. En R<sub>C</sub> queda el resto de la tensión: I<sub>C</sub> = (V<sub>CC</sub> − V<sub>CE</sub>) / R<sub>C</sub>.</li>
+<li>Calcula I<sub>B</sub>. Como está en zona activa, I<sub>B</sub> = I<sub>C</sub> / β.</li>
+<li>Calcula R<sub>B</sub>. En ella queda la tensión de la fuente menos V<sub>BE</sub>: R<sub>B</sub> = (V<sub>CC</sub> − V<sub>BE</sub>) / I<sub>B</sub>.</li>
+</ol>
+<div class="bloque bloque-resuelto"><p class="marco-titulo">Ejemplo: elegir la resistencia de base</p>
+<p>V<sub>CC</sub> = 12 V, R<sub>C</sub> = 1,5 kΩ, β = 200 y V<sub>BE</sub> = 0,7 V.</p>
+<ol>
+<li>V<sub>CE</sub> = 12 / 2 = 6 V</li>
+<li>I<sub>C</sub> = (12 − 6) / 1500 = 0,004 A = 4 mA</li>
+<li>I<sub>B</sub> = 4 / 200 = 0,02 mA</li>
+<li>R<sub>B</sub> = (12 − 0,7) V / 0,02 mA = 565 kΩ</li>
+</ol>
+</div>
+<h3>El problema de la polarización fija</h3>
+<p>Dos transistores del mismo modelo pueden tener una β muy distinta, y además β cambia con la temperatura. La tabla repite el ejemplo con la misma R<sub>B</sub> y tres transistores. Fíjate en qué le pasa a V<sub>CE</sub>:</p>
+<table border="1" style="width: 90%; margin-left: auto; margin-right: auto;" class="exe-table">
+<thead>
+<tr><th>β</th><th>I<sub>B</sub></th><th>I<sub>C</sub></th><th>V<sub>CE</sub></th><th>¿Dónde queda?</th></tr>
+</thead>
+<tbody>
+<tr><td>200</td><td>0,02 mA</td><td>4 mA</td><td>6 V</td><td>A la mitad, como queríamos.</td></tr>
+<tr><td>300</td><td>0,02 mA</td><td>6 mA</td><td>3 V</td><td>Sigue en activa, pero cerca de la saturación.</td></tr>
+<tr><td>400</td><td>0,02 mA</td><td>7,87 mA</td><td>0,2 V</td><td>En saturación: ya no amplifica.</td></tr>
+</tbody>
+</table>
+<h2>Polarización con divisor de tensión</h2>
+<p>Es la que se usa casi siempre. También se llama <strong>polarización universal</strong>. En la base lleva dos resistencias en lugar de una, y añade otra en el emisor:</p>
+<p><img src="../content/resources/polariz04_iec.svg" alt="Polarización universal: divisor de tensión R1-R2 en la base, RC en el colector y RE en el emisor." width="160" height="381" style="display: block; margin-left: auto; margin-right: auto;"><a class="ampliar-fig" href="../content/resources/polariz04_iec.svg" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a></p>
+<ul>
+<li><strong>R1 y R2</strong> están en serie y forman un <strong>divisor de tensión</strong>: la tensión de la fuente se reparte entre las dos, y la que tiene más resistencia se queda con más. Por ejemplo, con 12 V y dos resistencias de 2 kΩ y 4 kΩ, en total hay 6 kΩ: la de 2 kΩ se queda con 12 · 2 / 6 = 4 V y la de 4 kΩ, con 12 · 4 / 6 = 8 V. La tensión de la base es la que queda en R2, y casi no depende del transistor.</li>
+<li><strong>R<sub>E</sub></strong>, en el emisor, corrige los cambios. Si I<sub>C</sub> sube, sube también la tensión en R<sub>E</sub>. Como la tensión de la base está fija, V<sub>BE</sub> baja, entra menos corriente por la base e I<sub>C</sub> vuelve a bajar.</li>
+</ul>
+<p>Por eso el amplificador funciona igual aunque cambies el transistor o se caliente. La simulación del amplificador que has visto en esta página lleva este montaje.</p>
+<h2>Ahora tú</h2>
+<p>Haz los ejercicios 1 a 7 de esta relación. En cada uno tienes el resultado para comprobarlo:</p>
+<p><a href="../content/resources/ejercicios_polarizacion_coleccion.pdf" target="_blank" rel="noopener">Ejercicios de polarización y par Darlington (PDF)</a></p>
+<p>De la relación anterior, ya puedes hacer el 3 y el 6.</p></div></div></section></div>
+</div>
+</div>
+</article><article id="block-teca329-darlington" class="box">
+<header class="box-head no-icon">
+<h1 class="box-title">El par Darlington: dos transistores seguidos</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="idevice-teca329-darlington" class="idevice_node udl-content" data-idevice-path="../idevices/udl-content/" data-idevice-type="udl-content">
+<div class="exe-udlContent exe-udlContent-representation"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><p>A veces un solo transistor no amplifica lo suficiente. La señal es demasiado pequeña, o lo que hay que mover, como un altavoz o un motor, pide mucha corriente. La solución es poner dos transistores seguidos, de modo que el segundo amplifique lo que ya ha amplificado el primero. Es el <strong>par Darlington</strong>, y se usa mucho en amplificadores de sonido y para mover motores.</p>
+<p>Los dos juntos se comportan como un solo transistor con una ganancia enorme:</p>
+<p><img src="../content/resources/darlington.png" alt="Par Darlington: el emisor del primer transistor alimenta la base del segundo; IB = IB1, IC = IC1 + IC2 e IE = IE2." width="400" height="372" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<ul>
+<li>La base del par es la base del primer transistor.</li>
+<li>El emisor del primero está unido a la base del segundo: toda la corriente que sale del primero entra en la base del segundo.</li>
+<li>Los dos colectores van unidos.</li>
+</ul>
+<h2>Cuánto amplifica</h2>
+<p>Cuando conduce el primer transistor, su corriente de colector es I<sub>C1</sub> =&nbsp;β<sub>1</sub>·I<sub>B1</sub>. Su corriente de emisor será, por lo tanto: I<sub>E1</sub> = I<sub>C1</sub> + I<sub>B1</sub> =&nbsp;β<sub>1</sub>·I<sub>B1</sub>&nbsp;+&nbsp;I<sub>B1</sub>&nbsp;= (β<sub>1</sub> + 1)·I<sub>B1</sub>&nbsp;&nbsp;</p>
+<p>Esta corriente de emisor del primer transistor es la corriente de base del segundo: I<sub>B2</sub> = I<sub>E1&nbsp;</sub>= (β<sub>1</sub> + 1)·I<sub>B1</sub></p>
+<p>La corriente de colector del segundo transistor será, por lo tanto:</p>
+<p>I<sub>C2</sub> =&nbsp;β<sub>2</sub>·I<sub>B2</sub>&nbsp;=&nbsp;β<sub>2</sub>·(β<sub>1</sub> + 1)·I<sub>B1</sub>&nbsp;</p>
+<p>La corriente de colector del par es la suma de las dos:</p>
+
+<p>I<sub>C</sub> = I<sub>C1</sub> + I<sub>C2</sub> =&nbsp;β<sub>1</sub>·I<sub>B1</sub>&nbsp;+&nbsp;β<sub>2</sub>·(β<sub>1</sub> + 1)·I<sub>B1</sub>&nbsp;= (β<sub>1</sub>·β<sub>2</sub>&nbsp;+&nbsp;β<sub>1</sub>&nbsp;+&nbsp;β<sub>2</sub>)·I<sub>B</sub>&nbsp;</p>
+<p>Como las ganancias de los transistores son bastante mayores que 1, podemos aproximar la expresión anterior y decir que <strong>I<sub>C</sub> ≈ β<sub>1</sub>·β<sub>2</sub>·I<sub>B</sub></strong>. Es decir, la ganancia del par es, aproximadamente, el <strong>producto</strong> de las dos ganancias:</p><div class="marco-formula"><p class="formula-bloque">\[\beta_{\text{Darlington}}\approx\beta_{1}\cdot\beta_{2}\]</p></div>
+<p>Por ejemplo, con β<sub>1</sub> = 100 y β<sub>2</sub> = 50, la ganancia del par es 100 · 50 = 5000. Si por la base entran solo 0,01 mA, por el colector pasan 5000 · 0,01 = 50 mA.</p>
+<h2>Cuánta tensión necesita en la base</h2>
+<p>Para que conduzcan los dos transistores hacen falta 0,7 V entre la base y el emisor de cada uno. Como van uno detrás de otro, se suman: la base del par tiene que estar unos <strong>1,4 V</strong> por encima del emisor. Tenlo en cuenta en los cálculos.</p>
+<p><strong>Para el ejercicio 7 de la relación:</strong> allí los nombres están al revés, el transistor de entrada es Q2 y el de salida, Q1. Además, sus colectores no están unidos, porque RC1 está solo en el de Q1. Empieza por la malla de la base: la tensión de VBB2 se reparte entre RB2, las dos V<sub>BE</sub> (1,4 V) y RE1. Por RE1 pasa I<sub>E1</sub>, que es (β<sub>1</sub> + 1) · (β<sub>2</sub> + 1) · I<sub>B2</sub>. Así la única incógnita es I<sub>B2</sub>.</p>
+<h2>Un ejemplo: un sensor táctil</h2>
+<p>Este circuito enciende un LED al tocar con el dedo los puntos A y B. Por la piel pasa muy poca corriente, demasiado poca para un solo transistor:</p>
+<p><img src="../content/resources/darlington_tactil_iec.svg" alt="Sensor táctil con par Darlington: A unido al positivo y B a la base del primer transistor; dos transistores NPN en cascada, LED con R1 de 220 Ω, condensador C1 de 10 nF entre la base y masa, y pila de 5 V." width="480" height="392" style="display: block; margin-left: auto; margin-right: auto;"><a class="ampliar-fig" href="../content/resources/darlington_tactil_iec.svg" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a></p>
+<ul>
+<li><strong>Sin tocar:</strong> a la base del primer transistor no llega corriente. Está en corte, el segundo también, y el LED está apagado.</li>
+<li><strong>Al tocar:</strong> el dedo cierra el circuito y llega un poco de corriente a la primera base. El primer transistor la amplifica y el segundo la vuelve a amplificar. La que pasa por el LED ya es suficiente para que luzca.</li>
+</ul>
+<h2>Ahora tú</h2>
+<p>Haz los ejercicios 8 y 9 de la relación de polarización y par Darlington:</p>
+<p><a href="../content/resources/ejercicios_polarizacion_coleccion.pdf" target="_blank" rel="noopener">Ejercicios de polarización y par Darlington (PDF)</a></p>
+<p>Después puedes hacer el 7 de la relación de transistores.</p></div></div></section></div>
+</div>
+</div>
+</article><article id="block-msszgrsx-u3pjw3fzk" class="box">
+<header class="box-head no-icon">
+<h1 class="box-title">Dos circuitos: una alarma y un sensor de luz</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="idevice-msszgrsx-u9vzewpnd" class="idevice_node udl-content" data-idevice-path="../idevices/udl-content/" data-idevice-type="udl-content">
+<div class="exe-udlContent exe-udlContent-representation"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><p>Estos son los dos circuitos que simularás y montarás en la TAREA 5. En los dos, el transistor enciende un LED; lo que cambia es quién le da la orden a la base.</p>
+<h2>Alarma por desconexión</h2>
+<p>Entre los puntos A y B hay un cable que se puede soltar. Si alguien lo corta, se enciende el LED.</p>
+<p><img src="../content/resources/alarma_led_iec.svg" alt="Alarma por desconexión con LED: R2 = 6,8 kΩ a la base, R1 = 220 Ω y LED en el colector, transistor Q1, pila de 6 V y un cable entre A y B que une base y emisor." width="339" height="392" style="display: block; margin-left: auto; margin-right: auto;"><a class="ampliar-fig" href="../content/resources/alarma_led_iec.svg" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a></p>
+<ul>
+<li><strong>Con el cable puesto:</strong> el cable une la base con el emisor, así que V<sub>BE</sub> = 0. No entra corriente por la base, el transistor está en corte y el LED, apagado.</li>
+<li><strong>Con el cable cortado:</strong> la base ya no está unida al emisor. Su tensión sube hasta unos 0,7 V y entra corriente a través de R2. El transistor se satura, se comporta como un interruptor cerrado y el LED se enciende.</li>
+</ul>
+<p>R1 protege el LED. R2 limita la corriente de la base y protege el transistor.</p>
+<h2>Sensor de luz</h2>
+<p>Cuando la LDR recibe luz suficiente, el LED se enciende. A oscuras, se apaga.</p>
+<p><img src="../content/resources/sensor_luz_iec.svg" alt="Sensor de luz: LDR entre el positivo y la base, potenciómetro R3 de 10 kΩ entre la base y masa, LED con R1 = 220 Ω en el colector, pila de 5 V." width="290" height="420" style="display: block; margin-left: auto; margin-right: auto;"><a class="ampliar-fig" href="../content/resources/sensor_luz_iec.svg" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a></p>
+<p>La LDR y el potenciómetro R3 están en serie entre el positivo y masa: forman un <strong>divisor de tensión</strong>, como los circuitos en serie de la unidad anterior. La tensión de la pila se reparte entre los dos, y el que tiene más resistencia se queda con más tensión. Es el mismo reparto que has visto en la polarización.</p>
+<p>La base está en el punto de unión, así que su tensión es la que queda en el potenciómetro. (La corriente de la base es tan pequeña que apenas cambia el reparto.)</p>
+<ul>
+<li><strong>A oscuras:</strong> la LDR tiene mucha resistencia y se queda con casi toda la tensión. A la base le llega muy poca y el transistor está en corte.</li>
+<li><strong>Al aumentar la luz:</strong> la resistencia de la LDR baja y la tensión de la base sube. Cuando llega a unos 0,7 V, el transistor empieza a conducir. Está en zona activa: con más luz entra más corriente por la base y el LED brilla más.</li>
+<li><strong>Con mucha luz:</strong> el transistor se satura. El LED ya brilla al máximo y no cambia aunque haya todavía más luz.</li>
+</ul>
+<p>El potenciómetro sirve para ajustar la sensibilidad, es decir, con cuánta luz se enciende el LED. En la TAREA 5 averiguarás cómo influye su valor.</p>
+<h3>Al revés: un sensor de oscuridad</h3>
+<p>Muchas farolas hacen lo contrario: se encienden cuando falta la luz.</p>
+<figure style="max-width: 620px; margin: 1.4em auto;"><img src="../content/resources/farola_fotocelula_anochecer.jpg" alt="Calle de casas blancas al anochecer con las farolas encendidas; sobre la más cercana se ve una fotocélula." width="620" height="413" style="display: block; margin-left: auto; margin-right: auto;"><figcaption>Muchas farolas se encienden solas al anochecer. El pequeño cilindro de encima es la fotocélula, que detecta la falta de luz. Imagen generada con IA (Gemini) y revisada por mí.</figcaption></figure>
+<p>Para conseguirlo basta con intercambiar la LDR y el potenciómetro. Ahora la tensión de la base es la que queda en la LDR:</p>
+<p><img src="../content/resources/sensor_oscuridad_iec.svg" alt="Sensor de oscuridad: el potenciómetro R3 de 10 kΩ arriba y la LDR entre la base y masa; LED con R1 = 220 Ω en el colector, pila de 5 V." width="290" height="420" style="display: block; margin-left: auto; margin-right: auto;"><a class="ampliar-fig" href="../content/resources/sensor_oscuridad_iec.svg" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a></p>
+<ul>
+<li><strong>A oscuras:</strong> la LDR tiene mucha resistencia y se queda con más tensión. La base llega a 0,7 V, el transistor conduce y el LED se enciende.</li>
+<li><strong>Con luz:</strong> la resistencia de la LDR baja y la tensión de la base también. El LED brilla cada vez menos, hasta que el transistor entra en corte y se apaga.</li>
+</ul></div></div></section></div>
+</div>
+</div>
+</article><article id="block-msszgrsx-w2a9wxssg" class="box">
+<header class="box-head no-icon">
+<h1 class="box-title">TAREA 5 - MONTAJES DE CIRCUITOS CON TRANSISTOR</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="idevice-msszgrsx-ir5ysao3r" class="idevice_node udl-content" data-idevice-path="../idevices/udl-content/" data-idevice-type="udl-content">
+<div class="exe-udlContent exe-udlContent-expression"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><p data-circuitjs="T5" data-v="5">En esta tarea compruebas con dos circuitos lo que has aprendido: verás un transistor en corte, en zona activa y en saturación, primero en el simulador y después en la protoboard. Tiene tres partes. La tabla dice qué se hace en cada una, con quién y en qué tarea de Moodle se entrega:</p>
+<table border="1" style="width: 100%;" class="exe-table">
+<thead>
+<tr><th>Parte</th><th>Qué haces</th><th>Con quién</th><th>Dónde se entrega</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>1</strong></td><td>Simulas la alarma y calculas sus corrientes</td><td><strong>Individual</strong></td><td>«Circuitos electrónicos: entregas individuales»</td></tr>
+<tr><td><strong>2</strong></td><td>Simulas el sensor de luz</td><td><strong>Individual</strong></td><td>«Circuitos electrónicos: entregas individuales»</td></tr>
+<tr><td><strong>3</strong></td><td>Montáis los dos circuitos en la protoboard y medís</td><td><strong>En grupo</strong> de taller</td><td>«Circuitos electrónicos: entregas en grupo»</td></tr>
+</tbody>
+</table>
+<p>Antes de empezar, abre la <a href="https://docs.google.com/document/d/1QAQ7yJUiuCvv8WPE_Hek-pVogA6F9EgrMVA1K0bZl7E/copy" target="_blank" rel="noopener">hoja de respuestas de la TAREA 5</a> (al abrir el enlace se crea tu propia copia). Ahí van tus respuestas, cálculos y tablas de las partes 1 y 2. Si no te acuerdas de cómo se usa el simulador, ten abierta la ficha <a href="../content/resources/ficha_circuitjs_3_gestos.pdf" target="_blank" rel="noopener">CircuitJS en 3 gestos (PDF)</a>.</p>
+<p>Si no terminas las partes 1 y 2 en clase, puedes acabarlas en casa: la entrega se cierra en la sesión de repaso.</p>
+<h3>Parte 1. Alarma por desconexión (simulación, individual)</h3>
+<p>Abre la <a href="https://www.falstad.com/circuit/circuitjs.html?lang=es&amp;whiteBackground=true&amp;conventionalCurrent=true&amp;ctz=DwYwlgTgBAZgvAIgIwKgFwM6IAwDpsEECsqYIiSeATAVQOx0DM2AHFQGwCcndqIARoiLZUAB0EJhqAG4QhqALaYhAUwC0SFAD4AUFCjBpUAB6J2AFiiMiVKBbvnU8BCKgB3Z64UBDY9PkA9Lr6wG4mZpb2VETsDk44CEF6BmGmCNGx9ubmLHGwCUkh0GkZDlClVOaunqhyCOwsBInBBsWI2blZOVBIVCzxLrWIVDTNycAAMgCiACLhCB09fVCLNP356YoA9ogAJiow3gCuADZoaicqu3x1KFAgAOYJ9xJe-OQu+CiFKfOrrCtuiNHBsRD9gGh5tZbJVsIDcrCBq5RAA7CiofgqChNKAKHYIfaHU5oGSY57Sd4FFqheYVKpWGzlKpIsYhDC0mJMuGlaEs8GpdpAzmLXmg1m-NL2aHlTmimr8jmxaUimx86nGeZIdhw5jcqicKzYRgDEEYMAUdioNBYhAgbz8S5QACCagAQmNgAFwBBdEA" target="_blank" rel="noopener">simulación de la alarma</a>. Es la alarma que acabas de ver, alimentada a 5 V. El cable entre A y B está representado por un interruptor cerrado.</p>
+<p>Pasa el ratón por encima del transistor: abajo a la derecha aparecen sus datos. Son la ganancia (<strong>β</strong>, en la segunda línea), que necesitarás en el paso 3, la región en la que trabaja, Ic, Ib, Vbe y Vce. La región de corte sale en inglés, <em>cutoff</em>; <em>saturación</em> y <em>Región activa</em> salen en castellano.</p>
+<p><img src="../content/resources/cjs-t5-alarma-intacto.png" alt="CircuitJS: alarma por desconexión con el cable A-B puesto; LED apagado y datos del transistor: β = 100, cutoff (corte), Ic ≈ 0, Vce = 4,99 V." width="760" height="516" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<ol>
+<li>Con el cable intacto, anota Ib, Ic y Vce. ¿En qué región trabaja el transistor? ¿Está encendido el LED?</li>
+<li>«Corta» el cable: haz clic sobre el interruptor para abrirlo. Anota de nuevo Ib, Ic, Vce y la región.</li>
+<li>Calcula en la hoja de respuestas, en este orden. El método está en los apartados «Corriente de colector de saturación» y «Resistencia de base máxima» de esta página; ten su ejemplo delante.
+<ol style="list-style-type: lower-alpha;">
+<li>La corriente de base Ib, con R<sub>B</sub> = 6,8 kΩ y V<sub>BE</sub> = 0,7 V.</li>
+<li>La corriente de colector de saturación. El LED se queda con 1,8 V y el transistor, con 0,2 V.</li>
+<li>La corriente de base mínima para saturar, con la β que indica el simulador.</li>
+<li>La <strong>R<sub>B</sub> máxima</strong>, es decir, la mayor resistencia de base con la que todavía satura.</li>
+</ol>
+Para saber si vas bien, compara a) y b) con lo que marca el simulador con el cable cortado: tienen que parecerse. Anota la comparación.</li>
+<li>Comprueba tu R<sub>B</sub> máxima en el simulador. Haz doble clic sobre la resistencia de base, escribe otro valor y pulsa <em>OK</em>. Prueba primero uno algo menor que tu R<sub>B</sub> máxima y después otro claramente mayor (por ejemplo, <strong>27k</strong> y <strong>100k</strong>). Anota en cada caso la región, Ic y Vce, y explica qué le pasa al LED.</li>
+</ol>
+<h3>Parte 2. Sensor de luz (simulación, individual)</h3>
+<p>Abre la <a href="https://www.falstad.com/circuit/circuitjs.html?lang=es&amp;whiteBackground=true&amp;conventionalCurrent=true&amp;ctz=DwYwlgTgBAZgvAIgIwKgFwM6IAwDpsEECsqYIiSeATAVQOx0DM2AHFQGwCcndqIARoiLZUAB0EJhqAG4QhqALaYhAUwC0SFAD4AUFCjBpUAB6J2AFiiMiVKBbvnU8BCKgB3Z64UBDY9PkA9Lr6wG4mZpb2VETsDk44CEF6BmGmCNGx9ubmLHGwCUkhADIAIgBK4ekxDlAZtVSO+S5iWC64JFAYaIgAQhBgADYDAPaJwSmVdVQNtdUNrp5jycDQaVPm2LOx1lTxzVByyIQihQariNm5WTlQSFQse66H0yfjwEUAoiWVl7f3UL8aA8mrsoAphogACYqGDeACuAzQagGKkhfEOKCgIAA5gksRIvPxyG1sChTqEfjcgQCqQ1HksQmhKjtahsabl5vSoKIAHYUVD8FQUAiKCEIaGwhFoGSCvHSIkFN6pRDrTYszlNV7LZUIQHVX47enknX2dXVQ2ahkTNbmmzsqw2I26YABcAQXRAA" target="_blank" rel="noopener">simulación del sensor de luz</a>. Es el sensor que acabas de ver, con una resistencia fija R3 = 10 kΩ en lugar del potenciómetro.</p>
+<p>La luz que recibe la LDR se cambia con el deslizador <em>Brillo</em> de abajo, en la columna de la derecha. (El que hay más arriba con el mismo nombre está en gris y aquí no hace nada.) Junto al símbolo de la LDR aparece su resistencia, que baja cuanta más luz recibe.</p>
+<p><img src="../content/resources/cjs-t5-sensor.png" alt="CircuitJS: sensor de luz con la LDR, que marca 50,5 kΩ junto a su símbolo, y R3 = 10 kΩ; a la derecha, un deslizador Brillo en gris arriba y el de la LDR abajo; datos del transistor: región activa, Ic = 2,484 mA." width="760" height="436" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<ol start="5">
+<li>Ve subiendo el brillo y anota la resistencia de la LDR en dos momentos: cuando el LED empieza a encenderse y cuando el transistor entra en saturación. Para ver la región, pasa el ratón por encima del transistor.</li>
+<li>Cambia R3 a <strong>22k</strong> y repite; después, a <strong>4.7k</strong> y repite. Si con 22k el LED ya luce con el brillo al mínimo, anota «encendido ya con 100 kΩ». ¿Con qué R3 necesitas menos luz para encender el LED, es decir, con cuál se enciende aunque la LDR tenga más resistencia? Explícalo con el divisor de tensión que forman la LDR y R3.</li>
+</ol>
+<h3>Parte 3. Montaje en la protoboard (en grupo de taller)</h3>
+<p>Primero, la alarma. Necesitáis un transistor <strong>NPN</strong>, un LED con su resistencia de unos <strong>220 Ω</strong> (vale cualquiera entre 150 y 330 Ω), una resistencia de base de entre <strong>4,7 y 10 kΩ</strong> y un cable. La tabla dice, para cada modelo de transistor, qué patilla es cada una:</p>
+<table border="1" style="border-collapse: collapse; margin-left: auto; margin-right: auto;">
+<thead><tr><th style="padding: 4px 10px;">Transistor NPN</th><th style="padding: 4px 10px;">Patillas (cara plana de frente, patillas hacia abajo, de izquierda a derecha)</th></tr></thead>
+<tbody>
+<tr><td style="padding: 4px 10px;">2N2222 · 2N3904 · S8050</td><td style="padding: 4px 10px;">E · B · C</td></tr>
+<tr><td style="padding: 4px 10px;">C1815</td><td style="padding: 4px 10px;">E · C · B</td></tr>
+<tr><td style="padding: 4px 10px;">BC337-25</td><td style="padding: 4px 10px;">C · B · E</td></tr>
+</tbody>
+</table>
+<p>En el taller también hay transistores <strong>PNP</strong> (S8550, BC327-25, A1015, 2N2907, 2N3906): con ellos estos circuitos no funcionan.</p>
+<ol start="7">
+<li>Con las resistencias que vais a usar, repetid los cálculos del paso 3 y comprobad que el transistor se satura. Después montad la alarma. Los 5 V salen de una <strong>placa Arduino</strong> conectada por USB al ordenador: el pin <strong>5V</strong> al bus + y el pin <strong>GND</strong> al bus −. <strong>Antes de conectarla, avisadme.</strong></li>
+<li>Con el multímetro, medid V<sub>BE</sub> y V<sub>CE</sub> con el cable puesto y con el cable quitado. Antes de desmontar nada, grabad el LED, apagado con el cable puesto y encendido al quitarlo. Al final entregaréis <strong>un solo vídeo</strong> con los dos montajes: podéis pausar la grabación aquí y seguir con el sensor, o grabar cada montaje por separado y unirlos después al editar. Que no salga ninguna cara.</li>
+<li>Pasad al sensor de luz. Desmontad la resistencia de base y el cable, pero dejad el transistor y el LED con su resistencia.</li>
+<li>Poned la <strong>LDR</strong> y una resistencia de <strong>1 kΩ</strong> en serie, entre el bus + y la base. La de 1 kΩ no está en la simulación: protege la base cuando la LDR recibe mucha luz.</li>
+<li>Poned una resistencia de unos <strong>10 kΩ</strong> entre la base y el bus −. Hace el papel de R3.</li>
+<li>Medid V<sub>BE</sub> y V<sub>CE</sub> con la LDR iluminada y tapándola con la mano. Si el LED no se apaga al tapar la LDR, cambiad la de 10 kΩ por una más pequeña; si no se enciende con luz, por una más grande. Anotad cuál usáis.</li>
+<li>Grabad el sensor: el LED, encendido con luz y apagado al tapar la LDR. Si habéis grabado los dos montajes por separado, unidlos ahora en un solo vídeo. Llamadlo <strong>T5-montajes</strong>.</li>
+</ol>
+<h3>Qué se entrega</h3>
+<p><strong>Entrega individual (partes 1 y 2)</strong>, en la tarea <strong>«Circuitos electrónicos: entregas individuales»</strong> de Moodle:</p>
+<ul>
+<li>La hoja de respuestas en PDF (en el documento, <em>Archivo → Descargar → Documento PDF</em>).</li>
+<li>En el texto en línea, una línea que empiece por <strong>TAREA 5:</strong> con los enlaces de tus dos simulaciones (<em>Archivo → Exportar como enlace… → Copiar al portapapeles</em>).</li>
+</ul>
+<p><strong>Entrega del grupo (parte 3)</strong>, en la tarea <strong>«Circuitos electrónicos: entregas en grupo»</strong> de Moodle. Es una sola entrega por grupo: la puede hacer cualquiera de los tres y cuenta para todos.</p>
+<ul>
+<li>El vídeo <strong>T5-montajes</strong>, como archivo.</li>
+<li>En el texto en línea, debajo de lo que ya haya de otras TAREAS, estas líneas completadas con vuestros datos:</li>
+</ul>
+<p style="margin-left: 2em;">TAREA 5:<br>Transistor: … · Resistencia del LED: … · Resistencia de base: … · Resistencia en lugar de R3: …<br>R<sub>B</sub> máxima con vuestra resistencia del LED (paso 7): …<br>Alarma con el cable puesto: V<sub>BE</sub> = … · V<sub>CE</sub> = …<br>Alarma con el cable quitado: V<sub>BE</sub> = … · V<sub>CE</sub> = …<br>Sensor con la LDR iluminada: V<sub>BE</sub> = … · V<sub>CE</sub> = …<br>Sensor con la LDR tapada: V<sub>BE</sub> = … · V<sub>CE</sub> = …<br>¿Coinciden con la simulación? ¿Por qué? …</p>
+<p>Cómo se valora: las partes 1 y 2, con la <a href="../content/resources/rubrica_alumno_TIND.pdf" target="_blank" rel="noopener">rúbrica de las entregas individuales (PDF)</a>; la parte 3, con la <a href="../content/resources/rubrica_alumno_TGRP.pdf" target="_blank" rel="noopener">rúbrica de las entregas en grupo (PDF)</a>.</p></div></div></section></div>
+</div>
+</div>
+</article><article id="block-teca329-para-ampliar" class="box">
+<header class="box-head no-icon">
+<h1 class="box-title">Para ampliar</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="idevice-teca329-para-ampliar" class="idevice_node udl-content" data-idevice-path="../idevices/udl-content/" data-idevice-type="udl-content">
+<div class="exe-udlContent exe-udlContent-representation"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><p>Aquí tienes más sobre los transistores. No lo necesitas para la TAREA 5; ábrelo cuando quieras saber más.</p>
+<div class="exe-fx exe-accordion">
+<h2>Un poco de historia</h2>
+<p>Antes del transistor, para amplificar una señal o para encender y apagar un circuito se usaban <strong>válvulas de vacío</strong>. Eran grandes, frágiles, se calentaban y gastaban mucho:</p>
+<figure style="max-width: 620px; margin: 1.4em auto;"><img src="../content/resources/foto_valvulas_vacio.jpg" alt="Nueve válvulas de vacío de distintos tamaños, puestas en fila." width="620" height="301" style="display: block; margin-left: auto; margin-right: auto;"><figcaption>Válvulas de vacío. Foto: <a href="https://commons.wikimedia.org/wiki/File:Elektronenroehren-auswahl.jpg" target="_blank" rel="noopener">Stefan Riepl (Quark48)</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/de/deed.es" target="_blank" rel="noopener license">CC BY-SA 2.0 DE</a> · Wikimedia Commons.</figcaption></figure>
+<p>En diciembre de 1947, John Bardeen, Walter Brattain y William Shockley, de los Laboratorios Bell, consiguieron el primer transistor que funcionaba. Era de germanio. Por ese trabajo recibieron el Premio Nobel de Física en 1956.</p>
+<figure style="max-width: 420px; margin: 1.4em auto;"><img src="../content/resources/foto_replica_primer_transistor.jpg" alt="Réplica del primer transistor (Laboratorios Bell, 1947), bajo una campana de vidrio." width="420" height="376" style="display: block; margin-left: auto; margin-right: auto;"><figcaption>Réplica del primer transistor. Foto: <a href="https://commons.wikimedia.org/wiki/File:Replica-of-first-transistor.jpg" target="_blank" rel="noopener">archivo original</a> · Dominio público · Wikimedia Commons.</figcaption></figure>
+<p>El transistor hacía lo mismo que la válvula en mucho menos espacio. Gracias a él los circuitos se hicieron cada vez más pequeños, hasta llegar a los ordenadores y los teléfonos móviles.</p>
+<h2>Otros tipos de transistores</h2>
+<p>Por fuera hay transistores de muchos tamaños. Los más grandes son los que soportan más corriente:</p>
+<figure style="max-width: 560px; margin: 1.4em auto;"><img src="../content/resources/foto_encapsulados_transistor.jpg" alt="Cuatro transistores de menor a mayor: SOT-23, TO-92, TO-126 y TO-3 metálico." width="560" height="443" style="display: block; margin-left: auto; margin-right: auto;"><figcaption>Cuatro encapsulados, de menor a mayor: SOT-23, TO-92, TO-126 y TO-3. Foto: <a href="https://commons.wikimedia.org/wiki/File:Transistorer_(cropped).jpg" target="_blank" rel="noopener">Mister rf</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" target="_blank" rel="noopener license">CC BY-SA 3.0</a> · Wikimedia Commons.</figcaption></figure>
+<p>Por dentro, los principales tipos son estos:</p>
+<ul>
+<li><strong>Bipolares (BJT).</strong> Los que has estudiado, NPN y PNP. Se usan para amplificar señales y como interruptores de poca potencia.</li>
+<li><strong>De efecto de campo (FET).</strong> Se controlan con una tensión, no con una corriente. Los más comunes son los MOSFET, que forman los microprocesadores y las memorias.</li>
+<li><strong>IGBT.</strong> Combinan los dos anteriores y soportan mucha potencia. Se usan para controlar motores grandes.</li>
+<li><strong>HEMT.</strong> Trabajan con señales que cambian muy deprisa, como las de las comunicaciones por radio y microondas.</li>
+</ul>
+<h2>Otras dos formas de polarizar</h2>
+<p>Entre la polarización fija y la del divisor de tensión hay dos montajes intermedios. Los dos corrigen en parte los cambios de corriente:</p>
+<dl class="exe-dl">
+<dt>Polarización por realimentación del emisor</dt>
+<dd>
+<p>Para mejorar la estabilidad de la polarización fija, se puede añadir una resistencia en el emisor (RE). Así, si por alguna razón la corriente aumenta demasiado, la tensión en el emisor aumentará (por la caída de tensión en RE), por lo que V<sub>BE</sub> será menor y la corriente en la unión base-emisor disminuirá, disminuyendo la corriente del transistor y evitando la saturación.</p>
+<p><img src="../content/resources/polariz02_iec.svg" alt="Polarización por realimentación del emisor: RB, RC y una resistencia de emisor RE." width="209" height="410" style="display: block; margin-left: auto; margin-right: auto;"><a class="ampliar-fig" href="../content/resources/polariz02_iec.svg" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a></p>
+</dd>
+<dt>Polarización por realimentación del colector</dt>
+<dd>
+<p>Análogamente, podemos realimentar la tensión en el colector si conectamos la resistencia de base directamente al terminal de colector. Si la corriente de colector aumenta, la tensión del colector disminuye (por la caída en la resistencia RC) y, por tanto, la corriente de base también disminuirá, corrigiéndose ese aumento de I<sub>C</sub>.</p>
+<p><img src="../content/resources/polariz03_iec.svg" alt="Polarización por realimentación del colector: RB va del colector a la base de Q2; RC al positivo." width="209" height="331" style="display: block; margin-left: auto; margin-right: auto;"><a class="ampliar-fig" href="../content/resources/polariz03_iec.svg" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a></p>
+</dd>
+</dl>
+<h2>Tres formas de conectar un amplificador</h2>
+<p>El transistor tiene tres terminales y hacen falta cuatro: dos para la entrada y dos para la salida. Por eso uno de ellos es común a las dos, y según cuál sea hay tres montajes:</p>
+<dl class="exe-dl">
+<dt>Base común</dt>
+<dd>
+<p>La señal de entrada se aplica entre el emisor y la base, mientras que la de salida se obtiene entre el colector y la base (la base aparece en las dos, por eso se llama «base común»).</p>
+<p><img src="../content/resources/amp_base_comun_iec.svg" alt="Amplificador en base común: la entrada se aplica entre emisor y base y la salida se toma entre colector y base." width="324" height="387" style="display: block; margin-left: auto; margin-right: auto;"><a class="ampliar-fig" href="../content/resources/amp_base_comun_iec.svg" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a></p>
+<p>En esta configuración observamos lo siguiente:</p>
+<p>&nbsp; - <strong>Prácticamente no obtenemos amplificación de corriente:</strong> como la corriente de entrada es I<sub>E</sub> y la de salida es I<sub>C</sub>, y sabemos que, en un transistor, I<sub>E</sub>&nbsp;≈ I<sub>C</sub>, no tenemos ganancia en corriente de la señal.</p>
+<p>&nbsp; - <strong>Sí tenemos amplificación de la tensión</strong>, puesto que V<sub>BE</sub> es pequeño (del orden de 0,7 V), mientras que V<sub>CB</sub> puede ser bastante elevada.</p>
+<p>&nbsp; - Amplifica tanto señales que cambian despacio (frecuencia baja) como muy deprisa (frecuencia alta): tiene un gran <strong>ancho de banda</strong>. Por eso se usa para la señal de una <strong>antena</strong>.</p>
+</dd>
+<dt>Emisor común</dt>
+<dd>
+<p>La señal de entrada se aplica entre la base y el emisor, mientras que la de salida se obtiene entre el colector y el emisor.&nbsp;</p>
+<p><img src="../content/resources/amp_emisor_comun_iec.svg" alt="Amplificador en emisor común: la entrada se aplica entre base y emisor y la salida se toma entre colector y emisor." width="433" height="387" style="display: block; margin-left: auto; margin-right: auto;"><a class="ampliar-fig" href="../content/resources/amp_emisor_comun_iec.svg" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a></p>
+<p>En este caso, observamos que:</p>
+<p>&nbsp; - <strong>Tenemos amplificación de corriente: </strong>al ser la entrada I<sub>B</sub> y la salida I<sub>C</sub>, amplificamos la señal con la ganancia en corriente del transistor (β = I<sub>C</sub>/I<sub>B</sub>)</p>
+<p>&nbsp; - <strong>También tenemos amplificación en tensión,</strong> pues la entrada es V<sub>BE</sub>, que es pequeña (unos 0,7 V) y la salida es V<sub>CE</sub> que puede ser de varios voltios.</p>
+<p>&nbsp; - El <strong>ancho de banda es menor</strong> que en la configuración de base común, por lo que se utiliza para amplificar frecuencias más concretas.</p>
+</dd>
+<dt>Colector común</dt>
+<dd>
+<p>La señal de entrada se aplica entre la base y el colector, mientras que la de salida se obtiene entre el colector y el emisor.&nbsp;</p>
+<p><img src="../content/resources/amp_colector_comun_iec.svg" alt="Amplificador en colector común: la entrada se aplica en la base y la salida se toma en el emisor." width="397" height="387" style="display: block; margin-left: auto; margin-right: auto;"><a class="ampliar-fig" href="../content/resources/amp_colector_comun_iec.svg" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a></p>
+<p>En este caso, observamos que:</p>
+<p>&nbsp; - <strong>Tenemos amplificación de corriente: </strong>al ser la entrada I<sub>B</sub> y la salida I<sub>E</sub>, amplificamos la señal prácticamente con la ganancia en corriente del transistor (β = I<sub>C</sub>/I<sub>B</sub> ≈ I<sub>E</sub>/I<sub>B</sub>)</p>
+<p>&nbsp; - <strong>No tenemos amplificación en tensión,</strong> pues la entrada es V<sub>CB&nbsp;</sub>y la salida es V<sub>CE</sub>&nbsp;. La diferencia entre estas dos tensiones es V<sub>BE</sub>, que es muy pequeña (0,6-0,7 V), por lo que son prácticamente iguales y no hay amplificación.</p>
+</dd>
+</dl>
+<p>El más usado es el de <strong>emisor común</strong>, porque amplifica la corriente y la tensión.</p>
+<h2>Alarma con zumbador y relé</h2>
+<p>Si quieres que la alarma suene, puedes cambiar el LED por un zumbador. Pero un zumbador puede necesitar más corriente de la que da el transistor. La solución es un <strong>relé</strong>: el transistor activa el relé, y el relé cierra otro circuito por el que pasa toda la corriente del zumbador.</p>
+<p><img src="../content/resources/alarma_rele_iec.svg" alt="Alarma por desconexión acústica: el transistor Q3 activa un relé K1 con un diodo D1 de protección, y el contacto del relé alimenta un zumbador; R1 = 6,8 kΩ, 6 V y cable A-B." width="447" height="492" style="display: block; margin-left: auto; margin-right: auto;"><a class="ampliar-fig" href="../content/resources/alarma_rele_iec.svg" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a></p>
+<ul>
+<li><strong>Con el cable puesto:</strong> el transistor está en corte, no pasa corriente por el relé y el zumbador no suena.</li>
+<li><strong>Con el cable cortado:</strong> el transistor se satura, la corriente de colector pasa por el relé, su contacto cambia de posición y el zumbador suena.</li>
+</ul>
+<p>El diodo D1 protege al transistor. Al cortar la corriente de una bobina, como la del relé, aparece durante un instante una tensión mucho mayor que la de la fuente. El diodo le da un camino para que no llegue al transistor. Con un motor en lugar del relé haría falta el mismo diodo.</p>
+<h2>Dos LED que se turnan: el multivibrador astable</h2>
+<p>Este circuito hace que dos LED se enciendan por turnos, sin que nadie toque nada:</p>
+<p><img src="../content/resources/multivibrador_astable_iec.svg" alt="Multivibrador astable con dos transistores TR1 y TR2, LED1 y LED2 con R1 y R4 de 330 Ω, R2 y R3 de 22 kΩ, condensadores C1 y C2 de 100 µF cruzados, a 9 V; salida Y." width="600" height="598" style="display: block; margin-left: auto; margin-right: auto;"><a class="ampliar-fig" href="../content/resources/multivibrador_astable_iec.svg" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a></p>
+<p>Cada transistor, al encenderse, apaga al otro. Pero no para siempre:</p>
+<ol>
+<li>Al conectar la pila, los dos transistores intentan conducir. Nunca son exactamente iguales, así que uno se adelanta. Supón que es TR1.</li>
+<li>Al conducir TR1, la tensión de su colector cae casi a 0 y, a través del condensador C1, arrastra hacia abajo la tensión de la base de TR2: TR2 pasa a corte.</li>
+<li>C1 se va cargando a través de R2. Cuando la base de TR2 llega a unos 0,7 V, TR2 empieza a conducir.</li>
+<li>Ahora ocurre lo mismo al revés: C2 hace bajar la tensión de la base de TR1 y TR1 pasa a corte, hasta que C2 se carga a través de R3. Y vuelta a empezar.</li>
+</ol>
+<p>Cuanto mayores son las resistencias R2 y R3 y los condensadores, más lento es el cambio: depende de los productos R2 · C1 y R3 · C2, igual que la constante de tiempo de un condensador.</p>
+<p>Se llama <strong>astable</strong> porque ninguno de sus dos estados es estable: cada uno dura un rato y pasa al otro. La tensión en el punto Y sube y baja de golpe y forma una <strong>onda cuadrada</strong>. Por eso se usa para generar señales, por ejemplo las PWM (la modulación por ancho de pulso que viste para regular la velocidad del motor de corriente continua). Los LED solo están para ver cómo funciona.</p>
+</div></div></div></section></div>
 </div>
 </div>
 </article>
