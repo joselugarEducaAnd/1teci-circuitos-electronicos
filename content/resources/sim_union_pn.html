@@ -50,8 +50,9 @@
   .iv-tit { margin: 0 0 2px; font-size: clamp(14px, .9vw, 18px); font-weight: 700; }
   .mandos { display: grid; gap: 8px; }
   .mandos label { font-weight: 700; font-size: clamp(14px, .9vw, 18px); }
-  .fila { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; }
-  .fila3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  /* las marcas van en la misma columna que el deslizador, con el margen de medio botón redondo (22 px) */
+  .fila { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 8px; align-items: center; }
+  .fila3 { display: grid; grid-template-columns: repeat(3, auto); gap: 8px; }
   .fila2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
   button { min-height: 48px; min-width: 48px; padding: 4px 8px; border-radius: 10px; border: 1px solid #b9b3a8; background: #fff;
     color: var(--tinta); font: inherit; font-weight: 650; font-size: clamp(14px, .85vw, 17px); cursor: pointer; display: inline-flex; align-items: center;
@@ -63,15 +64,20 @@
   kbd { font: 700 .78rem/1 ui-monospace, Menlo, Consolas, monospace; border: 1px solid #c9c3b8; border-bottom-width: 2px; border-radius: 4px; padding: 2px 5px; background: #f6f4ef; color: #4a4f57; }
   input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 48px; background: transparent; margin: 0; touch-action: pan-y; }
   input[type=range]::-webkit-slider-runnable-track { height: 10px; border-radius: 5px; background: #e4dfd5; border: 1px solid #c9c3b8; }
-  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 44px; height: 44px; border-radius: 50%; margin-top: -18px;
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; box-sizing: border-box; width: 44px; height: 44px; border-radius: 50%; margin-top: -18px;
     background: #fff; border: 3px solid var(--acento); box-shadow: 0 1px 3px rgba(0,0,0,.25); }
   input[type=range]::-moz-range-track { height: 10px; border-radius: 5px; background: #e4dfd5; }
-  input[type=range]::-moz-range-thumb { width: 40px; height: 40px; border-radius: 50%; background: #fff; border: 3px solid var(--acento); }
-  .marcas { position: relative; height: 1.2em; font-size: .8rem; color: var(--suave); margin: -6px 22px 0; }
+  input[type=range]::-moz-range-thumb { box-sizing: border-box; width: 44px; height: 44px; border-radius: 50%; background: #fff; border: 3px solid var(--acento); }
+  .marcas { position: relative; height: 1.2em; font-size: .8rem; color: var(--suave); margin: -4px 22px 0; grid-column: 2; }
   .marcas span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
   .seg-info { font-size: clamp(14px, .85vw, 17px); margin: 0; min-height: 2.7em; }
   .nota { font-size: clamp(12px, .75vw, 15px); color: var(--suave); margin: 2px 0 0; }
-  @media (max-width: 480px) { .fila3 { grid-template-columns: 1fr 1fr; } }
+  .solo-estrecha { display: none; }
+  .estrecha .solo-estrecha { display: block; margin: 4px 4px 0; }
+  /* columna lateral: sin la pista de la tecla en − y +, para que el deslizador tenga sitio (las teclas siguen valiendo) */
+  @media (min-width: 1151px) { .fila kbd { display: none; } }
+  @media (max-width: 480px) { button kbd { display: none; } button { padding: 4px; } .tarjeta { padding: 8px 10px; } }
+  @media (max-width: 360px) { .fila { grid-template-columns: 1fr 1fr; } .fila input, .fila .marcas { grid-column: 1 / -1; } .fila input { grid-row: 1; } .fila .marcas { grid-row: 2; margin-bottom: 6px; } }
 </style>
 </head>
 <body>
@@ -83,6 +89,7 @@
   <div class="cuerpo">
     <section class="escena" aria-label="Circuito con fuente, lámpara y amperímetro; cristal P-N y escalón de energía de los electrones">
       <canvas id="lienzo" role="img" aria-label="Arriba, el circuito: fuente, lámpara, amperímetro y cables llenos de electrones. En medio, el cristal: zona P a la izquierda con huecos, zona N a la derecha con electrones libres y la zona Z con iones fijos. Debajo, en escala lineal, la energía de los electrones: el nivel de P queda fijo y la pila sube o baja el nivel de N; el escalón entre los dos es la barrera."></canvas>
+      <p class="nota solo-estrecha">En la gráfica de energía (escala lineal), cada punto es un electrón libre, a la altura de su energía. Los huecos ven el mismo escalón, pero al revés.</p>
       <div class="leyenda">
         <span><i class="ic h">+</i> hueco</span>
         <span><i class="ic e">−</i> electrón libre</span>
@@ -114,8 +121,8 @@
           <button id="bmenos" type="button" aria-label="Bajar la fuente 0,5 V" data-tecla="-">−0,5 <kbd>−</kbd></button>
           <input id="vf" type="range" min="0" max="6" step="0.1" value="4.5" aria-valuetext="4,5 V">
           <button id="bmas" type="button" aria-label="Subir la fuente 0,5 V" data-tecla="+">+0,5 <kbd>+</kbd></button>
+          <div class="marcas" aria-hidden="true"><span style="left:0%">0 V</span><span style="left:25%">1,5</span><span style="left:50%">3</span><span style="left:75%">4,5</span><span style="left:100%">6 V</span></div>
         </div>
-        <div class="marcas" aria-hidden="true"><span style="left:0%">0 V</span><span style="left:25%">1,5</span><span style="left:50%">3</span><span style="left:75%">4,5</span><span style="left:100%">6 V</span></div>
         <div class="fila3" role="group" aria-label="Pila">
           <button id="bsin" type="button" aria-pressed="true" aria-label="Sin pila" data-tecla="s">Sin pila <kbd>S</kbd></button>
           <button id="bdir" type="button" aria-pressed="false" aria-label="Directa: + a P" data-tecla="d">Directa <kbd>D</kbd></button>
@@ -137,9 +144,9 @@
 </main>
 <script>
 "use strict";
-// ======================= MODELO (copia literal de modelo.mjs, sin «export») =======================
+// ======================= MODELO =======================
 const PN = (() => {
-// modelo.mjs — «La unión P-N por dentro (el diodo)». Modelo PURO (sin DOM): de aquí sale todo lo que se ve y se mide.
+// «La unión P-N por dentro (el diodo)». Modelo PURO (sin DOM): de aquí sale todo lo que se ve y se mide.
 //
 // Qué es:
 //  · CRISTAL: partículas con identidad, posición y velocidad continuas: electrones libres (en N) y huecos (en P).
@@ -491,7 +498,7 @@ function moverCable(m) {
   let obj = m.fase === 'separados' ? 0 : Math.max(0, m.Ihat + p.kappa * deficit(m));
   if (obj < 0.02) obj = 0;                                  // por debajo de 1 electrón cada 50 s: quieto
   m.ritmoCable += (obj - m.ritmoCable) * (1 - Math.exp(-dt / p.tauV));
-  if (m.ritmoCable > p.ritmoMax) { m.ritmoCable = p.ritmoMax; m.c.topesCable++; }   // se cuenta en verifica
+  if (m.ritmoCable > p.ritmoMax) { m.ritmoCable = p.ritmoMax; m.c.topesCable++; }
   if (m.ritmoCable < 1e-4 && obj === 0) m.ritmoCable = 0;
   const ds = m.ritmoCable * R.paso * dt;
   m.vCable = ds / dt;
@@ -553,7 +560,7 @@ function poblaciones(m) {
 return { PARAM, masa, geometria, energiaElectron, energiaHueco, crearModelo, fijarTension, unir, paso, avanzar, energiaSubida,
   cargaBucle, poblaciones, recorrido, posCable, corrienteTabla, puntoTrabajo, deficit };
 })();
-// Curva I-V medida con el propio modelo por verifica.mjs ([V_D, cruces netos/s]); la usa el punto de trabajo.
+// Curva I-V medida con el propio modelo ([V_D, cruces netos/s]); la usa el punto de trabajo.
 const TABLA = [[0.5,0.001331],[0.55,0.01324],[0.6,0.09862],[0.625,0.2402],[0.65,0.6522],[0.66,0.9677],[0.67,1.39],[0.68,2.057],[0.69,3.038],[0.7,4.294],[0.71,5.955],[0.72,7.579],[0.73,8.343],[0.74,9.099],[0.75,9.996],[0.775,12.24],[0.8,13],[0.85,13],[0.9,13],[0.95,13],[1,13],[1.05,13]];
 // ======================= VISTA =======================
 (() => {
@@ -578,24 +585,42 @@ let m = M.crearModelo({ semilla: ((Date.now() >>> 0) % 100000) + 1, V: 0 });
 M.avanzar(m, 3); m.eventos.length = 0;
 
 const est = { pausa: !!reducido, lento: false, ultimo: null, acum: 0, conduce: false, modo: 'sin', val: 4.5,
-  gap: 0, gapObj: 0, uniendoVisual: false, maxi: false, Vf: 0, pt: { VD: 0, I: 0, VL: 0 }, Iamp: 0, tAmp: null, fracArriba: 0, fracT: null };
+  gap: 0, gapObj: 0, uniendoVisual: false, maxi: false, Vf: 0, pt: { VD: 0, I: 0, VL: 0 }, Iamp: 0, tAmp: null, fracArriba: 0, fracT: null, luz: 0 };
 const efectos = [];
 const seg = { activo: false, id: 0, rastro: [], donde: '', zona: 'N', intento: false, haPasado: false, rebotes: 0, pasadas: 0,
   msg: '', msgT: -9, tElegido: 0, esperaSalida: false, log: [], vueltas: 0 };
 const muestras = [];             // para los contadores
 let inicio = null;               // contadores al último cambio (totales)
 let L = null, sprites = null;
-const historiaZ = [];            // anchura de la zona Z al unir (para verifica)
+const historiaZ = [];            // anchura de la zona Z al unir
+
+// el primer texto que cabe en maxW (con la letra que haya puesta); si no cabe ninguno, el último, que es el más corto
+const cabe = (g, textos, maxW) => textos.find(t => g.measureText(t).width <= maxW) ?? textos[textos.length - 1];
+// Luz de la lámpara: sigue a la potencia en el punto de trabajo (la misma VL que da la lectura), no a la media del
+// amperímetro, que tarda segundos en subir y bajar. Exponente 0,6: que a tensión baja se note que luce, y menos.
+const luzObj = () => m.fase === 'unidos' && est.Vf > 0 && est.pt.I > 0.3 ? clamp(Math.pow(est.pt.I * est.pt.I * P.Rlamp / POT_NOM, 0.6), 0, 1.05) : 0;
+function moverLuz(dt) {
+  const o = luzObj();
+  est.luz = est.pausa ? o : est.luz + (o - est.luz) * (1 - Math.exp(-dt / 0.35));
+  if (o === 0 && est.luz < 0.02) est.luz = 0;
+}
 
 // ---------------- medidas y sprites ----------------
 function medir() {
-  const cw = Math.max(300, Math.floor(lienzo.parentElement.clientWidth - 16));
+  const cw = Math.max(200, Math.floor(lienzo.parentElement.clientWidth - 16));
   const dpr = window.devicePixelRatio || 1;
   const xMin = -P.anchoContacto - 18, xMax = P.ancho + P.anchoContacto + 18;
   const s = (cw - 8) / (xMax - xMin), ox = 4 - xMin * s;
-  const fs = clamp(cw * 0.0142, 12, 20);
-  const cy0 = Math.round((-P.yRiel + 62) * s + fs * 1.9 + 6), cy1 = cy0 + P.alto * s;
-  const hy0 = cy1 + Math.round(fs * 2.0), hh = Math.round(clamp(cw * 0.165, 150, 228)), hy1 = hy0 + hh;
+  // comp: dibujo estrecho (móvil, tableta vertical). Los rótulos no encogen con el dibujo, así que se reserva alto para
+  // ellos: el cristal y el hueco entre el cable y el cristal se estiran en vertical (sy, sup) y los aparatos no bajan de sd.
+  const comp = cw < 760;
+  const fs = comp ? clamp(cw * 0.0275, 12, 14) : clamp(cw * 0.0142, 12, 20);
+  const sd = comp ? Math.max(s, 0.36) : s, sy = comp ? Math.max(s, 0.38) : s;
+  const sup = comp ? Math.max(s, (fs * 7.6 + 6) / -P.yRiel) : s;
+  const cy0 = comp ? Math.round(36 * sd + fs * 3.1 + 4 - P.yRiel * sup) : Math.round((-P.yRiel + 62) * s + fs * 1.9 + 6);
+  const hc = P.alto * sy, cy1 = cy0 + hc;
+  lienzo.parentElement.classList.toggle('estrecha', comp);
+  const hy0 = cy1 + Math.round(fs * 2.0), hh = Math.round(comp ? fs * 17 : clamp(cw * 0.165, 150, 228)), hy1 = hy0 + hh;
   const ch = Math.ceil(hy1 + 4);
   lienzo.style.height = ch + 'px';
   lienzo.width = Math.round(cw * dpr); lienzo.height = Math.round(ch * dpr);
@@ -603,7 +628,7 @@ function medir() {
   // bajo el corte caben la banda «≈» (bandaE px) y EW voltios por encima del nivel de N: gapE = bandaE + EW·kE
   const bandaE = Math.round(fs * 0.75), yTop = hy0 + fs * 1.8, yBot = hy1 - 6;
   const kE = (yBot - yTop - bandaE) / (ETOP + ECUT + EW), gapE = bandaE + EW * kE;
-  L = { cw, ch, dpr, ox, s, fs, cy0, cy1, hy0, hh, hy1, kE, gapE, bandaE, yP: yTop + ETOP * kE, alto: yBot - yTop, d: P.diam * s, dc: P.diamCable * s };
+  L = { cw, ch, dpr, ox, s, fs, cy0, cy1, hy0, hh, hy1, kE, gapE, bandaE, yP: yTop + ETOP * kE, alto: yBot - yTop, comp, sd, sy, sup, hc, d: Math.max(P.diam * s, 6.5), dc: Math.max(P.diamCable * s, 3) };
   sprites = { e: hacerSprite('e', L.d), h: hacerSprite('h', L.d), ec: hacerSprite('e', L.dc), ionM: hacerSprite('-', L.d), ionP: hacerSprite('+', L.d) };
   const iw = ivC.clientWidth || 380, ih = ivC.clientHeight || 200;
   ivC.width = Math.round(iw * dpr); ivC.height = Math.round(ih * dpr);
@@ -630,7 +655,7 @@ function hacerSprite(t, d) {
 }
 // x del cristal → px. Con los cristales separados, la mitad N se dibuja desplazada (hueco entre los dos).
 const X = x => { const k = 1 - est.gap / P.ancho; return L.ox + L.s * (x * k + (x > P.xUnion ? est.gap : 0)); };
-const Y = y => L.cy0 + y * L.s;
+const Y = y => L.cy0 + y * (y < 0 ? L.sup : L.sy);
 // Energía de un electrón medida desde lo alto del escalón (cima = nivel de P junto a la zona Z): ≤ 0 en N, ≥ 0 si
 // supera el escalón. El modelo mide desde el fondo de N; aquí solo se cambia el origen (P fijo, N se mueve).
 const cimaE = g => M.energiaElectron(g, g.xa, P);
@@ -660,7 +685,7 @@ function aplicarFuente() {
   est.fracT = null;
   for (const [id, mo] of [['bsin', 'sin'], ['bdir', 'dir'], ['binv', 'inv']]) $(id).setAttribute('aria-pressed', String(est.modo === mo));
   reiniciarContadores();
-  if (est.pausa) avanzarEnPausa();
+  if (est.pausa) { avanzarEnPausa(); moverLuz(0); }
   pintarTodo();
 }
 function fijarVal(v) {
@@ -855,6 +880,7 @@ function trasPasos(silencioso) {
   while (efectos.length && m.t - efectos[0].t0 > 1.2) efectos.shift();
   const c = m.c, dtA = m.t - (est.tAmp ?? m.t);
   est.Iamp += (m.ritmoCable - est.Iamp) * (1 - Math.exp(-dtA / (m.ritmoCable < 0.5 * est.Iamp ? 1 : 6))); est.tAmp = m.t;   // baja deprisa al cortar
+  moverLuz(dtA);
   if (m.ritmoCable === 0 && est.Iamp < 0.02) est.Iamp = 0;
   if (!muestras.length || m.t - muestras[muestras.length - 1].t >= 0.1)
     muestras.push({ t: m.t, V: m.V, fase: m.fase, entra: c.entraN, sale: c.saleP, net: netos(c), amp: c.amp });
@@ -896,6 +922,9 @@ function actualizarLectura() {
   $('li').textContent = mA(I);
   // conduce o no según el punto de trabajo (la corriente media), no según la lectura instantánea, que fluctúa
   if (m.fase === 'unidos' && est.Vf > 0) est.conduce = est.pt.I > 0.3; else est.conduce = false;
+  // tras cortar, el cable aún repone unos segundos las últimas cargas recombinadas: se dice mientras el amperímetro no marque 0
+  const parando = m.ritmoCable > 0.05 || Math.round(I * P.mAporE) > 0;
+  const PARANDO = 'Los cables se están parando: reponen las últimas cargas que se recombinaron.';
   let txt, cls, exp;
   const kT = coma(P.kT, 3);
   if (sep) {
@@ -908,10 +937,10 @@ function actualizarLectura() {
       : `Ya casi no pasa nadie: el nivel de N termina de bajar hasta dejar un escalón de ${coma(P.V0, 2)} V (barrera de potencial) y la zona Z queda vacía de cargas libres.`;
   } else if (est.modo === 'sin') {
     txt = 'Sin pila'; cls = '';
-    exp = `Sin pila, los electrones de N quedan ${coma(g.B, 2)} V por debajo de lo alto: el escalón es mucho mayor que la agitación térmica (unos ${kT} V), casi nadie lo sube y no cruza ninguna carga. Los cables, quietos.`;
+    exp = `Sin pila, los electrones de N quedan ${coma(g.B, 2)} V por debajo de lo alto: el escalón es mucho mayor que la agitación térmica (unos ${kT} V), casi nadie lo sube y no cruza ninguna carga. ${parando ? PARANDO : 'Los cables, quietos.'}`;
   } else if (est.Vf < 0) {
     txt = 'Inversa: no conduce'; cls = 'inv';
-    exp = `La pila baja los electrones de N ${coma(-V, 2)} V: el escalón crece hasta ${coma(g.B, 2)} V y nadie lo sube. La zona Z se ensancha; no cruza ninguna carga, la lámpara está apagada y los cables, quietos.`;
+    exp = `La pila baja los electrones de N ${coma(-V, 2)} V: el escalón crece hasta ${coma(g.B, 2)} V y nadie lo sube. La zona Z se ensancha; no cruza ninguna carga y la lámpara está apagada. ${parando ? PARANDO : 'Los cables, quietos.'}`;
   } else if (!est.conduce) {
     txt = 'Directa: no conduce'; cls = 'no';
     exp = `La pila sube los electrones de N ${coma(V, 2)} V, pero aún queda un escalón de ${coma(g.B, 2)} V, mucho mayor que la agitación térmica (${kT} V): casi nadie lo sube y la lámpara no luce. Hace falta llegar a unos 0,7 V.`;
@@ -919,7 +948,7 @@ function actualizarLectura() {
     txt = 'Directa: conduce'; cls = 'si';
     const pc = Math.round(100 * est.fracArriba), bajo = g.B <= 0.05;
     exp = `La pila ha subido los electrones de N ${bajo ? 'casi hasta lo alto ' : ''}(+${coma(V, 2)} V): queda un escalón de ${coma(g.B, 2)} V, ` +
-      `${bajo ? 'pequeño frente a' : 'algo mayor que'} la agitación térmica (${kT} V), y en cada instante ${pc >= 1 ? 'un ' + pc + ' %' : 'alguno'} de los electrones de N ya está por encima. ` +
+      `${bajo ? 'parecido a' : 'algo mayor que'} la agitación térmica (${kT} V), y en cada instante ${pc >= 1 ? 'un ' + pc + ' %' : 'alguno'} de los electrones de N ya está por encima. ` +
       `Cruzan sin parar: en la unión quedan ${coma(V, 2)} V, como en un diodo de silicio, y el resto se lo queda la lámpara.`;
   }
   const el = $('lestado'); el.textContent = txt; el.className = 'estado ' + cls;
@@ -929,7 +958,7 @@ const mA = I => Math.round(I * P.mAporE) + ' mA';
 
 // ---------------- dibujo: circuito ----------------
 function dibujarCircuito() {
-  const s = L.s, fs = L.fs, R = m.R, yR = Y(P.yRiel);
+  const s = L.s, sd = L.sd, comp = L.comp, fs = L.fs, R = m.R, yR = Y(P.yRiel);
   const xP = X(R.xcP), xN = X(R.xcN), wT = Math.max(7, (P.diamCable + 7) * s);
   ctx.save();
   // cable: un tubo de cobre por el que van los electrones
@@ -938,44 +967,44 @@ function dibujarCircuito() {
   ctx.strokeStyle = C.cobreB; ctx.lineWidth = wT + 3; ctx.stroke();
   ctx.strokeStyle = C.cobre; ctx.lineWidth = wT; ctx.stroke();
   // amperímetro
-  const xA = XR(P.xAmp), rA = 36 * s, I = est.Iamp;
+  const xA = XR(P.xAmp), rA = 36 * sd, I = est.Iamp;
   ctx.beginPath(); ctx.arc(xA, yR, rA, 0, 7); ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#3d4450'; ctx.stroke();
-  ctx.fillStyle = '#3d4450'; ctx.font = `800 ${fs * 1.15}px system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#3d4450'; ctx.font = `800 ${Math.min(fs * 1.15, rA * 0.85)}px system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillText('A', xA, yR - rA * 0.52);
   // pantalla del amperímetro
   ctx.font = `800 ${fs * 1.2}px system-ui, sans-serif`;
   const tA = mA(I), wA = ctx.measureText(tA).width + fs;
   ctx.fillStyle = '#20262e'; rrect(xA - wA / 2, yR - rA - fs * 1.75, wA, fs * 1.5, 5); ctx.fill();
   ctx.fillStyle = '#9ff0a8'; ctx.fillText(tA, xA, yR - rA - fs * 1.0);
-  ctx.fillStyle = C.tinta; ctx.font = `600 ${fs * 0.9}px system-ui, sans-serif`; ctx.textAlign = 'right';
-  ctx.fillText('amperímetro', xA - rA - 6, yR - rA - fs * 1.0);
+  ctx.fillStyle = C.tinta; ctx.font = `600 ${fs * 0.9}px system-ui, sans-serif`; ctx.textAlign = comp ? 'left' : 'right';
+  ctx.fillText('amperímetro', comp ? 4 : xA - rA - 6, yR - rA - fs * (comp ? 2.4 : 1.0));
   // lámpara: bombilla encima del cable; el filamento es el propio cable
-  const xL = XR(P.xLamp), rL = 40 * s, yL = yR - rL * 0.55;
-  const brillo = clamp((I * I * P.Rlamp) / POT_NOM, 0, 1.05);
-  if (brillo > 0.01) {
+  const xL = XR(P.xLamp), rL = 40 * sd, yL = yR - rL * 0.55;
+  const brillo = est.luz;
+  if (brillo > 0.02) {
     const gr = ctx.createRadialGradient(xL, yL, rL * 0.2, xL, yL, rL * (1.4 + 1.4 * brillo));
     gr.addColorStop(0, `rgba(255,236,140,${0.95 * Math.min(1, brillo * 1.4)})`); gr.addColorStop(1, 'rgba(255,220,90,0)');
     ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(xL, yL, rL * (1.4 + 1.4 * brillo), 0, 7); ctx.fill();
   }
   ctx.beginPath(); ctx.arc(xL, yL, rL, 0, 7);
-  ctx.fillStyle = brillo > 0.01 ? `rgb(255,${Math.round(250 - 30 * brillo)},${Math.round(225 - 150 * brillo)})` : 'rgba(240,244,248,0.9)'; ctx.fill();
+  ctx.fillStyle = brillo > 0.02 ? `rgb(255,${Math.round(250 - 30 * brillo)},${Math.round(225 - 150 * brillo)})` : 'rgba(240,244,248,0.9)'; ctx.fill();
   ctx.lineWidth = 2.5; ctx.strokeStyle = '#6b7380'; ctx.stroke();
   ctx.fillStyle = '#8c939e'; ctx.fillRect(xL - rL * 0.45, yR + rL * 0.25, rL * 0.9, rL * 0.32);
-  ctx.strokeStyle = brillo > 0.01 ? '#e07a00' : '#7b828c'; ctx.lineWidth = 2;
+  ctx.strokeStyle = brillo > 0.02 ? '#e07a00' : '#7b828c'; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.moveTo(xL - rL * 0.7, yR); ctx.lineTo(xL - rL * 0.45, yR - rL * 0.6);
   for (let k = 0; k < 5; k++) ctx.lineTo(xL - rL * 0.35 + k * rL * 0.17, yR - rL * (k % 2 ? 0.95 : 0.7));
   ctx.lineTo(xL + rL * 0.45, yR - rL * 0.6); ctx.lineTo(xL + rL * 0.7, yR); ctx.stroke();
   ctx.fillStyle = C.tinta; ctx.font = `600 ${fs * 0.9}px system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
   ctx.fillText('lámpara', xL, yL - rL - 3);
   // fuente
-  const xF = XR(P.xFuente), wF = 150 * s, hF = 64 * s, sin = est.modo === 'sin', dir = est.Vf > 0;
+  const xF = XR(P.xFuente), wF = 150 * sd, hF = 64 * sd, sin = est.modo === 'sin', dir = est.Vf > 0;
   ctx.fillStyle = sin ? 'rgba(255,255,255,0.75)' : '#fbfbfd'; rrect(xF - wF / 2, yR - hF / 2, wF, hF, 8); ctx.fill();
   ctx.lineWidth = 3; ctx.strokeStyle = '#3d4450'; ctx.setLineDash(sin ? [6, 5] : []); ctx.stroke(); ctx.setLineDash([]);
   if (!sin) {
     for (const [lado, mas] of [[-1, dir], [1, !dir]]) {
-      const xc = xF + lado * (wF / 2 - fs * 0.95), yc = yR - hF / 2 + fs * 0.95;
-      ctx.beginPath(); ctx.arc(xc, yc, fs * 0.72, 0, 7); ctx.fillStyle = mas ? C.mas : '#2b3a55'; ctx.fill();
-      ctx.fillStyle = '#fff'; ctx.font = `800 ${fs * 1.05}px system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      const rp = comp ? 6.5 : fs * 0.72, xc = xF + lado * (wF / 2 - (comp ? 9 : fs * 0.95)), yc = comp ? yR : yR - hF / 2 + fs * 0.95;
+      ctx.beginPath(); ctx.arc(xc, yc, rp, 0, 7); ctx.fillStyle = mas ? C.mas : '#2b3a55'; ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = `800 ${comp ? 12 : fs * 1.05}px system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(mas ? '+' : '−', xc, yc + 1);
     }
   }
@@ -989,15 +1018,15 @@ function dibujarCircuito() {
     ctx.beginPath(); ctx.moveTo(x0, yF); ctx.lineTo(x1 + 10, yF); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(x1, yF); ctx.lineTo(x1 + 14, yF - 7); ctx.lineTo(x1 + 14, yF + 7); ctx.fill();
     ctx.font = `700 ${fs * 0.85}px system-ui, sans-serif`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-    ctx.fillText('I (sentido convencional)', x0 + 8, yF);
+    ctx.fillText(cabe(ctx, ['I (sentido convencional)', 'I (convencional)', 'I'], xF - wF / 2 - 6 - x0 - 8), x0 + 8, yF);
   }
   // contactos metálicos
   for (const [xc, lado] of [[R.xcP, 'P'], [R.xcN, 'N']]) {
     const x0 = X(xc) - P.anchoContacto * s / 2, w = P.anchoContacto * s;
     const gr = ctx.createLinearGradient(x0, 0, x0 + w, 0);
     gr.addColorStop(0, '#9aa0a8'); gr.addColorStop(0.5, '#e4e7eb'); gr.addColorStop(1, '#8a9099');
-    ctx.fillStyle = gr; ctx.fillRect(x0, L.cy0 - 3, w, P.alto * s + 6);
-    ctx.strokeStyle = '#5b616a'; ctx.lineWidth = 1; ctx.strokeRect(x0, L.cy0 - 3, w, P.alto * s + 6);
+    ctx.fillStyle = gr; ctx.fillRect(x0, L.cy0 - 3, w, L.hc + 6);
+    ctx.strokeStyle = '#5b616a'; ctx.lineWidth = 1; ctx.strokeRect(x0, L.cy0 - 3, w, L.hc + 6);
     void lado;
   }
   ctx.restore();
@@ -1006,11 +1035,11 @@ function rrect(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x
 
 // contadores de la misma corriente en tres sitios
 function dibujarContadores() {
-  const fs = L.fs, k = contadores(), yT = Y(P.yRiel) + Math.max(7, (P.diamCable + 7) * L.s) / 2 + fs * 2.6;
+  const fs = L.fs, k = contadores(), yT = Y(P.yRiel) + Math.max(7, (P.diamCable + 7) * L.s) / 2 + fs * (L.comp ? 2.35 : 2.6);
   if (m.fase !== 'unidos') return;
   const caja = (x, al, tit, v, tot, color) => {
     ctx.textAlign = al; ctx.textBaseline = 'alphabetic';
-    ctx.font = `700 ${fs * 0.95}px system-ui, sans-serif`; ctx.fillStyle = '#3d4450';
+    ctx.font = `700 ${fs * (L.comp ? 0.9 : 0.95)}px system-ui, sans-serif`; ctx.fillStyle = '#3d4450';
     const val = k.ok ? coma(Math.max(0, v), 1) + ' /s' : '…';
     ctx.fillText(tit, x, yT);
     ctx.font = `800 ${fs * 1.3}px system-ui, sans-serif`; ctx.fillStyle = color;
@@ -1019,9 +1048,13 @@ function dibujarContadores() {
     ctx.fillText(`${tot} en ${Math.round(k.tot.T)} s`, x, yT + fs * 2.45);
   };
   ctx.save();
-  caja(X(P.anchoContacto + 4), 'left', '↑ salen por el cable de P', k.sale, k.tot.sale, C.eB);
-  caja(X(P.xUnion), 'center', 'cruzan la unión (neto)', k.net, k.tot.net, '#7a2a86');
-  caja(X(P.ancho - P.anchoContacto - 4), 'right', 'entran por el cable de N ↓', k.entra, k.tot.entra, C.eB);
+  ctx.font = `700 ${fs * 0.95}px system-ui, sans-serif`;
+  const hueco = (X(P.ancho) - X(0)) / 3 - 6, xi = X(P.anchoContacto + 4), xd = X(P.ancho - P.anchoContacto - 4);
+  const tS = cabe(ctx, ['↑ salen por el cable de P', 'salen por P'], hueco), tC = cabe(ctx, ['cruzan la unión (neto)', 'cruzan la unión', 'cruzan'], hueco * 0.85),
+    tE = cabe(ctx, ['entran por el cable de N ↓', 'entran por N'], hueco);
+  caja(xi, 'left', tS, k.sale, k.tot.sale, C.eB);
+  caja(X(P.xUnion), 'center', tC, k.net, k.tot.net, '#7a2a86');
+  caja(xd, 'right', tE, k.entra, k.tot.entra, C.eB);
   ctx.restore();
 }
 
@@ -1031,15 +1064,15 @@ function dibujarCristal() {
   const g = m.g, s = L.s, fs = L.fs, sep = m.fase === 'separados';
   ctx.save();
   const xu0 = X(P.xUnion), xu1 = X(P.xUnion + 1e-6);
-  ctx.fillStyle = C.P; ctx.fillRect(X(0), L.cy0, xu0 - X(0), P.alto * s);
+  ctx.fillStyle = C.P; ctx.fillRect(X(0), L.cy0, xu0 - X(0), L.hc);
   const grN = ctx.createLinearGradient(xu1, 0, X(P.ancho), 0);
   grN.addColorStop(0, '#fbf6dc'); grN.addColorStop(1, C.N);
-  ctx.fillStyle = grN; ctx.fillRect(xu1, L.cy0, X(P.ancho) - xu1, P.alto * s);
+  ctx.fillStyle = grN; ctx.fillRect(xu1, L.cy0, X(P.ancho) - xu1, L.hc);
   if (!sep && g.w > 1) {
     const za = X(g.xa), zb = X(g.xb), grZ = ctx.createLinearGradient(za, 0, zb, 0);
     grZ.addColorStop(0, 'rgba(206,60,214,0.10)'); grZ.addColorStop(0.15, 'rgba(206,60,214,0.28)');
     grZ.addColorStop(0.85, 'rgba(206,60,214,0.28)'); grZ.addColorStop(1, 'rgba(206,60,214,0.10)');
-    ctx.fillStyle = grZ; ctx.fillRect(za, L.cy0, zb - za, P.alto * s);
+    ctx.fillStyle = grZ; ctx.fillRect(za, L.cy0, zb - za, L.hc);
     ctx.setLineDash([5, 5]); ctx.strokeStyle = 'rgba(150,40,160,0.55)'; ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.moveTo(za, L.cy0); ctx.lineTo(za, L.cy1); ctx.moveTo(zb, L.cy0); ctx.lineTo(zb, L.cy1); ctx.stroke(); ctx.setLineDash([]);
   }
@@ -1064,8 +1097,8 @@ function dibujarCristal() {
     ctx.globalAlpha = 1;
   }
   ctx.lineWidth = 2; ctx.strokeStyle = C.tinta;
-  if (sep) { ctx.strokeRect(X(0), L.cy0, xu0 - X(0), P.alto * s); ctx.strokeRect(xu1, L.cy0, X(P.ancho) - xu1, P.alto * s); }
-  else ctx.strokeRect(X(0), L.cy0, X(P.ancho) - X(0), P.alto * s);
+  if (sep) { ctx.strokeRect(X(0), L.cy0, xu0 - X(0), L.hc); ctx.strokeRect(xu1, L.cy0, X(P.ancho) - xu1, L.hc); }
+  else ctx.strokeRect(X(0), L.cy0, X(P.ancho) - X(0), L.hc);
   // rótulos
   ctx.fillStyle = C.tinta; ctx.textBaseline = 'alphabetic';
   const yT = L.cy0 - fs * 0.45;
@@ -1073,11 +1106,13 @@ function dibujarCristal() {
   ctx.fillText('P', X(8), yT);
   let w = ctx.measureText('P').width;
   ctx.font = `500 ${fs * 0.95}px system-ui, sans-serif`; ctx.fillStyle = '#4a4f57';
-  ctx.fillText(' · huecos (ánodo)', X(8) + w, yT);
+  const hR = (X(P.ancho) - X(0)) / 2 - w - fs * 2.4;      // sitio a cada lado de «zona Z»
+  const tH = cabe(ctx, [' · huecos (ánodo)', ' huecos'], hR), tL = cabe(ctx, ['electrones libres (cátodo) · ', 'electrones (cátodo) · ', 'electrones '], hR);
+  ctx.fillText(tH, X(8) + w, yT);
   ctx.textAlign = 'right'; ctx.font = `800 ${fs * 1.4}px system-ui, sans-serif`; w = ctx.measureText('N').width;
   ctx.fillStyle = C.tinta; ctx.fillText('N', X(992), yT);
   ctx.font = `500 ${fs * 0.95}px system-ui, sans-serif`; ctx.fillStyle = '#4a4f57';
-  ctx.fillText('electrones libres (cátodo) · ', X(992) - w, yT);
+  ctx.fillText(tL, X(992) - w, yT);
   if (!sep) { ctx.textAlign = 'center'; ctx.font = `700 ${fs}px system-ui, sans-serif`; ctx.fillStyle = '#8a2a96'; ctx.fillText('zona Z', X(P.xUnion), yT); }
   ctx.restore();
 }
@@ -1098,7 +1133,7 @@ function dibujarCargas() {
       ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
     }
   }
-  ctx.beginPath(); ctx.rect(X(0) - 1, L.cy0, X(P.ancho) - X(0) + 2, P.alto * s); ctx.clip();
+  ctx.beginPath(); ctx.rect(X(0) - 1, L.cy0, X(P.ancho) - X(0) + 2, L.hc); ctx.clip();
   for (const q of m.parts) {
     const sp = q.tipo === 'e' ? sprites.e : sprites.h;
     const edad = m.t - q.tNace;
@@ -1150,7 +1185,7 @@ function dibujarCargas() {
         ctx.globalAlpha = 1 - k * k; ctx.font = `800 ${L.fs * 1.25}px system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
         ctx.fillStyle = seg.msg === '¡pasa!' ? '#1b5e20' : seg.msg === 'rebota' ? '#9a2a10' : C.seg;
         ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(255,255,255,0.9)';
-        const xm = clamp(p.x, X(60), X(940)), ym = p.y - rr - 6 - k * L.fs;
+        const mw = ctx.measureText(seg.msg).width / 2 + 4, xm = clamp(p.x, mw, L.cw - mw), ym = p.y - rr - 6 - k * L.fs;
         ctx.strokeText(seg.msg, xm, ym); ctx.fillText(seg.msg, xm, ym);
         ctx.globalAlpha = 1;
       }
@@ -1158,7 +1193,7 @@ function dibujarCargas() {
   }
 }
 
-// Lo que se ha dibujado en el panel (lo lee verifica.mjs): niveles en px, escala y cada punto de electrón.
+// Lo que se ha dibujado en el panel: niveles en px, escala y cada punto de electrón.
 const colinaInfo = { yP: 0, yN: 0, yRef: 0, kE: 0, corte: false, B: 0, puntos: [] };
 // flecha vertical de ya a yb (punta en yb; y en ya si dos)
 function flechaV(x, ya, yb, color, ancho, dos) {
@@ -1200,6 +1235,16 @@ function dibujarColina() {
     ctx.beginPath(); ctx.moveTo(x0, yRef); ctx.lineTo(x1, yRef); ctx.stroke(); ctx.setLineDash([]);
   }
   curva(); ctx.strokeStyle = C.colina; ctx.lineWidth = 3.5; ctx.stroke();
+  // los electrones libres, a su energía (misma escala lineal)
+  ctx.globalAlpha = 0.6; ctx.fillStyle = C.eB;
+  const rp = Math.max(2, L.d * 0.14), pts = colinaInfo.puntos; pts.length = 0;
+  for (const q of m.parts) {
+    if (q.tipo !== 'e') continue;
+    const E = M.energiaSubida(m, q) - cima, y = YD(E, g), x = X(q.x);
+    ctx.beginPath(); ctx.arc(x, y, rp, 0, 7); ctx.fill();
+    pts.push({ id: q.id, enN: q.x > g.xb, E, y });
+  }
+  ctx.globalAlpha = 1;
   // el escalón (barrera): flecha doble entre el nivel de P y el de N, a la izquierda de la zona Z
   const xs = Math.max(X(70), X(g.xa) - fs * 2.2);
   ctx.textBaseline = 'alphabetic';
@@ -1207,19 +1252,23 @@ function dibujarColina() {
     ctx.setLineDash([2, 4]); ctx.strokeStyle = 'rgba(122,42,134,0.7)'; ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.moveTo(xs - fs * 0.6, yN); ctx.lineTo(X(g.xb), yN); ctx.stroke(); ctx.setLineDash([]);
     flechaV(xs, yP, yN, C.colina, 2.2, true);
-    ctx.textAlign = 'right'; ctx.fillStyle = C.colina;
-    const alto = yN - yP, xt = xs - fs * 0.6;
+    ctx.fillStyle = C.colina; ctx.font = `700 ${fs * 0.9}px system-ui, sans-serif`;
+    const alto = yN - yP, sitio = xs - fs * 0.6 - x0 - 4, tEsc = cabe(ctx, ['escalón (barrera)', 'escalón'], sitio);
+    const der = ctx.measureText(tEsc).width > sitio;        // no cabe a la izquierda de la flecha: a su derecha
+    const xt = der ? xs + fs * 0.6 : xs - fs * 0.6;
+    ctx.textAlign = der ? 'left' : 'right';
+    const rot = (t, y) => { ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(251,250,247,0.9)'; if (der) ctx.strokeText(t, xt, y); ctx.fillText(t, xt, y); };
     const y2 = alto >= fs * 3.2 ? yP + Math.min(alto, yRef - yP) / 2 + fs * 0.6 : yN + fs * 2.1;
-    ctx.font = `700 ${fs * 0.9}px system-ui, sans-serif`; ctx.fillText('escalón (barrera)', xt, y2 - fs * 1.2);
-    ctx.font = `800 ${fs * 1.15}px system-ui, sans-serif`; ctx.fillText(coma(g.B, 2) + ' V' + (corte ? ' (eje cortado ≈)' : ''), xt, y2);
+    ctx.font = `700 ${fs * 0.9}px system-ui, sans-serif`; rot(tEsc, y2 - fs * 1.2);
+    ctx.font = `800 ${fs * 1.15}px system-ui, sans-serif`; rot(cabe(ctx, [coma(g.B, 2) + ' V' + (corte ? ' (eje cortado ≈)' : ''), coma(g.B, 2) + ' V'], der ? 0 : sitio), y2);
   }
   if (corte) marcaCorte(xs - fs * 0.9, X(g.xb) + fs * 0.4, yCorte);
   // lo que hace la pila: sube (directa) o baja (inversa) el nivel de N respecto a la referencia
   if (m.fase === 'unidos' && Math.abs(m.V) > 0.01) {
     const dir = m.V > 0, color = C.seg;
     ctx.font = `700 ${fs * 0.92}px system-ui, sans-serif`;
-    const t1 = `la pila ${dir ? 'sube' : 'baja'} los electrones de N:`, t2 = conSigno(m.V, 2) + ' V';
-    const wt = ctx.measureText(t1).width, xr = x1 - fs * 0.5, xf = Math.max(X(g.xb) + fs * 0.8, xr - wt - fs * 1.0);
+    const vb = dir ? 'sube' : 'baja', t1 = cabe(ctx, [`la pila ${vb} los electrones de N:`, `la pila ${vb} N:`], L.comp ? x1 - X(g.xb) - fs * 1.8 : 1e9), t2 = conSigno(m.V, 2) + ' V';
+    const wt = ctx.measureText(t1).width, xr = x1 - fs * 0.5, xf = L.comp ? xr - wt - fs * 0.8 : Math.max(X(g.xb) + fs * 0.8, xr - wt - fs * 1.0);
     flechaV(xf, yRef, yN, color, 3, false);
     if (corte) marcaCorte(xf - fs * 0.6, xf + fs * 0.6, yCorte);
     let yb;                                         // línea base del segundo renglón
@@ -1237,27 +1286,19 @@ function dibujarColina() {
     ctx.textAlign = 'right'; ctx.fillStyle = C.colina;
     ctx.fillText('nivel de N', x1 - 8, corte ? yN - 0.09 * k : yN + fs * 1.0);
     ctx.textAlign = 'left'; ctx.fillStyle = '#4a4f57';
-    ctx.fillText(`sin pila: ${coma(P.V0, 2)} V`, x0 + 8, yRef + fs * 1.0);
+    ctx.fillText(`sin pila: ${coma(P.V0, 2)} V`, x0 + 8, L.comp && corte ? yRef - 5 : yRef + fs * 1.0);
     ctx.font = `500 ${fs * 0.78}px system-ui, sans-serif`; ctx.fillStyle = '#5d6470';
     // abajo a la izquierda; en inversa (zona Z ancha, flecha del escalón más a la izquierda), arriba a la derecha
     const inv = m.V < -0.01, xn = inv ? x1 - 8 : x0 + 8;
     ctx.textAlign = inv ? 'right' : 'left';
+    if (!L.comp) {
     ctx.fillText('cada punto: un electrón libre, a la altura de su energía', xn, inv ? yP + fs * 1.0 : yRef - fs * 1.35);
     ctx.fillText('Los huecos ven el mismo escalón, pero al revés.', xn, inv ? yP + fs * 1.95 : yRef - fs * 0.4);
+    }
   } else {
     ctx.textAlign = 'center'; ctx.fillStyle = C.colina; ctx.font = `700 ${fs}px system-ui, sans-serif`;
-    ctx.fillText('sin escalón: los cristales están separados', X(P.xUnion), yP + fs * 2.2);
+    ctx.fillText(cabe(ctx, ['sin escalón: los cristales están separados', 'sin escalón: cristales separados'], x1 - x0 - 8), X(P.xUnion), yP + fs * 2.2);
   }
-  // los electrones libres, a su energía (misma escala lineal)
-  ctx.globalAlpha = 0.6; ctx.fillStyle = C.eB;
-  const rp = Math.max(2, L.d * 0.14), pts = colinaInfo.puntos; pts.length = 0;
-  for (const q of m.parts) {
-    if (q.tipo !== 'e') continue;
-    const E = M.energiaSubida(m, q) - cima, y = YD(E, g), x = X(q.x);
-    ctx.beginPath(); ctx.arc(x, y, rp, 0, 7); ctx.fill();
-    pts.push({ id: q.id, enN: q.x > g.xb, E, y });
-  }
-  ctx.globalAlpha = 1;
   Object.assign(colinaInfo, { yP, yN, yRef, kE: k, corte, B: g.B, sep });
   if (seg.activo && seg.id) {
     const b = buscar(seg.id);
@@ -1268,12 +1309,12 @@ function dibujarColina() {
       ctx.beginPath(); ctx.arc(xq, yq, Math.max(7, L.d * 0.45), 0, 7);
       ctx.fillStyle = C.eF; ctx.fill(); ctx.lineWidth = 3.5; ctx.strokeStyle = C.seg; ctx.stroke();
       ctx.font = `600 ${fs * 0.9}px system-ui, sans-serif`; ctx.fillStyle = C.seg; ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
-      ctx.fillText('energía del electrón seguido', x1 - 6, yq - 3);
+      ctx.fillText(L.comp ? 'electrón seguido' : 'energía del electrón seguido', x1 - 6, yq - 3);
     }
   }
   // título y, a la derecha, lo que hay que ver en este estado
   ctx.textBaseline = 'top'; ctx.textAlign = 'left'; ctx.fillStyle = C.tinta; ctx.font = `700 ${fs}px system-ui, sans-serif`;
-  const tit = 'Energía de los electrones (escala lineal)';
+  const tit = cabe(ctx, ['Energía de los electrones (escala lineal)', 'Energía de los electrones'], x1 - x0 - 12);
   ctx.fillText(tit, x0 + 8, top + 5);
   const wTit = ctx.measureText(tit).width;
   const kT = coma(P.kT, 3);
@@ -1298,7 +1339,7 @@ function dibujarIV() {
   const dpr = L.dpr, w = ivC.width / dpr, h = ivC.height / dpr;
   ivx.setTransform(dpr, 0, 0, dpr, 0, 0); ivx.clearRect(0, 0, w, h);
   const fsz = clamp(w * 0.032, 11, 15);
-  const izq = fsz * 3.6, der = 10, arr = 8, aba = fsz * 2.5, an = w - izq - der, al = h - arr - aba;
+  const izq = fsz * 3.6, der = 10, arr = 8, aba = fsz * 2.8, an = w - izq - der, al = h - arr - aba;
   const fr = 0.18, VMAX = 1.2;              // −6..0 V ocupa el 18 % del ancho; 0..1,2 V, el resto
   const XV = V => izq + (V <= 0 ? fr * an * (clamp(V, -6, 0) + 6) / 6 : fr * an + (1 - fr) * an * Math.min(V, VMAX) / VMAX);
   const Imax = Math.max(9, I6 * 1.25) * P.mAporE;
@@ -1309,9 +1350,14 @@ function dibujarIV() {
     ivx.beginPath(); ivx.moveTo(XV(V), arr); ivx.lineTo(XV(V), arr + al); ivx.stroke();
     ivx.fillText((V > 0 ? '' : V < 0 ? '−' : '') + coma(Math.abs(V), V % 1 && V > 0 ? 1 : 0), XV(V), arr + al + 3);
   }
-  ivx.textAlign = 'right'; ivx.fillText('V_D (V)', izq + an, arr + al + fsz * 1.3);
+  { // V con D de subíndice, alineado a la derecha
+    const yE = arr + al + fsz * 1.3 + 3, f1 = ivx.font, f2 = `${fsz * 0.75}px system-ui, sans-serif`;
+    ivx.textAlign = 'left'; const wU = ivx.measureText(' (V)').width, wV = ivx.measureText('V').width; ivx.font = f2; const wD = ivx.measureText('D').width;
+    let x = izq + an - wU - wD - wV; ivx.font = f1; ivx.fillText('V', x, yE); x += wV;
+    ivx.font = f2; ivx.fillText('D', x, yE + fsz * 0.4); x += wD; ivx.font = f1; ivx.fillText(' (V)', x, yE); ivx.textAlign = 'right';
+  }
   ivx.textBaseline = 'middle';
-  for (let I = 0; I <= Imax; I += 20) { ivx.beginPath(); ivx.moveTo(izq, YI(I)); ivx.lineTo(izq + an, YI(I)); ivx.stroke(); ivx.fillText(String(I), izq - 5, YI(I)); }
+  for (let I = 0; I <= Imax; I += 20) { ivx.beginPath(); ivx.moveTo(izq, YI(I)); ivx.lineTo(izq + an, YI(I)); ivx.stroke(); ivx.fillText(String(I), izq - 5, YI(I) - (I ? 0 : 4)); }
   ivx.save(); ivx.translate(fsz * 0.8, arr + al / 2); ivx.rotate(-Math.PI / 2); ivx.textAlign = 'center'; ivx.fillText('I (mA)', 0, 0); ivx.restore();
   ivx.strokeStyle = '#1f2329'; ivx.lineWidth = 1.5;
   ivx.beginPath(); ivx.moveTo(izq, YI(0)); ivx.lineTo(izq + an, YI(0)); ivx.moveTo(XV(0), arr); ivx.lineTo(XV(0), arr + al); ivx.stroke();
@@ -1331,8 +1377,8 @@ function dibujarIV() {
   ivEstado.punto = { VD, I_mA: Ipt * P.mAporE, px: XV(VD), py: YI(Ipt * P.mAporE) };
   ivEstado.punto.Iamp_mA = est.Iamp * P.mAporE;
   ivx.beginPath(); ivx.arc(XV(VD), YI(Ipt * P.mAporE), 7, 0, 7); ivx.fillStyle = C.seg; ivx.fill(); ivx.lineWidth = 2.5; ivx.strokeStyle = '#fff'; ivx.stroke();
-  ivx.fillStyle = C.seg; ivx.font = `700 ${fsz}px system-ui, sans-serif`; ivx.textAlign = VD > 0.8 ? 'right' : 'left'; ivx.textBaseline = 'bottom';
-  ivx.fillText('punto de trabajo', XV(VD) + (VD > 0.8 ? -10 : 10), YI(Ipt * P.mAporE) - 6);
+  ivx.fillStyle = C.seg; ivx.font = `700 ${fsz}px system-ui, sans-serif`; const aIzq = XV(VD) + 12 + ivx.measureText('punto de trabajo').width > w; ivx.textAlign = aIzq ? 'right' : 'left'; ivx.textBaseline = 'bottom';
+  ivx.fillText('punto de trabajo', XV(VD) + (aIzq ? -10 : 10), YI(Ipt * P.mAporE) - 6);
 }
 
 function pintarTodo() {
@@ -1376,7 +1422,7 @@ fijarVal(est.val);
 medir(); pintarTodo();
 requestAnimationFrame(cuadro);
 
-// Gancho de solo lectura para verifica.mjs (no se usa en la página)
+// Gancho de solo lectura para pruebas (no se usa en la página)
 window.__pn = { get m() { return m; }, M, est, seg, fps, L: () => L, efectos, contadores, fijarVal, fijarModo, pintarTodo, trasPasos,
   ivEstado, historiaZ, TABLA, pxCable, altoColinaPx: () => colinaInfo.yN - colinaInfo.yP, altoPanelPx: () => L.alto, colina: () => colinaInfo,
   escalaColina: () => ({ yP: L.yP, kE: L.kE, gapE: L.gapE, ECUT, ETOP }) };

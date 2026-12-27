@@ -49,8 +49,9 @@
   .iv-tit { margin: 0 0 2px; font-size: clamp(14px, .9vw, 18px); font-weight: 700; }
   .mandos { display: grid; gap: 7px; }
   .mandos label { font-weight: 700; font-size: clamp(14px, .9vw, 18px); }
-  .fila { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; }
-  .fila3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+  /* las marcas van en la misma columna que el deslizador, con el margen de medio botón redondo (22 px) */
+  .fila { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 8px; align-items: center; }
+  .fila3 { display: grid; grid-template-columns: repeat(3, auto); gap: 7px; }
   .fila2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
   button { min-height: 46px; min-width: 48px; padding: 4px 8px; border-radius: 10px; border: 1px solid #b9b3a8; background: #fff;
     color: var(--tinta); font: inherit; font-weight: 650; font-size: clamp(14px, .85vw, 17px); cursor: pointer; display: inline-flex; align-items: center;
@@ -62,15 +63,21 @@
   kbd { font: 700 .78rem/1 ui-monospace, Menlo, Consolas, monospace; border: 1px solid #c9c3b8; border-bottom-width: 2px; border-radius: 4px; padding: 2px 5px; background: #f6f4ef; color: #4a4f57; }
   input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 48px; background: transparent; margin: 0; touch-action: pan-y; }
   input[type=range]::-webkit-slider-runnable-track { height: 10px; border-radius: 5px; background: #e4dfd5; border: 1px solid #c9c3b8; }
-  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 44px; height: 44px; border-radius: 50%; margin-top: -18px;
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; box-sizing: border-box; width: 44px; height: 44px; border-radius: 50%; margin-top: -18px;
     background: #fff; border: 3px solid var(--acento); box-shadow: 0 1px 3px rgba(0,0,0,.25); }
   input[type=range]::-moz-range-track { height: 10px; border-radius: 5px; background: #e4dfd5; }
-  input[type=range]::-moz-range-thumb { width: 40px; height: 40px; border-radius: 50%; background: #fff; border: 3px solid var(--acento); }
-  .marcas { position: relative; height: 1.2em; font-size: .8rem; color: var(--suave); margin: -6px 22px 0; }
+  input[type=range]::-moz-range-thumb { box-sizing: border-box; width: 44px; height: 44px; border-radius: 50%; background: #fff; border: 3px solid var(--acento); }
+  .marcas { position: relative; height: 1.2em; font-size: .8rem; color: var(--suave); margin: -4px 22px 0; grid-column: 2; }
   .marcas span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
   .seg-info { font-size: clamp(13.5px, .8vw, 16px); margin: 0; min-height: 2.7em; line-height: 1.3; }
   .nota { font-size: clamp(12px, .75vw, 15px); color: var(--suave); margin: 2px 0 0; }
   @media (max-width: 480px) { dl.datos { grid-template-columns: 1fr 7.5ch; } dl.datos .ancho { grid-column: span 1; } }
+  .solo-estrecha { display: none; }
+  .estrecha .solo-estrecha { display: block; margin: 4px 4px 0; }
+  /* columna lateral: sin la pista de la tecla en − y +, para que el deslizador tenga sitio (las teclas siguen valiendo) */
+  @media (min-width: 1151px) { .fila kbd { display: none; } }
+  @media (max-width: 480px) { button kbd { display: none; } button { padding: 4px; } .tarjeta { padding: 8px 10px; } }
+  @media (max-width: 360px) { .fila { grid-template-columns: 1fr 1fr; } .fila input, .fila .marcas { grid-column: 1 / -1; } .fila input { grid-row: 1; } .fila .marcas { grid-row: 2; margin-bottom: 6px; } }
 </style>
 </head>
 <body>
@@ -82,6 +89,7 @@
   <div class="cuerpo">
     <section class="escena" aria-label="Circuito de emisor común con pila de base VBB, resistencia RB, pila de colector VCC, lámpara RC y tres amperímetros; cristal emisor-base-colector; energía de los electrones">
       <canvas id="lienzo" role="img" aria-label="Arriba, el bucle de la base: pila VBB, resistencia RB y amperímetro IB. Abajo, el bucle del colector: pila VCC, lámpara y amperímetro IC. A la izquierda, el cable del emisor con el amperímetro IE, que lleva los dos caudales. En medio, el cristal: emisor N muy dopado a la izquierda, base P estrecha con pocos huecos y colector N a la derecha. Debajo, en escala lineal, la energía de los electrones: el emisor queda fijo; la pila de la base baja el escalón base-emisor y la del colector baja el colector."></canvas>
+      <p class="nota solo-estrecha">En la gráfica de energía (escala lineal), cada punto es un electrón libre, a la altura de su energía.</p>
       <div class="leyenda">
         <span><i class="ic e">−</i> electrón libre</span>
         <span><i class="ic h">+</i> hueco</span>
@@ -117,8 +125,8 @@
           <button id="bmenos" type="button" aria-label="Bajar VBB 0,25 V" data-tecla="-">−0,25 <kbd>−</kbd></button>
           <input id="vbb" type="range" min="0" max="5" step="0.05" value="2" aria-valuetext="2,00 V">
           <button id="bmas" type="button" aria-label="Subir VBB 0,25 V" data-tecla="+">+0,25 <kbd>+</kbd></button>
+          <div class="marcas" aria-hidden="true"><span style="left:0%">0 V</span><span style="left:20%">1</span><span style="left:40%">2</span><span style="left:60%">3</span><span style="left:80%">4</span><span style="left:100%">5 V</span></div>
         </div>
-        <div class="marcas" aria-hidden="true"><span style="left:0%">0 V</span><span style="left:20%">1</span><span style="left:40%">2</span><span style="left:60%">3</span><span style="left:80%">4</span><span style="left:100%">5 V</span></div>
         <div class="fila3" role="group" aria-label="Atajos de VBB">
           <button id="bcorte" type="button" aria-pressed="false" aria-label="Corte: VBB 0,4 V" data-tecla="1">Corte <kbd>1</kbd></button>
           <button id="bactiva" type="button" aria-pressed="true" aria-label="Activa: VBB 2 V" data-tecla="2">Activa <kbd>2</kbd></button>
@@ -139,10 +147,10 @@
 </main>
 <script>
 "use strict";
-// ======================= MODELO (copia literal de modelo.mjs, sin «export») =======================
+// ======================= MODELO =======================
 const NPN = (() => {
-// modelo.mjs — «El transistor NPN por dentro». Modelo PURO (sin DOM): de aquí sale todo lo que se ve y se mide.
-// Mismo motor que la unión P-N aprobada (base_pn/modelo.mjs):
+// «El transistor NPN por dentro». Modelo PURO (sin DOM): de aquí sale todo lo que se ve y se mide.
+// Mismo motor que la simulación de la unión P-N:
 //  · CRISTAL: emisor N (muy dopado, izquierda), base P (estrecha y poco dopada, centro) y colector N (derecha).
 //    Cada carga (electrón libre o hueco) tiene identidad, posición y velocidad continuas y se mueve SOLA con dinámica
 //    de Langevin (rozamiento + impulso aleatorio = agitación térmica, kT = 0,026 eV) más la fuerza del perfil de
@@ -179,7 +187,7 @@ const PARAM = Object.freeze({
   dV0: 0.19,          // V, el colector (menos dopado) tiene su nivel 0,19 V por encima del emisor: V0C = V0E − dV0
   BminE: 0.015,        // V, altura mínima del escalón base-emisor
   BminC: 0.004,       // V, altura mínima de la cuesta base-colector
-  dBh: 0.08,          // V, escalón de más que ven los huecos para pasar de la base al emisor (emisor muy dopado; ver informe)
+  dBh: 0.08,          // V, escalón de más que ven los huecos para pasar de la base al emisor (emisor muy dopado)
   sigma: 76,          // u/s, velocidad térmica por eje → masa m = kT/sigma²
   gamma: 0.4,         // 1/s, rozamiento (emisor y base: recorrido libre ≈ 190 u, mayor que la base)
   gammaC: 0.4,        // 1/s, rozamiento en el colector neutro (el mismo: con más, la difusión no da abasto para llevar IC al contacto)
@@ -265,7 +273,7 @@ function dEscalon(x, x0, a, b, B) {
 function energiaElectron(g, x, p = PARAM) {
   return escalon(x, p.xEB, g.aE, g.bE, g.B1) - escalon(x, p.xBC, g.aC, g.bC, g.B2);
 }
-// Los huecos ven el perfil al revés y, además, dBh más para entrar en el emisor (ver informe: emisor muy dopado).
+// Los huecos ven el perfil al revés y, además, dBh más para entrar en el emisor (emisor muy dopado).
 function energiaHueco(g, x, p = PARAM) {
   return -energiaElectron(g, x, p) + p.dBh * (1 - escalon(x, p.xEB, g.aE, g.bE, 1));
 }
@@ -599,9 +607,9 @@ function poblaciones(m) {
 return { PARAM, masa, geometria, energiaElectron, energiaHueco, crearModelo, fijarTensiones, paso, avanzar, energiaSubida,
   cargaTotal, poblaciones, circuito, posAnillo, corrienteTabla, puntoTrabajo, deficitHuecos, excesoColector, zonaNeutra };
 })();
-// Tablas IB(VBE, VCE) e IC(VBE, VCE) medidas con el propio modelo por verifica.mjs; las usa el punto de trabajo.
+// Tablas IB(VBE, VCE) e IC(VBE, VCE) medidas con el propio modelo; las usa el punto de trabajo.
 const TABLA = {"VBE":[0.58,0.61,0.64,0.66,0.68,0.69,0.7,0.71,0.72,0.725,0.73,0.735],"VCE":[0.12,0.15,0.17,0.19,0.21,0.23,0.25,0.28,0.32,0.4,0.6,1,2,4,6],"IB":[[0.02588,0.01765,0.007059,0.004706,0.003922,0.001569,0.002353,0.001569,0.002745,0.001569,0.001569,0.002353,0.003922,0.001569,0.002353],[0.06392,0.04039,0.02627,0.01569,0.007059,0.00902,0.009412,0.007059,0.004706,0.007843,0.008235,0.007059,0.006667,0.003137,0.006275],[0.1608,0.1314,0.08824,0.05922,0.03647,0.02588,0.02118,0.02784,0.02078,0.01882,0.01961,0.02588,0.02745,0.01961,0.02353],[0.2439,0.238,0.18,0.1094,0.08314,0.05804,0.05333,0.05137,0.04118,0.05294,0.0502,0.04275,0.04863,0.04706,0.04196],[0.3353,0.4349,0.338,0.2322,0.1569,0.1382,0.1122,0.1075,0.1031,0.1106,0.1035,0.1055,0.1039,0.1031,0.1031],[0.4706,0.542,0.4557,0.3089,0.2464,0.1824,0.1706,0.1627,0.1683,0.1689,0.1627,0.1605,0.151,0.1544,0.1463],[0.5906,0.6451,0.6212,0.4346,0.312,0.2643,0.22,0.2171,0.2377,0.2296,0.2069,0.2274,0.223,0.1968,0.2281],[0.8031,0.7765,0.8376,0.6289,0.4429,0.3741,0.3787,0.309,0.3333,0.3158,0.3389,0.3,0.2745,0.309,0.3189],[1.007,1.008,1.006,0.8267,0.65,0.515,0.4708,0.4723,0.4615,0.4785,0.4985,0.4769,0.4954,0.4429,0.4754],[1.074,1.065,1.081,0.8633,0.7833,0.6433,0.64,0.525,0.5017,0.5683,0.5917,0.5567,0.5867,0.5517,0.5767],[1.177,1.167,1.121,1.023,0.88,0.6983,0.6533,0.7067,0.6667,0.6583,0.7333,0.635,0.7083,0.6867,0.6867],[1.237,1.25,1.237,1.138,0.985,0.9333,0.8167,0.7867,0.8033,0.7983,0.7883,0.8083,0.8283,0.8417,0.7233]],"IC":[[0,0,0.0003922,0.005882,0.009412,0.01255,0.01268,0.01268,0.01268,0.01268,0.01268,0.01268,0.0149,0.0149,0.0149],[0,0.00005602,0.0009804,0.03765,0.05059,0.05059,0.05686,0.05789,0.05789,0.05789,0.05789,0.05789,0.05789,0.05789,0.05789],[0,0.00005602,0.0009804,0.09333,0.1686,0.1914,0.2039,0.2065,0.2065,0.2065,0.2065,0.2093,0.2093,0.2093,0.2093],[0,0.00005602,0.004314,0.2757,0.3345,0.4302,0.4463,0.4561,0.4647,0.4695,0.4695,0.4695,0.4695,0.4695,0.4695],[0,0.00005602,0.05137,0.5051,0.7826,0.9386,0.9757,1.014,1.014,1.014,1.014,1.014,1.014,1.029,1.041],[0,0.00005602,0.09059,0.8084,1.23,1.381,1.419,1.431,1.476,1.476,1.476,1.476,1.507,1.507,1.507],[0,0.00005602,0.1659,1.186,1.776,1.914,2.129,2.167,2.167,2.227,2.23,2.23,2.23,2.23,2.253],[0,0.00005602,0.2949,1.742,2.519,2.961,3.146,3.146,3.146,3.26,3.304,3.304,3.304,3.304,3.304],[0.06941,0.06941,0.4847,2.567,3.713,4.395,4.577,4.674,4.735,4.735,4.735,4.858,4.858,4.858,4.948],[0.4653,0.4653,0.6151,3.342,4.695,5.378,5.728,5.728,5.728,5.728,5.78,5.837,5.894,5.894,5.91],[1.183,1.183,1.183,3.735,5.568,6.422,6.793,6.972,6.972,7.015,7.022,7.112,7.112,7.112,7.267],[2.334,2.334,2.334,4.46,6.827,7.827,8.288,8.492,8.492,8.492,8.605,8.605,8.605,8.605,8.782]]};
-// Puntos (VBB, IB, IC) medidos con el modelo en el circuito completo (verifica.mjs): la gráfica IC-IB.
+// Puntos (VBB, IB, IC) medidos con el modelo en el circuito completo: la gráfica IC-IB.
 const CURVA = [{"VBB":0.4,"IB":0,"IC":0},{"VBB":0.8,"IB":0.0392,"IC":0.3708},{"VBB":1.2,"IB":0.1342,"IC":1.26},{"VBB":1.6,"IB":0.2617,"IC":2.4075},{"VBB":2,"IB":0.3717,"IC":3.6525},{"VBB":2.5,"IB":0.4667,"IC":4.5583},{"VBB":3,"IB":0.5667,"IC":5.7508},{"VBB":3.5,"IB":0.7,"IC":5.755},{"VBB":4,"IB":0.7833,"IC":5.9075},{"VBB":4.5,"IB":0.9275,"IC":5.79},{"VBB":5,"IB":1.08,"IC":6.0217}];
 // ======================= VISTA =======================
 (() => {
@@ -629,28 +637,49 @@ const CURVA_PT = []; for (let v = 0; v <= 5.0001; v += 0.05) CURVA_PT.push(M.pun
 const CODO = CURVA_PT.find(q => q.IC > 0.5 && q.IC < 0.85 * BETA_ACT * q.IB) || CURVA_PT[CURVA_PT.length - 1];
 
 let m = M.crearModelo({ semilla: ((Date.now() >>> 0) % 100000) + 1, VBE: 0, VCE: P.VCC });
-const est = { pausa: !!reducido, lento: false, ultimo: null, acum: 0, VBB: 2.0, pt: null, IampB: 0, IampC: 0, tAmp: null, maxi: false, estado: 'corte' };
+const est = { pausa: !!reducido, lento: false, ultimo: null, acum: 0, VBB: 2.0, pt: null, IampB: 0, IampC: 0, tAmp: null, maxi: false, estado: 'corte', luz: 0 };
 const efectos = [];
 const seg = { activo: false, id: 0, donde: '', rastro: [], fase: '', destino: '', msg: '', msgT: -9, tElegido: 0, tLlega: 0, esperaB: false, esperaC: false, log: [], zona: 'E' };
 const muestras = [];
 let inicio = null;
 let L = null, sprites = null;
 
+// el primer texto que cabe en maxW (con la letra que haya puesta); si no cabe ninguno, el último, que es el más corto
+const cabe = (g, textos, maxW) => textos.find(t => g.measureText(t).width <= maxW) ?? textos[textos.length - 1];
+// Luz de la lámpara: sigue a la potencia en el punto de trabajo (la misma VL que da la lectura), no a la media del
+// amperímetro, que tarda segundos en subir y bajar. Exponente 0,6: que a tensión baja se note que luce, y menos.
+const luzObj = () => est.pt && est.estado !== 'corte' ? clamp(Math.pow(est.pt.IC * est.pt.IC * P.RC / POT_NOM, 0.6), 0, 1.05) : 0;
+function moverLuz(dt) {
+  const o = luzObj();
+  est.luz = est.pausa ? o : est.luz + (o - est.luz) * (1 - Math.exp(-dt / 0.35));
+  if (o === 0 && est.luz < 0.02) est.luz = 0;
+}
+
 // ---------------- medidas y sprites ----------------
 const XMIN = -270, XMAX = 1120, YMIN = P.yRielSup - 82, YMAX = P.yRielInf + 76;
 function medir() {
-  const cw = Math.max(300, Math.floor(lienzo.parentElement.clientWidth - 12));
+  const cw = Math.max(200, Math.floor(lienzo.parentElement.clientWidth - 12));
   const dpr = window.devicePixelRatio || 1;
   const s = (cw - 6) / (XMAX - XMIN), ox = 3 - XMIN * s;
-  const fs = clamp(cw * 0.0136, 11.5, 19.5);
-  const cy0 = Math.round(-YMIN * s + 4);
-  const hy0 = Math.round(cy0 + YMAX * s + fs * 0.3), hh = Math.round(clamp(cw * 0.152, 150, 222)), hy1 = hy0 + hh;
+  // comp: dibujo estrecho (móvil, tableta vertical). Los rótulos no encogen con el dibujo, así que se reserva alto para
+  // ellos: encima del cristal (sup), en él (sy) y debajo (inf); los aparatos no bajan de sd y se reparten por el cable.
+  const comp = cw < 815;
+  const fs = comp ? clamp(cw * 0.0275, 12, 14) : clamp(cw * 0.0136, 11.5, 19.5);
+  const sd = comp ? Math.max(s, 0.34) : s, sy = comp ? Math.max(s, 0.38) : s, hc = P.alto * sy;
+  const sup = comp ? Math.max(s, (fs * 6.7 + 14) / -P.yRielSup) : s, inf = comp ? Math.max(s, (fs * 4.7 + 10) / (P.yRielInf - P.alto)) : s;
+  const cy0 = comp ? Math.round(30 * sd + fs * 1.9 + 4 - P.yRielSup * sup) : Math.round(-YMIN * s + 4);
+  const hy0 = comp ? Math.round(cy0 + hc + (P.yRielInf - P.alto) * inf + 30 * sd + fs * 3.6 + 4) : Math.round(cy0 + YMAX * s + fs * 0.3);
+  const hh = Math.round(comp ? fs * 20.5 : clamp(cw * 0.152, 150, 222)), hy1 = hy0 + hh;
+  lienzo.parentElement.classList.toggle('estrecha', comp);
+  // aparatos en px: en estrecho, los del cable de arriba se reparten entre el nudo y la bajada a la base
+  const x = u => ox + s * u, a0 = x(P.xNodo), a1 = x(K.xBc) - a0;
+  const px = comp ? { VBB: a0 + a1 * 0.21, RB: a0 + a1 * 0.52, ampB: a0 + a1 * 0.79 } : { VBB: x(P.xVBB), RB: x(P.xRB), ampB: x(P.xAmpB) };
   const ch = Math.ceil(hy1 + 3);
   lienzo.style.height = ch + 'px';
   lienzo.width = Math.round(cw * dpr); lienzo.height = Math.round(ch * dpr);
-  const bandaE = Math.round(fs * 0.75), yTop = hy0 + fs * 1.7, yBot = hy1 - 6;
+  const bandaE = Math.round(fs * 0.75), yTop = hy0 + fs * (comp ? 1.3 : 1.7), yBot = hy1 - 6;
   const kE = (yBot - yTop - bandaE) / (ETOP + P.V0E + ECUT + EW), gapE = bandaE + EW * kE;
-  L = { cw, ch, dpr, ox, s, fs, cy0, cy1: cy0 + P.alto * s, hy0, hh, hy1, kE, gapE, bandaE, yE: yTop + (ETOP + P.V0E) * kE, d: P.diam * s, dc: P.diamCable * s };
+  L = { cw, ch, dpr, ox, s, fs, cy0, comp, sd, sy, sup, inf, hc, px, cy1: cy0 + hc, hy0, hh, hy1, kE, gapE, bandaE, yE: yTop + (ETOP + P.V0E) * kE, d: Math.max(P.diam * s, 6), dc: Math.max(P.diamCable * s, 3) };
   sprites = { e: hacerSprite('e', L.d), h: hacerSprite('h', L.d), ec: hacerSprite('e', L.dc), ionM: hacerSprite('-', L.d), ionP: hacerSprite('+', L.d) };
   const iw = gC.clientWidth || 380, ih = gC.clientHeight || 190;
   gC.width = Math.round(iw * dpr); gC.height = Math.round(ih * dpr);
@@ -676,7 +705,7 @@ function hacerSprite(t, d) {
   return { c, tam: tam / dpr };
 }
 const X = x => L.ox + L.s * x;
-const Y = y => L.cy0 + y * L.s;
+const Y = y => y < 0 ? L.cy0 + y * L.sup : y <= P.alto ? L.cy0 + y * L.sy : L.cy1 + (y - P.alto) * L.inf;
 // ¿hay que cortar el eje? (el colector, más abajo de lo que cabe)
 const hayCorte = g => g.UC < -(ECUT + L.gapE / L.kE);
 function YD(E, g) {
@@ -697,7 +726,7 @@ function aplicar() {
   est.estado = pt.IC < 0.05 ? 'corte' : pt.IC < 0.85 * BETA_ACT * pt.IB ? 'sat' : 'activa';
   for (const [id, k] of [['bcorte', 'corte'], ['bactiva', 'activa'], ['bsat', 'sat']]) $(id).setAttribute('aria-pressed', String(est.estado === k));
   reiniciarContadores();
-  if (est.pausa) avanzarEnPausa();
+  if (est.pausa) { avanzarEnPausa(); moverLuz(0); }
   pintarTodo();
 }
 function fijarVBB(v) {
@@ -844,6 +873,7 @@ function trasPasos(silencioso) {
     if (r === 0 && est[cl] < 0.01) est[cl] = 0;
   }
   est.tAmp = m.t;
+  moverLuz(dtA);
   const c = m.c;
   if (!muestras.length || m.t - muestras[muestras.length - 1].t >= 0.1) muestras.push({ t: m.t, ...cuenta(c) });
   while (muestras.length > 2 && muestras[1].t < m.t - 10) muestras.shift();
@@ -878,10 +908,12 @@ function actualizarLectura() {
   const nB = k.tot.B, nC = k.tot.Cc;
   $('lbeta').textContent = est.estado !== 'corte' && nB >= 5 && k.tot.T > 3 ? coma(nC / nB, 1) : '—';
   const g = m.g, kT = coma(P.kT, 3);
+  // tras cortar, los cables aún reponen unos segundos las últimas cargas: se dice mientras los amperímetros no marquen 0
+  const parando = Math.max(m.anillos.B.ritmo, m.anillos.C.ritmo) > 0.05 || (est.IampB + est.IampC) * P.mAporE >= 0.05;
   let txt, cls, exp;
   if (est.estado === 'corte') {
     txt = 'Corte'; cls = 'corte';
-    exp = `VBE = ${coma(m.VBE, 2)} V no basta: el escalón base-emisor (${coma(g.B1, 2)} V) es mucho mayor que la agitación térmica (${kT} V) y ningún electrón del emisor entra en la base. IB = IC = 0: la lámpara está apagada y los cables, quietos.`;
+    exp = `VBE = ${coma(m.VBE, 2)} V no basta: el escalón base-emisor (${coma(g.B1, 2)} V) es mucho mayor que la agitación térmica (${kT} V) y ningún electrón del emisor entra en la base. ${parando ? 'La lámpara está apagada y los cables se están parando: reponen las últimas cargas que cruzaron.' : 'IB = IC = 0: la lámpara está apagada y los cables, quietos.'}`;
   } else if (est.estado === 'activa') {
     txt = 'Activa'; cls = 'activa';
     const b = Math.round(BETA_ACT);
@@ -903,13 +935,21 @@ function tubo(pts, w) {
   ctx.strokeStyle = C.cobre; ctx.lineWidth = w; ctx.stroke();
 }
 // amperímetro: pantalla en mA (media de unos 6 s del ritmo del cable) y, al lado (o debajo), los electrones/s contados
-function amperimetro(xw, yw, I, nombre, arriba, ePorS, epsDebajo) {
-  const s = L.s, fs = L.fs, xA = X(xw), yA = Y(yw), rA = 30 * s;
+// caja: (solo en estrecho) sitio de la pantalla, { x: borde izquierdo o derecho, y, der }; sin electrones/s
+function amperimetro(xA, yw, I, nombre, arriba, ePorS, epsDebajo, caja) {
+  const fs = L.fs, yA = Y(yw), rA = 30 * L.sd;
   ctx.beginPath(); ctx.arc(xA, yA, rA, 0, 7); ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#3d4450'; ctx.stroke();
-  ctx.fillStyle = '#3d4450'; ctx.font = `800 ${fs * 1.0}px system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#3d4450'; ctx.font = `800 ${Math.min(fs, rA * 0.85)}px system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillText('A', xA, yA + (arriba ? -rA * 0.5 : rA * 0.5));
   ctx.font = `800 ${fs * 1.15}px system-ui, sans-serif`;
   const t = mA(I, nombre === 'IB' ? 1 : 0), w = Math.max(ctx.measureText(t).width, ctx.measureText('00,0 mA').width) + fs;
+  if (caja) {
+    const wn = ctx.measureText(nombre).width + 5, x0 = caja.der ? caja.x - w - wn : caja.x;
+    ctx.fillStyle = '#20262e'; rrect(x0 + wn, caja.y, w, fs * 1.45, 5); ctx.fill();
+    ctx.fillStyle = '#9ff0a8'; ctx.fillText(t, x0 + wn + w / 2, caja.y + fs * 0.75);
+    ctx.textAlign = 'left'; ctx.fillStyle = C.tinta; ctx.fillText(nombre, x0, caja.y + fs * 0.75);
+    return;
+  }
   const yD = arriba ? yA - rA - fs * 1.6 : yA + rA + fs * 0.15;
   ctx.fillStyle = '#20262e'; rrect(xA - w / 2, yD, w, fs * 1.45, 5); ctx.fill();
   ctx.fillStyle = '#9ff0a8'; ctx.fillText(t, xA, yD + fs * 0.75);
@@ -926,8 +966,8 @@ function flechaVc(x, y0, y1, txt, color) {     // flecha vertical del sentido co
   ctx.beginPath(); ctx.moveTo(x, y1); ctx.lineTo(x - 7, y1 - sg * 14); ctx.lineTo(x + 7, y1 - sg * 14); ctx.fill();
   ctx.font = `800 ${fs * 0.95}px system-ui, sans-serif`; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.fillText(txt, x + 8, (y0 + y1) / 2);
 }
-function pila(xw, yw, V, nombre, abajo, apagada) {
-  const s = L.s, fs = L.fs, xF = X(xw), yF = Y(yw), wF = 120 * s, hF = 54 * s;
+function pila(xF, yw, V, nombre, abajo, apagada) {
+  const s = L.sd, fs = L.fs, yF = Y(yw), wF = 120 * s, hF = 54 * s;
   ctx.fillStyle = apagada ? 'rgba(255,255,255,0.8)' : '#fbfbfd'; rrect(xF - wF / 2, yF - hF / 2, wF, hF, 8); ctx.fill();
   ctx.lineWidth = 3; ctx.strokeStyle = '#3d4450'; ctx.stroke();
   // símbolo: placa larga (+) a la derecha, corta (−) a la izquierda
@@ -935,19 +975,20 @@ function pila(xw, yw, V, nombre, abajo, apagada) {
   ctx.beginPath(); ctx.moveTo(xF + 6 * s, yF - hF * 0.33); ctx.lineTo(xF + 6 * s, yF + hF * 0.33); ctx.stroke();
   ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(xF - 6 * s, yF - hF * 0.18); ctx.lineTo(xF - 6 * s, yF + hF * 0.18); ctx.stroke();
   for (const [lado, mas] of [[-1, false], [1, true]]) {
-    const xc = xF + lado * (wF / 2 - fs * 0.85);
-    ctx.beginPath(); ctx.arc(xc, yF, fs * 0.62, 0, 7); ctx.fillStyle = mas ? C.mas : '#2b3a55'; ctx.fill();
-    ctx.fillStyle = '#fff'; ctx.font = `800 ${fs * 0.95}px system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const rp = L.comp ? 5.5 : fs * 0.62, xc = xF + lado * (wF / 2 - (L.comp ? 7.5 : fs * 0.85));
+    ctx.beginPath(); ctx.arc(xc, yF, rp, 0, 7); ctx.fillStyle = mas ? C.mas : '#2b3a55'; ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = `800 ${L.comp ? 11 : fs * 0.95}px system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(mas ? '+' : '−', xc, yF + 1);
   }
   ctx.fillStyle = C.tinta; ctx.textAlign = 'center'; ctx.textBaseline = abajo ? 'top' : 'bottom'; ctx.font = `800 ${fs * 1.1}px system-ui, sans-serif`;
-  ctx.fillText(`${nombre} = ${coma(V, nombre === 'VBB' ? 2 : 0)} V`, xF, abajo ? yF + hF / 2 + 4 : yF - hF / 2 - 4);
+  const tP = `${nombre} = ${coma(V, nombre === 'VBB' ? 2 : 0)} V`;
+  ctx.fillText(tP, Math.max(xF, ctx.measureText(tP).width / 2 + 2), abajo ? yF + hF / 2 + 4 : yF - hF / 2 - 4);
 }
-function resistencia(xw, yw, nombre, valor, abajo) {
-  const s = L.s, fs = L.fs, x = X(xw), y = Y(yw), w = 80 * s, h = 26 * s;
+function resistencia(x, yw, nombre, valor, abajo) {
+  const s = L.comp ? L.sd * 0.8 : L.s, fs = L.fs, y = Y(yw), w = 80 * s, h = 26 * s;
   ctx.fillStyle = '#fffaf2'; ctx.fillRect(x - w / 2, y - h / 2, w, h); ctx.lineWidth = 2.5; ctx.strokeStyle = '#3d4450'; ctx.strokeRect(x - w / 2, y - h / 2, w, h);
   ctx.fillStyle = C.tinta; ctx.textAlign = 'center'; ctx.textBaseline = abajo ? 'top' : 'bottom'; ctx.font = `700 ${fs * 0.95}px system-ui, sans-serif`;
-  ctx.fillText(`${nombre} = ${valor}`, x, abajo ? y + h / 2 + 4 : y - h / 2 - 4);
+  ctx.fillText(`${nombre} = ${valor}`, x, abajo ? y + 30 * L.sd + 3 : y - h / 2 - 4);
 }
 function flechaH(x0, x1, y, color, txt, alDer) {
   const fs = L.fs, sg = Math.sign(x1 - x0);
@@ -967,56 +1008,65 @@ function dibujarCircuito() {
   // nudo común
   ctx.beginPath(); ctx.arc(X(P.xNodo), Y(P.yHilo), wT * 0.9, 0, 7); ctx.fillStyle = C.cobreB; ctx.fill();
   ctx.fillStyle = '#4a4f57'; ctx.font = `600 ${fs * 0.82}px system-ui, sans-serif`; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
-  ctx.save(); ctx.translate(X(P.xNodo) - wT, Y(P.yHilo + 70)); ctx.rotate(-Math.PI / 2); ctx.textAlign = 'center'; ctx.fillText('emisor común', 0, -fs * 0.4); ctx.restore();
+  if (!L.comp) { ctx.save(); ctx.translate(X(P.xNodo) - wT, Y(P.yHilo + 70)); ctx.rotate(-Math.PI / 2); ctx.textAlign = 'center'; ctx.fillText('emisor común', 0, -fs * 0.4); ctx.restore(); }
   const k = contadores(), eps = v => k.ok ? coma(Math.max(0, v), 2) + ' e/s' : '… e/s';
   // bucle de la base (arriba)
-  pila(P.xVBB, P.yRielSup, est.VBB, 'VBB', false, est.VBB === 0);
-  resistencia(P.xRB, P.yRielSup, 'RB', Math.round(P.RB * P.mAporE * 10) + ' Ω', false);
-  amperimetro(P.xAmpB, P.yRielSup, est.IampB, 'IB', true, eps(k.B), false);
+  const comp = L.comp, rA = 30 * L.sd, yInf = Y(P.yRielInf) + rA + 4;
+  pila(L.px.VBB, P.yRielSup, est.VBB, 'VBB', false, est.VBB === 0);
+  resistencia(L.px.RB, P.yRielSup, 'RB', Math.round(P.RB * P.mAporE * 10) + ' Ω', comp);
+  amperimetro(L.px.ampB, P.yRielSup, est.IampB, 'IB', true, eps(k.B), false, comp && { x: Math.max(L.px.ampB - 10, 94 * fs / 12), y: Y(P.yRielSup) - rA - fs * 1.7 });
   // bucle del colector (abajo)
-  pila(P.xVCC, P.yRielInf, P.VCC, 'VCC', true, false);
+  pila(X(P.xVCC), P.yRielInf, P.VCC, 'VCC', true, false);
   lampara(P.xLamp, P.yRielInf, est.IampC);
-  amperimetro(P.xAmpC, P.yRielInf, est.IampC, 'IC', false, eps(k.Cc), false);
+  amperimetro(X(P.xAmpC), P.yRielInf, est.IampC, 'IC', false, eps(k.Cc), false, comp && { x: L.cw - 3, y: yInf + fs * 1.35, der: true });
   // cable del emisor
-  amperimetro(P.xAmpE, P.yHilo, est.IampB + est.IampC, 'IE', true, eps(k.E), true);
+  amperimetro(X(P.xAmpE), P.yHilo, est.IampB + est.IampC, 'IE', true, eps(k.E), true, comp && { x: X(P.xNodo) + wT / 2 + 5, y: L.cy1 + fs * 2.6 });
   // sentido convencional (rojo): IB entra por la base, IC entra por el colector, IE sale del emisor hacia el nudo
   const xBw = X(K.xBc) + wT / 2 + 6;
   if (est.IampB > 0.02) flechaVc(xBw, Y(P.yRielSup + 22), Y(-P.anchoContacto - 8), 'IB', C.mas);
-  if (est.IampC > 0.05) { const xc = X(P.xDer) - wT / 2 - 34; flechaVc(xc, Y(P.yRielInf - 30), Y(P.yHilo + 40), '', C.mas); ctx.textAlign = 'right'; ctx.fillText('IC', xc - 8, Y((P.yRielInf + P.yHilo) / 2 + 5)); }
-  if (est.IampB + est.IampC > 0.05) flechaH(X(-36), X(P.xAmpE + 40), Y(P.yHilo) + 30 * s + fs * 2.0, C.mas, 'IE', false);
+  if (est.IampC > 0.05) {     // en estrecho, la flecha cabe solo por debajo del cristal
+    const xc = comp ? X(P.xAmpC) + 2 : X(P.xDer) - wT / 2 - 34, ya = comp ? Y(P.yRielInf) - rA - 4 : Y(P.yRielInf - 30), yb = comp ? L.cy1 + 5 : Y(P.yHilo + 40);
+    flechaVc(xc, ya, yb, '', C.mas); ctx.textAlign = 'right'; ctx.fillText('IC', xc - 8, comp ? (ya + yb) / 2 : Y((P.yRielInf + P.yHilo) / 2 + 5));
+  }
+  if (comp && est.IampB + est.IampC > 0.05) {
+    const yF = Y(P.yHilo) + rA + 9; flechaH(X(-P.anchoContacto) - 4, X(P.xNodo) + wT / 2 + 3, yF, C.mas, '', false);
+    ctx.textAlign = 'center'; ctx.fillText('IE', X(P.xAmpE), yF + fs * 1.05);
+  }
+  if (!comp && est.IampB + est.IampC > 0.05) flechaH(X(-36), X(P.xAmpE + 40), Y(P.yHilo) + 30 * s + fs * 2.0, C.mas, 'IE', false);
   // contactos metálicos: emisor (izquierda), base (arriba de la base), colector (derecha)
   const placa = (x0, y0, w, h, vertical) => {
     const gr = vertical ? ctx.createLinearGradient(x0, 0, x0 + w, 0) : ctx.createLinearGradient(0, y0, 0, y0 + h);
     gr.addColorStop(0, '#9aa0a8'); gr.addColorStop(0.5, '#e4e7eb'); gr.addColorStop(1, '#8a9099');
     ctx.fillStyle = gr; ctx.fillRect(x0, y0, w, h); ctx.strokeStyle = '#5b616a'; ctx.lineWidth = 1; ctx.strokeRect(x0, y0, w, h);
   };
-  placa(X(-P.anchoContacto), L.cy0 - 3, P.anchoContacto * s, P.alto * s + 6, true);
-  placa(X(P.ancho), L.cy0 - 3, P.anchoContacto * s, P.alto * s + 6, true);
+  placa(X(-P.anchoContacto), L.cy0 - 3, P.anchoContacto * s, L.hc + 6, true);
+  placa(X(P.ancho), L.cy0 - 3, P.anchoContacto * s, L.hc + 6, true);
   placa(X(K.xB0), Y(-P.anchoContacto), (K.xB1 - K.xB0) * s, P.anchoContacto * s, false);
   ctx.fillStyle = C.tinta; ctx.font = `800 ${fs * 1.1}px system-ui, sans-serif`; ctx.textBaseline = 'middle';
   ctx.textAlign = 'center';
-  ctx.fillText('E', X(-P.anchoContacto / 2), Y(P.alto + 22)); ctx.fillText('C', X(P.ancho + P.anchoContacto / 2), Y(P.alto + 22));
+  ctx.fillText('E', X(-P.anchoContacto / 2), comp ? L.cy1 + fs * 0.9 : Y(P.alto + 22)); ctx.fillText('C', X(P.ancho + P.anchoContacto / 2), comp ? L.cy1 + fs * 0.9 : Y(P.alto + 22));
   ctx.textAlign = 'left'; ctx.fillText('B', X(K.xB1) + 5, Y(-P.anchoContacto / 2 - 2));
   ctx.restore();
 }
 function lampara(xw, yw, I) {
-  const s = L.s, fs = L.fs, xL = X(xw), yR = Y(yw), rL = 34 * s, yL = yR - rL * 0.55;
-  const brillo = clamp((I * I * P.RC) / POT_NOM, 0, 1.05);
-  if (brillo > 0.01) {
+  const s = L.sd, fs = L.fs, xL = X(xw), yR = Y(yw), rL = 34 * s, yL = yR - rL * 0.55;
+  const brillo = est.luz;
+  if (brillo > 0.02) {
     const gr = ctx.createRadialGradient(xL, yL, rL * 0.2, xL, yL, rL * (1.4 + 1.4 * brillo));
     gr.addColorStop(0, `rgba(255,236,140,${0.95 * Math.min(1, brillo * 1.4)})`); gr.addColorStop(1, 'rgba(255,220,90,0)');
     ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(xL, yL, rL * (1.4 + 1.4 * brillo), 0, 7); ctx.fill();
   }
   ctx.beginPath(); ctx.arc(xL, yL, rL, 0, 7);
-  ctx.fillStyle = brillo > 0.01 ? `rgb(255,${Math.round(250 - 30 * brillo)},${Math.round(225 - 150 * brillo)})` : 'rgba(240,244,248,0.9)'; ctx.fill();
+  ctx.fillStyle = brillo > 0.02 ? `rgb(255,${Math.round(250 - 30 * brillo)},${Math.round(225 - 150 * brillo)})` : 'rgba(240,244,248,0.9)'; ctx.fill();
   ctx.lineWidth = 2.5; ctx.strokeStyle = '#6b7380'; ctx.stroke();
   ctx.fillStyle = '#8c939e'; ctx.fillRect(xL - rL * 0.45, yR + rL * 0.25, rL * 0.9, rL * 0.32);
-  ctx.strokeStyle = brillo > 0.01 ? '#e07a00' : '#7b828c'; ctx.lineWidth = 2;
+  ctx.strokeStyle = brillo > 0.02 ? '#e07a00' : '#7b828c'; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.moveTo(xL - rL * 0.7, yR); ctx.lineTo(xL - rL * 0.45, yR - rL * 0.6);
   for (let k = 0; k < 5; k++) ctx.lineTo(xL - rL * 0.35 + k * rL * 0.17, yR - rL * (k % 2 ? 0.95 : 0.7));
   ctx.lineTo(xL + rL * 0.45, yR - rL * 0.6); ctx.lineTo(xL + rL * 0.7, yR); ctx.stroke();
   ctx.fillStyle = C.tinta; ctx.font = `700 ${fs * 0.95}px system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-  ctx.fillText(`lámpara RC = ${Math.round(P.RC * P.mAporE * 10)} Ω`, xL, yR + rL * 0.62 + 4);
+  const tL = `lámpara RC = ${Math.round(P.RC * P.mAporE * 10)} Ω`, wL = ctx.measureText(tL).width / 2 + 3;
+  ctx.fillText(tL, Math.min(xL, L.cw - wL), L.comp ? yR + 30 * s + 4 : yR + rL * 0.62 + 4);
 }
 
 // contadores en las uniones (por encima del cristal) y de recombinación en la base (por debajo)
@@ -1025,7 +1075,7 @@ function dibujarContadores() {
   const caja = (x, y, al, tit, v, tot, color) => {
     ctx.textAlign = al; ctx.textBaseline = 'alphabetic';
     ctx.font = `700 ${fs * 0.9}px system-ui, sans-serif`; ctx.fillStyle = '#3d4450'; ctx.fillText(tit, x, y);
-    const val = k.ok ? coma(Math.max(0, v), 2) + ' /s' : '…', ex = `  (${tot} en ${Math.round(k.tot.T)} s)`;
+    const val = k.ok ? coma(Math.max(0, v), 2) + ' /s' : '…', ex = L.cw < 420 ? '' : `  (${tot} en ${Math.round(k.tot.T)} s)`;
     ctx.font = `800 ${fs * 1.2}px system-ui, sans-serif`; const w1 = ctx.measureText(val).width;
     ctx.font = `500 ${fs * 0.8}px system-ui, sans-serif`; const w2 = ctx.measureText(ex).width;
     const xi = al === 'left' ? x : al === 'right' ? x - w1 - w2 : x - (w1 + w2) / 2;
@@ -1034,6 +1084,17 @@ function dibujarContadores() {
     ctx.font = `500 ${fs * 0.8}px system-ui, sans-serif`; ctx.fillStyle = '#5d6470'; ctx.fillText(ex, xi + w1, y + fs * 1.35);
   };
   ctx.save();
+  if (L.comp) {
+    const wT = Math.max(7, (P.diamCable + 7) * L.s), xi = X(P.xNodo) + wT / 2 + 5, xb = X(K.xBc) - wT / 2 - 5, xc = X(K.xBc) + wT / 2 + fs * 2.4;
+    const yT = Y(P.yRielSup) + 30 * L.sd + fs * 2.6;
+    ctx.font = `700 ${fs * 0.9}px system-ui, sans-serif`;
+    const t1 = cabe(ctx, ['entran en la base (neto) →', 'entran en la base →', 'entran en la base', 'entran en base'], xb - xi), t2 = cabe(ctx, ['→ llegan al colector (neto)', 'llegan al colector', 'al colector'], L.cw - 4 - xc);
+    const xr = X(P.xBC + 14), t3 = cabe(ctx, ['↑ se recombinan en la base', '↑ se recombinan', '↑ recombinan'], X(P.xAmpC) - fs * 2 - xr);
+    caja(xb, yT, 'right', t1, k.EB, k.tot.EB, C.eB);
+    caja(xc, yT, 'left', t2, k.BC, k.tot.BC, C.eB);
+    caja(xr, L.cy1 + fs * 1.15, 'left', t3, k.rec, k.tot.rec, '#9a6a00');
+    ctx.restore(); return;
+  }
   const yT = Y(-P.anchoContacto) - fs * 2.6;
   caja(X(P.xEB - 30), yT, 'right', 'entran en la base (neto) →', k.EB, k.tot.EB, C.eB);
   caja(X(P.xBC + 30), yT, 'left', '→ llegan al colector (neto)', k.BC, k.tot.BC, C.eB);
@@ -1047,14 +1108,14 @@ function dibujarCristal() {
   const g = m.g, s = L.s, fs = L.fs;
   ctx.save();
   const xe = X(P.xEB), xb = X(P.xBC), x0 = X(0), x1 = X(P.ancho);
-  ctx.fillStyle = C.E; ctx.fillRect(x0, L.cy0, xe - x0, P.alto * s);
-  ctx.fillStyle = C.B; ctx.fillRect(xe, L.cy0, xb - xe, P.alto * s);
-  ctx.fillStyle = C.Cc; ctx.fillRect(xb, L.cy0, x1 - xb, P.alto * s);
+  ctx.fillStyle = C.E; ctx.fillRect(x0, L.cy0, xe - x0, L.hc);
+  ctx.fillStyle = C.B; ctx.fillRect(xe, L.cy0, xb - xe, L.hc);
+  ctx.fillStyle = C.Cc; ctx.fillRect(xb, L.cy0, x1 - xb, L.hc);
   for (const [a, b] of [[g.e1, g.e2], [g.c1, g.c2]]) {
     const za = X(a), zb = X(b), grZ = ctx.createLinearGradient(za, 0, zb, 0);
     grZ.addColorStop(0, 'rgba(206,60,214,0.10)'); grZ.addColorStop(0.15, 'rgba(206,60,214,0.26)');
     grZ.addColorStop(0.85, 'rgba(206,60,214,0.26)'); grZ.addColorStop(1, 'rgba(206,60,214,0.10)');
-    ctx.fillStyle = grZ; ctx.fillRect(za, L.cy0, zb - za, P.alto * s);
+    ctx.fillStyle = grZ; ctx.fillRect(za, L.cy0, zb - za, L.hc);
     ctx.setLineDash([5, 5]); ctx.strokeStyle = 'rgba(150,40,160,0.55)'; ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.moveTo(za, L.cy0); ctx.lineTo(za, L.cy1); ctx.moveTo(zb, L.cy0); ctx.lineTo(zb, L.cy1); ctx.stroke(); ctx.setLineDash([]);
   }
@@ -1074,18 +1135,19 @@ function dibujarCristal() {
   };
   iones(P.xEB, -1, P.xEB, g.e1, sprites.ionP); iones(P.xEB, 1, P.xEB, g.e2, sprites.ionM);
   iones(P.xBC, -1, P.xBC, g.c1, sprites.ionM); iones(P.xBC, 1, P.xBC, g.c2, sprites.ionP);
-  ctx.lineWidth = 2; ctx.strokeStyle = C.tinta; ctx.strokeRect(x0, L.cy0, x1 - x0, P.alto * s);
+  ctx.lineWidth = 2; ctx.strokeStyle = C.tinta; ctx.strokeRect(x0, L.cy0, x1 - x0, L.hc);
   ctx.setLineDash([3, 3]); ctx.strokeStyle = 'rgba(31,35,41,0.5)'; ctx.lineWidth = 1.2;
   ctx.beginPath(); ctx.moveTo(xe, L.cy0); ctx.lineTo(xe, L.cy1); ctx.moveTo(xb, L.cy0); ctx.lineTo(xb, L.cy1); ctx.stroke(); ctx.setLineDash([]);
   // rótulos
   ctx.fillStyle = C.tinta; ctx.textBaseline = 'alphabetic';
   const yT = L.cy0 - fs * 0.45;
-  ctx.font = `800 ${fs * 1.2}px system-ui, sans-serif`; ctx.textAlign = 'left'; ctx.fillText('EMISOR', X(4), yT);
-  let w = ctx.measureText('EMISOR ').width; ctx.font = `500 ${fs * 0.9}px system-ui, sans-serif`; ctx.fillStyle = '#4a4f57'; ctx.fillText('N, muy dopado', X(4) + w, yT);
+  ctx.font = `800 ${fs * 1.2}px system-ui, sans-serif`; ctx.textAlign = 'left';
+  const xE = L.comp ? X(P.xNodo) + 10 : X(4); ctx.fillText('EMISOR', xE, yT);
+  let w = ctx.measureText('EMISOR ').width; ctx.font = `500 ${fs * 0.9}px system-ui, sans-serif`; ctx.fillStyle = '#4a4f57'; ctx.fillText(L.comp ? cabe(ctx, ['N, muy dopado', 'N'], X(K.xB0) - 6 - xE - w) : 'N, muy dopado', xE + w, yT);
   ctx.textAlign = 'right'; ctx.font = `500 ${fs * 0.9}px system-ui, sans-serif`; const w2 = ctx.measureText('N').width;
   ctx.fillText('N', X(996), yT); ctx.font = `800 ${fs * 1.2}px system-ui, sans-serif`; ctx.fillStyle = C.tinta; ctx.fillText('COLECTOR ', X(996) - w2, yT);
   ctx.textAlign = 'right'; ctx.font = `800 ${fs * 1.1}px system-ui, sans-serif`; ctx.fillText('BASE', X(P.xBC - 4), L.cy1 + fs * 1.1);
-  ctx.font = `500 ${fs * 0.85}px system-ui, sans-serif`; ctx.fillStyle = '#4a4f57'; ctx.fillText('P, estrecha, pocos huecos', X(P.xBC - 4), L.cy1 + fs * 2.1);
+  ctx.font = `500 ${fs * 0.85}px system-ui, sans-serif`; ctx.fillStyle = '#4a4f57'; ctx.fillText(L.comp ? cabe(ctx, ['P, estrecha, pocos huecos', 'P, estrecha'], X(P.xBC - 4) - X(P.xNodo) - 12) : 'P, estrecha, pocos huecos', X(P.xBC - 4), L.cy1 + fs * 2.1);
   ctx.restore();
   void w;
 }
@@ -1104,7 +1166,7 @@ function dibujarCargas() {
       ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
     }
   }
-  ctx.beginPath(); ctx.rect(X(0) - 1, L.cy0, X(P.ancho) - X(0) + 2, P.alto * s); ctx.clip();
+  ctx.beginPath(); ctx.rect(X(0) - 1, L.cy0, X(P.ancho) - X(0) + 2, L.hc); ctx.clip();
   for (const q of m.parts) {
     const sp = q.tipo === 'e' ? sprites.e : sprites.h;
     const edad = m.t - q.tNace;
@@ -1149,7 +1211,7 @@ function dibujarCargas() {
         ctx.globalAlpha = 1 - k * k; ctx.font = `800 ${L.fs * 1.25}px system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
         ctx.fillStyle = /colector|IC/.test(seg.msg) ? '#1b5e20' : /recombina|base \(IB\)/.test(seg.msg) ? '#9a4a00' : C.seg;
         ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(255,255,255,0.92)';
-        const xm = clamp(p.x, X(-150), X(1050)), ym = p.y - rr - 6 - k * L.fs;
+        const mw = ctx.measureText(seg.msg).width / 2 + 4, xm = clamp(p.x, mw, L.cw - mw), ym = p.y - rr - 6 - k * L.fs;
         ctx.strokeText(seg.msg, xm, ym); ctx.fillText(seg.msg, xm, ym);
         ctx.globalAlpha = 1;
       }
@@ -1173,17 +1235,18 @@ function marcaCorte(xa, xb, y) {
   ctx.strokeStyle = '#5d6470'; ctx.lineWidth = 1.6; zig(-h); ctx.stroke(); zig(h); ctx.stroke(); ctx.restore();
 }
 function texto(t, x, y, al, peso, tam, color, fondo) {
+  tam = Math.max(tam, 10 / L.fs);
   ctx.font = `${peso} ${L.fs * tam}px system-ui, sans-serif`; ctx.textAlign = al;
   if (fondo) { ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(251,250,247,0.92)'; ctx.strokeText(t, x, y); }
   ctx.fillStyle = color; ctx.fillText(t, x, y);
 }
 function dibujarPanel() {
-  const g = m.g, fs = L.fs, x0 = X(0), x1 = X(P.ancho), top = L.hy0, k = L.kE, corte = hayCorte(g);
+  const g = m.g, fs = L.fs, x0 = X(0), x1 = X(P.ancho), comp = L.comp, xa = comp ? 2 : x0, xz = comp ? L.cw - 2 : x1, top = L.hy0, k = L.kE, corte = hayCorte(g);
   const yE = L.yE, yB = YD(g.UB, g), yC = YD(g.UC, g), yBeq = YD(P.V0E, g), yCeq = YD(P.dV0, g), yCorte = L.yE + ECUT * k + L.bandaE / 2;
   ctx.save();
   ctx.fillStyle = '#fbfaf7'; ctx.strokeStyle = '#d8d2c8'; ctx.lineWidth = 1;
-  ctx.fillRect(x0, top, x1 - x0, L.hh); ctx.strokeRect(x0, top, x1 - x0, L.hh);
-  ctx.beginPath(); ctx.rect(x0, top, x1 - x0, L.hh); ctx.clip();
+  ctx.fillRect(xa, top, xz - xa, L.hh); ctx.strokeRect(xa, top, xz - xa, L.hh);
+  ctx.beginPath(); ctx.rect(xa, top, xz - xa, L.hh); ctx.clip();
   ctx.fillStyle = 'rgba(240,216,120,0.16)'; ctx.fillRect(x0, top, X(g.e1) - x0, L.hh);
   ctx.fillStyle = 'rgba(206,60,214,0.08)'; ctx.fillRect(X(g.e1), top, X(g.e2) - X(g.e1), L.hh); ctx.fillRect(X(g.c1), top, X(g.c2) - X(g.c1), L.hh);
   ctx.fillStyle = 'rgba(185,171,154,0.18)'; ctx.fillRect(X(g.e2), top, X(g.c1) - X(g.e2), L.hh);
@@ -1195,46 +1258,28 @@ function dibujarPanel() {
   ctx.beginPath(); ctx.moveTo(X(P.xEB - 100), yBeq); ctx.lineTo(X(P.xBC + 10), yBeq); ctx.moveTo(X(P.xBC - 10), yCeq); ctx.lineTo(x1, yCeq); ctx.stroke(); ctx.setLineDash([]);
   curva(); ctx.strokeStyle = C.colina; ctx.lineWidth = 3.5; ctx.stroke();
   if (corte) marcaCorte(X(g.c1) - fs * 0.2, x1, yCorte);
-  // escalón base-emisor: flecha doble entre el nivel del emisor y el de la base
-  const xs = X(P.xEB - 40);
-  if (g.B1 > 0.002) flechaV(xs, yE, yB, C.colina, 2.2, true);
-  ctx.textBaseline = 'alphabetic';
-  const altoEB = yE - yB;
-  const yEt = altoEB >= fs * 1.2 ? (yE + yB) / 2 + fs * 0.35 : yB - fs * 0.4;
-  ctx.font = `800 ${fs * 1.0}px system-ui, sans-serif`; const wv = ctx.measureText(coma(g.B1, 2) + ' V').width;
-  texto(coma(g.B1, 2) + ' V', xs - fs * 0.5, yEt, 'right', 800, 1.0, C.rotulo, true);
-  texto('escalón base-emisor: ', xs - fs * 0.5 - wv, yEt, 'right', 700, 0.85, C.rotulo, true);
-  // lo que hace la pila de la base: baja la base desde su nivel sin pilas
-  if (m.VBE > 0.01) {
-    const xf = X((P.xEB + P.xBC) / 2 + 22);
-    flechaV(xf, yBeq, yB, C.seg, 3, false);
-    texto('VBB baja la base:', X(P.xEB - 110), yBeq + fs * 0.75, 'right', 700, 0.85, C.seg, true);
-    texto(`VBE = ${coma(m.VBE, 2)} V`, X(P.xEB - 110), yBeq + fs * 1.9, 'right', 800, 1.0, C.seg, true);
+  // en estrecho los rótulos usan todo el ancho del panel: a la izquierda, la base; a la derecha, el colector
+  function rotulosEstrecho() {
+    const xi = X(P.xEB - 40) - fs * 0.5, xd = xz - 5, xt = X(P.xBC) + 5;
+    if (m.VBE > 0.01) {
+      texto('VBB baja', X(P.xEB - 110), yBeq + fs * 0.5, 'right', 700, 0.9, C.seg, true); texto('la base:', X(P.xEB - 110), yBeq + fs * 1.6, 'right', 700, 0.9, C.seg, true);
+      texto(`VBE = ${coma(m.VBE, 2)} V`, Math.max(X(P.xEB - 110), fs * 6.8), yBeq + fs * 2.8, 'right', 800, 1.0, C.seg, true);
+    }
+    texto(`base sin pilas: ${coma(P.V0E, 2)} V`, xt, yBeq + fs * 0.3, 'left', 500, 0.85, '#5d6470', true);
+    texto('VCC baja el colector:', xd, yBeq + fs * 1.9, 'right', 700, 0.85, C.seg, true);
+    texto(`VCE = ${coma(m.VCE, 2)} V`, xd, yBeq + fs * 3.1, 'right', 800, 1.0, C.seg, true);
+    texto('cuesta base-colector:', xd, yBeq + fs * 5.0, 'right', 700, 0.85, '#1b5e20', true);
+    texto(coma(g.B2, 2) + ' V', xd, yBeq + fs * 6.2, 'right', 800, 1.0, '#1b5e20', true);
+    texto(`colector sin pilas: ${coma(P.dV0, 2)} V`, xd, yCeq - 4, 'right', 500, 0.85, '#5d6470', true);
+    ctx.font = `700 ${fs * 0.9}px system-ui, sans-serif`;
+    const tE = cabe(ctx, ['escalón base-emisor', 'escalón'], xi - xa - 6), mid = yE - yB >= fs * 4.4, y2 = mid ? (yE + yB) / 2 + fs * 0.9 : yB - fs * 0.9;
+    if (g.B1 < P.V0E - 0.01 || mid) { texto(tE, xi, y2 - fs * 1.15, 'right', 700, 0.9, C.rotulo, true); texto(coma(g.B1, 2) + ' V', xi, y2, 'right', 800, 1.0, C.rotulo, true); }
+    texto('emisor (fijo)', xa + 5, yE + fs * 1.1, 'left', 600, 0.85, '#4a4f57', true);
+    texto('base', X((P.xEB + P.xBC) / 2), yE + fs * 1.1, 'center', 700, 0.85, C.rotulo, true);
+    texto('colector', corte ? xcol - fs * 0.8 : xd, corte ? yC - 5 : yC + fs * 1.1, 'right', 700, 0.85, C.rotulo, true);
   }
-  // la cuesta base-colector y lo que hace la pila del colector (baja el colector)
-  const xcol = X(P.ancho - 60);
-  flechaV(xcol, yCeq, yC, C.seg, 3, false);
-  if (corte) marcaCorte(xcol - fs * 0.6, xcol + fs * 0.6, yCorte);
-  texto('VCC baja el colector:', x1 - fs * 0.5, yBeq + fs * 0.75, 'right', 700, 0.85, C.seg, true);
-  texto(`VCE = ${coma(m.VCE, 2)} V`, x1 - fs * 0.5, yBeq + fs * 1.9, 'right', 800, 1.0, C.seg, true);
-  const xbc = X(Math.max(g.c2, P.xBC + 40) + 12);
-  const enBajada = g.B2 > 0.1;
-  texto(enBajada ? 'cuesta abajo base-colector' : 'base-colector casi llano', xbc, yB - fs * 1.35, 'left', 700, 0.85, '#1b5e20', true);
-  texto(coma(g.B2, 2) + ' V' + (corte ? ' (eje cortado ≈)' : ''), xbc, yB - fs * 0.25, 'left', 800, 1.0, '#1b5e20', true);
-  // rótulos de los niveles
-  texto('emisor (referencia fija)', x0 + 8, yE + fs * 1.05, 'left', 600, 0.85, '#4a4f57', true);
-  texto(`base sin pilas: ${coma(P.V0E, 2)} V`, X(P.xBC + 16), yBeq + fs * 0.3, 'left', 500, 0.78, '#5d6470', true);
-  {   // si choca con el rótulo de la cuesta base-colector, va debajo de su línea discontinua
-    const tCol = `colector sin pilas: ${coma(P.dV0, 2)} V`;
-    ctx.font = `500 ${fs * 0.78}px system-ui, sans-serif`; const wCol = ctx.measureText(tCol).width;
-    ctx.font = `700 ${fs * 0.85}px system-ui, sans-serif`; const wBC = ctx.measureText(enBajada ? 'cuesta abajo base-colector' : 'base-colector casi llano').width;
-    const choca = xcol - fs * 0.6 - wCol < xbc + wBC + fs * 0.5;
-    texto(tCol, xcol - fs * 0.6, choca ? yCeq + fs * 0.9 : yCeq - 4, 'right', 500, 0.78, '#5d6470', true);
-  }
-  texto('base', X((P.xEB + P.xBC) / 2), yB - 5, 'center', 700, 0.8, C.rotulo, true);
-  texto('colector', corte ? xcol - fs * 0.8 : X(Math.max(g.c2, P.xBC + 40) + 12), yC + (corte ? -5 : fs * 1.0), corte ? 'right' : 'left', 700, 0.8, C.rotulo, true);
   // los electrones libres, a su energía (misma escala lineal)
-  ctx.globalAlpha = est.medirSinPuntos ? 0 : 0.6; ctx.fillStyle = C.eB;     // (medirSinPuntos: solo verifica.mjs, para medir la línea)
+  ctx.globalAlpha = est.medirSinPuntos ? 0 : 0.6; ctx.fillStyle = C.eB;     // (medirSinPuntos: solo en pruebas)
   const rp = Math.max(2, L.d * 0.13), pts = panelInfo.puntos; pts.length = 0;
   for (const q of m.parts) {
     if (q.tipo !== 'e') continue;
@@ -1243,6 +1288,47 @@ function dibujarPanel() {
     pts.push({ id: q.id, x: q.x, E, y });
   }
   ctx.globalAlpha = 1;
+  const xcol = X(P.ancho - 60);
+  // escalón base-emisor: flecha doble entre el nivel del emisor y el de la base
+  const xs = X(P.xEB - 40);
+  if (g.B1 > 0.002) flechaV(xs, yE, yB, C.colina, 2.2, true);
+  ctx.textBaseline = 'alphabetic';
+  if (comp) rotulosEstrecho(); else {
+  const altoEB = yE - yB;
+  const yEt = altoEB >= fs * 1.2 ? (yE + yB) / 2 + fs * 0.35 : yB - fs * 0.4;
+  ctx.font = `800 ${fs * 1.0}px system-ui, sans-serif`; const wv = ctx.measureText(coma(g.B1, 2) + ' V').width;
+  texto(coma(g.B1, 2) + ' V', xs - fs * 0.5, yEt, 'right', 800, 1.0, C.rotulo, true);
+  ctx.font = `700 ${fs * 0.85}px system-ui, sans-serif`;
+  texto(cabe(ctx, ['escalón base-emisor: ', 'escalón: '], xs - fs * 0.5 - wv - x0 - 3), xs - fs * 0.5 - wv, yEt, 'right', 700, 0.85, C.rotulo, true);
+  }
+  // lo que hace la pila de la base: baja la base desde su nivel sin pilas
+  if (m.VBE > 0.01) {
+    const xf = X((P.xEB + P.xBC) / 2 + 22);
+    flechaV(xf, yBeq, yB, C.seg, 3, false);
+    if (!comp) { texto('VBB baja la base:', X(P.xEB - 110), yBeq + fs * 0.75, 'right', 700, 0.85, C.seg, true);
+    texto(`VBE = ${coma(m.VBE, 2)} V`, X(P.xEB - 110), yBeq + fs * 1.9, 'right', 800, 1.0, C.seg, true); }
+  }
+  // la cuesta base-colector y lo que hace la pila del colector (baja el colector)
+  flechaV(xcol, yCeq, yC, C.seg, 3, false);
+  if (corte) marcaCorte(xcol - fs * 0.6, xcol + fs * 0.6, yCorte);
+  if (!comp) {
+  texto('VCC baja el colector:', x1 - fs * 0.5, yBeq + fs * 0.75, 'right', 700, 0.85, C.seg, true);
+  texto(`VCE = ${coma(m.VCE, 2)} V`, x1 - fs * 0.5, yBeq + fs * 1.9, 'right', 800, 1.0, C.seg, true);
+  const xbc = X(Math.max(g.c2, P.xBC + 40) + 12);
+  const enBajada = g.B2 > 0.1, yCu = Math.max(yB, yBeq + fs * 4.1);     // con la base alta, por debajo de los rótulos de VCC
+  texto(enBajada ? 'cuesta abajo base-colector' : 'base-colector casi llano', xbc, yCu - fs * 1.35, 'left', 700, 0.85, '#1b5e20', true);
+  const tCol = `colector sin pilas: ${coma(P.dV0, 2)} V`, xCol = xcol - fs * 0.6;
+  ctx.font = `500 ${Math.max(fs * 0.78, 10)}px system-ui, sans-serif`; const wCol = ctx.measureText(tCol).width;
+  ctx.font = `800 ${fs}px system-ui, sans-serif`;
+  const vB2 = coma(g.B2, 2) + ' V';
+  texto(cabe(ctx, [vB2 + (corte ? ' (eje cortado ≈)' : ''), vB2], xCol - wCol - xbc - fs * 0.6), xbc, yCu - fs * 0.25, 'left', 800, 1.0, '#1b5e20', true);
+  // rótulos de los niveles
+  texto('emisor (referencia fija)', x0 + 8, yE + fs * 1.05, 'left', 600, 0.85, '#4a4f57', true);
+  texto(`base sin pilas: ${coma(P.V0E, 2)} V`, X(P.xBC + 16), yBeq + fs * 0.3, 'left', 500, 0.78, '#5d6470', true);
+  texto(tCol, xCol, yCeq + Math.max(fs * 0.78, 10) + 1, 'right', 500, 0.78, '#5d6470', true);
+  texto('base', X((P.xEB + P.xBC) / 2), yB - 5, 'center', 700, 0.8, C.rotulo, true);
+  texto('colector', corte ? xcol - fs * 0.8 : X(Math.max(g.c2, P.xBC + 40) + 12), yC + (corte ? -5 : fs * 1.0), corte ? 'right' : 'left', 700, 0.8, C.rotulo, true);
+  }
   Object.assign(panelInfo, { yE, yB, yC, yBeq, yCeq, kE: k, corte, B1: g.B1, B2: g.B2, UC: g.UC });
   if (seg.activo && seg.id) {
     const b = buscar(seg.id);
@@ -1251,18 +1337,20 @@ function dibujarPanel() {
       ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(29,63,143,0.55)'; ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.moveTo(x0, yq); ctx.lineTo(x1, yq); ctx.stroke(); ctx.setLineDash([]);
       ctx.beginPath(); ctx.arc(xq, yq, Math.max(7, L.d * 0.45), 0, 7); ctx.fillStyle = C.eF; ctx.fill(); ctx.lineWidth = 3.5; ctx.strokeStyle = C.seg; ctx.stroke();
-      ctx.textBaseline = 'bottom'; texto('energía del electrón seguido', x1 - 6, yq - 3, 'right', 600, 0.85, C.seg, true);
+      ctx.textBaseline = 'bottom'; texto(comp ? 'electrón seguido' : 'energía del electrón seguido', xz - 6, yq - 3, 'right', 600, 0.85, C.seg, true);
       panelInfo.seguida = { y: yq, E };
     }
   }
   ctx.textBaseline = 'top';
-  texto('Energía de los electrones (escala lineal)', x0 + 8, top + 5, 'left', 700, 1.0, C.tinta, false);
-  const wTit = ctx.measureText('Energía de los electrones (escala lineal)').width;
+  ctx.font = `700 ${fs}px system-ui, sans-serif`;
+  const tit = cabe(ctx, ['Energía de los electrones (escala lineal)', 'Energía de los electrones'], xz - xa - 12);
+  texto(tit, xa + (comp ? 6 : 8), top + 5, 'left', 700, 1.0, C.tinta, false);
+  const wTit = ctx.measureText(tit).width;
   const nota = est.estado === 'corte' ? 'Escalón base-emisor alto: nadie lo sube.' : est.estado === 'activa'
     ? 'Escalón base-emisor pequeño y, tras la base, una cuesta abajo de verdad.' : 'El colector ha subido: la cuesta base-colector casi ha desaparecido.';
   for (const f of [0.88, 0.78]) {
-    ctx.font = `600 ${fs * f}px system-ui, sans-serif`;
-    if (ctx.measureText(nota).width < x1 - x0 - wTit - fs * 1.5) { texto(nota, x1 - 8, top + 5 + fs * (0.88 - f) * 0.8, 'right', 600, f, est.estado === 'activa' ? '#1b5e20' : est.estado === 'sat' ? '#6b4e00' : '#3d4450', false); break; }
+    ctx.font = `600 ${Math.max(fs * f, 10)}px system-ui, sans-serif`;
+    if (ctx.measureText(nota).width < xz - xa - wTit - fs * 1.5) { texto(nota, xz - 8, top + 5 + fs * (0.88 - f) * 0.8, 'right', 600, f, est.estado === 'activa' ? '#1b5e20' : est.estado === 'sat' ? '#6b4e00' : '#3d4450', false); break; }
   }
   ctx.restore();
 }
@@ -1289,8 +1377,8 @@ function dibujarGrafica() {
   gx.beginPath(); gx.moveTo(XI(0), YI(0)); gx.lineTo(XI(ICmax / BETA_ACT), YI(ICmax)); gx.stroke();
   gx.strokeStyle = 'rgba(107,78,0,0.6)'; gx.beginPath(); gx.moveTo(izq, YI(IC_MAX * P.mAporE)); gx.lineTo(izq + an, YI(IC_MAX * P.mAporE)); gx.stroke(); gx.setLineDash([]);
   gx.font = `600 ${fz * 0.92}px system-ui, sans-serif`; gx.textBaseline = 'bottom';
-  gx.fillStyle = '#6b4e00'; gx.textAlign = 'right'; gx.fillText('la lámpara no deja pasar más (VCC/RC)', izq + an - 2, YI(IC_MAX * P.mAporE) - 2);
-  gx.fillStyle = '#1b5e20'; gx.textAlign = 'left'; gx.fillText(`IC = ${coma(BETA_ACT, 1)}·IB`, XI(2.2) + 4, YI(2.2 * BETA_ACT) + 2);
+  gx.fillStyle = '#6b4e00'; gx.textAlign = 'right'; gx.fillText('la lámpara no deja pasar más (VCC/RC)', izq + an - 2, YI(IC_MAX * P.mAporE) - 5);
+  gx.fillStyle = '#1b5e20'; gx.textAlign = 'left'; gx.fillText(`IC = ${coma(BETA_ACT, 1)}·IB`, XI(4.4), YI(2.2 * BETA_ACT) + 6);
   // la curva del punto de trabajo (tablas) al recorrer VBB, y los puntos medidos en el circuito completo
   gx.strokeStyle = C.eB; gx.lineWidth = 2.2; gx.beginPath();
   CURVA_PT.forEach((q, i) => { const px = XI(q.IB * P.mAporE), py = YI(q.IC * P.mAporE); i ? gx.lineTo(px, py) : gx.moveTo(px, py); });
@@ -1298,7 +1386,7 @@ function dibujarGrafica() {
   gx.fillStyle = C.eB; for (const c of CURVA) { gx.beginPath(); gx.arc(XI(c.IB * P.mAporE), YI(c.IC * P.mAporE), 3.2, 0, 7); gx.fill(); }
   const codo = CODO;
   gx.fillStyle = '#6b4e00'; gx.font = `700 ${fz * 0.9}px system-ui, sans-serif`; gx.textAlign = 'left'; gx.textBaseline = 'top';
-  gx.fillText('codo de saturación', XI(codo.IB * P.mAporE) + 6, YI(codo.IC * P.mAporE) + 4);
+  gx.fillText('codo de saturación', Math.min(XI(codo.IB * P.mAporE) + 6, w - 2 - gx.measureText('codo de saturación').width), YI(codo.IC * P.mAporE) + 6);
   // punto de trabajo
   const pt = est.pt;
   gEstado.punto = { IB_mA: pt.IB * P.mAporE, IC_mA: pt.IC * P.mAporE, ampIB_mA: est.IampB * P.mAporE, ampIC_mA: est.IampC * P.mAporE };
@@ -1342,7 +1430,7 @@ M.avanzar(m, 4); m.eventos.length = 0; reiniciarContadores();
 pintarTodo();
 requestAnimationFrame(cuadro);
 
-// Gancho de solo lectura para verifica.mjs (no se usa en la página)
+// Gancho de solo lectura para pruebas (no se usa en la página)
 window.__npn = { get m() { return m; }, M, K, est, seg, fps, L: () => L, efectos, contadores, fijarVBB, pintarTodo, trasPasos, gEstado, panel: () => panelInfo,
   escala: () => ({ yE: L.yE, kE: L.kE, gapE: L.gapE, ECUT, ETOP, EW }), YD: (E) => YD(E, m.g), TABLA, CURVA, BETA_ACT, PRESETS, pxAnillo, elegirSeguida };
 })();
