@@ -920,7 +920,7 @@ function actualizarLectura() {
     exp = `La pila de la base baja el escalón base-emisor a ${coma(g.B1, 2)} V y muchos electrones del emisor entran en la base. Como es muy estrecha, casi todos la cruzan antes de recombinarse y caen por la cuesta base-colector (${coma(g.B2, 1)} V) hacia el colector y la lámpara (IC). Solo unos pocos se recombinan en la base (IB): IC ≈ ${b}·IB.`;
   } else {
     txt = 'Saturación'; cls = 'sat';
-    exp = `IB podría dar para más, pero la lámpara no deja pasar más de (VCC − VCE)/RC ≈ ${mA(pt.IC)}. VCE ha bajado a ${coma(m.VCE, 2)} V: el colector ha subido casi hasta la base, la cuesta base-colector casi ha desaparecido (${coma(g.B2, 2)} V) y electrones del colector vuelven a la base. IC ya no crece con IB.`;
+    exp = `IB podría dar para más, pero la lámpara no deja pasar, de media, más de (VCC − VCE)/RC ≈ ${mA(pt.IC)} (el amperímetro sube y baja alrededor de ese valor). VCE ha bajado a ${coma(m.VCE, 2)} V: el colector ha subido casi hasta la base, la cuesta base-colector casi ha desaparecido (${coma(g.B2, 2)} V) y electrones del colector vuelven a la base. IC ya no crece con IB.`;
   }
   const el = $('lestado'); el.textContent = txt; el.className = 'estado ' + cls;
   $('lexplica').textContent = exp;
@@ -982,7 +982,10 @@ function pila(xF, yw, V, nombre, abajo, apagada) {
   }
   ctx.fillStyle = C.tinta; ctx.textAlign = 'center'; ctx.textBaseline = abajo ? 'top' : 'bottom'; ctx.font = `800 ${fs * 1.1}px system-ui, sans-serif`;
   const tP = `${nombre} = ${coma(V, nombre === 'VBB' ? 2 : 0)} V`;
-  ctx.fillText(tP, Math.max(xF, ctx.measureText(tP).width / 2 + 2), abajo ? yF + hF / 2 + 4 : yF - hF / 2 - 4);
+  const wP = ctx.measureText(tP).width / 2;
+  // en estrecho, el rótulo de VCC se aparta del de la lámpara
+  const xP = abajo && L.comp ? Math.min(xF, rotuloLampara().izq - fs * 0.9 - wP) : xF;
+  ctx.fillText(tP, Math.max(xP, wP + 2), abajo ? yF + hF / 2 + 4 : yF - hF / 2 - 4);
 }
 function resistencia(x, yw, nombre, valor, abajo) {
   const s = L.comp ? L.sd * 0.8 : L.s, fs = L.fs, y = Y(yw), w = 80 * s, h = 26 * s;
@@ -1048,6 +1051,11 @@ function dibujarCircuito() {
   ctx.textAlign = 'left'; ctx.fillText('B', X(K.xB1) + 5, Y(-P.anchoContacto / 2 - 2));
   ctx.restore();
 }
+function rotuloLampara() {     // texto, centro y borde izquierdo del rótulo de la lámpara
+  ctx.save(); ctx.font = `700 ${L.fs * 0.95}px system-ui, sans-serif`;
+  const t = `lámpara RC = ${Math.round(P.RC * P.mAporE * 10)} Ω`, w = ctx.measureText(t).width / 2, x = Math.min(X(P.xLamp), L.cw - w - 3);
+  ctx.restore(); return { t, x, izq: x - w };
+}
 function lampara(xw, yw, I) {
   const s = L.sd, fs = L.fs, xL = X(xw), yR = Y(yw), rL = 34 * s, yL = yR - rL * 0.55;
   const brillo = est.luz;
@@ -1065,8 +1073,8 @@ function lampara(xw, yw, I) {
   for (let k = 0; k < 5; k++) ctx.lineTo(xL - rL * 0.35 + k * rL * 0.17, yR - rL * (k % 2 ? 0.95 : 0.7));
   ctx.lineTo(xL + rL * 0.45, yR - rL * 0.6); ctx.lineTo(xL + rL * 0.7, yR); ctx.stroke();
   ctx.fillStyle = C.tinta; ctx.font = `700 ${fs * 0.95}px system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-  const tL = `lámpara RC = ${Math.round(P.RC * P.mAporE * 10)} Ω`, wL = ctx.measureText(tL).width / 2 + 3;
-  ctx.fillText(tL, Math.min(xL, L.cw - wL), L.comp ? yR + 30 * s + 4 : yR + rL * 0.62 + 4);
+  const rot = rotuloLampara();
+  ctx.fillText(rot.t, rot.x, L.comp ? yR + 30 * s + 4 : yR + rL * 0.62 + 4);
 }
 
 // contadores en las uniones (por encima del cristal) y de recombinación en la base (por debajo)
@@ -1315,7 +1323,7 @@ function dibujarPanel() {
   texto('VCC baja el colector:', x1 - fs * 0.5, yBeq + fs * 0.75, 'right', 700, 0.85, C.seg, true);
   texto(`VCE = ${coma(m.VCE, 2)} V`, x1 - fs * 0.5, yBeq + fs * 1.9, 'right', 800, 1.0, C.seg, true);
   const xbc = X(Math.max(g.c2, P.xBC + 40) + 12);
-  const enBajada = g.B2 > 0.1, yCu = Math.max(yB, yBeq + fs * 4.1);     // con la base alta, por debajo de los rótulos de VCC
+  const enBajada = g.B2 > 0.1, yCu = Math.min(Math.max(yB, yBeq + fs * 4.1), yCeq - 5 + fs * 0.25);     // por debajo de los rótulos de VCC y por encima de la línea «colector sin pilas»
   texto(enBajada ? 'cuesta abajo base-colector' : 'base-colector casi llano', xbc, yCu - fs * 1.35, 'left', 700, 0.85, '#1b5e20', true);
   const tCol = `colector sin pilas: ${coma(P.dV0, 2)} V`, xCol = xcol - fs * 0.6;
   ctx.font = `500 ${Math.max(fs * 0.78, 10)}px system-ui, sans-serif`; const wCol = ctx.measureText(tCol).width;
