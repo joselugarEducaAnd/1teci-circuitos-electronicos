@@ -367,7 +367,7 @@
 <p class="formula-bloque">\[I_{E}=I_{C}+I_{B}=\text{14,9}+\text{0,293}=\text{15,193 mA}\]</p>
 <p><strong>Resultado: I<sub>B</sub> = 0,293 mA, I<sub>C</sub> = 14,9 mA, I<sub>E</sub> = 15,193 mA. El transistor está en SATURACIÓN.</strong></p>
 <h2>Ahora tú</h2>
-<p>Debajo tienes la relación de ejercicios. Haz ahora el 2, el 4 y el 5. Deja el 3 y el 6 para después de «La polarización» y el 7 para después de «El par Darlington». En el 6, la resistencia R1 va del colector a la base: tienes ese montaje en «Para ampliar», en «Otras dos formas de polarizar». Fíjate en que por Rcc pasan dos corrientes, la del colector y la de R1, y en que la de R1 se reparte después entre la base y R2: aquí la de R2 sí cuenta. El 8 es el más difícil.</p></div></div></section></div>
+<p>Debajo tienes la relación de ejercicios. Haz ahora el 2, el 4 y el 5. Deja el 3 y el 6 para después de «La polarización» y el 7 para después de «El par Darlington». En el 6, la resistencia R1 va del colector a la base: tienes ese montaje en «Para ampliar», en «Otras dos formas de polarizar». Fíjate en que por Rcc pasan dos corrientes, la del colector y la de R1, y en que la de R1 se reparte después entre la base y R2: aquí la de R2 sí cuenta. El 8 es el más difícil: déjalo para el final.</p></div></div></section></div>
 </div>
 </div>
 </article><article id="block-msszgrsx-lrqewaktl" class="box">
@@ -454,7 +454,7 @@
 <h2>Ahora tú</h2>
 <p>Haz los ejercicios 1 a 7 de esta relación. En cada uno tienes el resultado para comprobarlo:</p>
 <p><a href="../content/resources/ejercicios_polarizacion_coleccion.pdf" target="_blank" rel="noopener">Ejercicios de polarización y par Darlington (PDF)</a></p>
-<p>De la relación anterior, ya puedes hacer el 3 y el 6.</p></div></div></section></div>
+<p>De la relación de ejercicios de transistores (la primera de esta página), ya puedes hacer el 3 y el 6.</p></div></div></section></div>
 </div>
 </div>
 </article><article id="block-teca329-darlington" class="box">
@@ -485,7 +485,7 @@
 <p>Por ejemplo, con β<sub>1</sub> = 100 y β<sub>2</sub> = 50, la ganancia del par es 100 · 50 = 5000. Si por la base entran solo 0,01 mA, por el colector pasan 5000 · 0,01 = 50 mA.</p>
 <h2>Cuánta tensión necesita en la base</h2>
 <p>Para que conduzcan los dos transistores hacen falta 0,7 V entre la base y el emisor de cada uno. Como van uno detrás de otro, se suman: la base del par tiene que estar unos <strong>1,4 V</strong> por encima del emisor. Tenlo en cuenta en los cálculos.</p>
-<p><strong>Para el ejercicio 7 de la relación:</strong> allí los nombres están al revés, el transistor de entrada es Q2 y el de salida, Q1. Además, sus colectores no están unidos, porque RC1 está solo en el de Q1. Empieza por la malla de la base: la tensión de VBB2 se reparte entre RB2, las dos V<sub>BE</sub> (1,4 V) y RE1. Por RE1 pasa I<sub>E1</sub>, que es (β<sub>1</sub> + 1) · (β<sub>2</sub> + 1) · I<sub>B2</sub>. Así la única incógnita es I<sub>B2</sub>.</p>
+<p><strong>Para el ejercicio 7 de la relación de ejercicios de transistores (la primera, no la de polarización):</strong> allí los nombres están al revés, el transistor de entrada es Q2 y el de salida, Q1. Además, sus colectores no están unidos, porque RC1 está solo en el de Q1. Empieza por la malla de la base: la tensión de VBB2 se reparte entre RB2, las dos V<sub>BE</sub> (1,4 V) y RE1. Por RE1 pasa I<sub>E1</sub>, que es (β<sub>1</sub> + 1) · (β<sub>2</sub> + 1) · I<sub>B2</sub>. Así la única incógnita es I<sub>B2</sub>.</p>
 <h2>Un ejemplo: un sensor táctil</h2>
 <p>Este circuito enciende un LED al tocar con el dedo los puntos A y B. Por la piel pasa muy poca corriente, demasiado poca para un solo transistor:</p>
 <p><img src="../content/resources/darlington_tactil_iec.svg" alt="Sensor táctil con par Darlington: A unido al positivo y B a la base del primer transistor; dos transistores NPN en cascada, LED con R1 de 220 Ω, condensador C1 de 10 nF entre la base y masa, y pila de 5 V." width="480" height="392" style="display: block; margin-left: auto; margin-right: auto;"><a class="ampliar-fig" href="../content/resources/darlington_tactil_iec.svg" target="_blank" rel="noopener" style="display:block;width:max-content;margin:.25rem auto .75rem;font-size:.85em">Ampliar</a></p>
@@ -596,12 +596,12 @@ Para saber si vas bien, compara a) y b) con lo que marca el simulador con el cab
 </table>
 <p>En el taller también hay transistores <strong>PNP</strong> (S8550, BC327-25, A1015, 2N2907, 2N3906): con ellos estos circuitos no funcionan.</p>
 <ol start="7">
-<li>Con las resistencias que vais a usar, repetid los cálculos del paso 3 y comprobad que el transistor se satura. Después montad la alarma. Los 5 V salen de una <strong>placa Arduino</strong> conectada por USB al ordenador: el pin <strong>5V</strong> al bus + y el pin <strong>GND</strong> al bus −. <strong>Antes de conectarla, avisadme.</strong></li>
-<li>Con el multímetro, medid V<sub>BE</sub> y V<sub>CE</sub> con el cable puesto y con el cable quitado. Antes de desmontar nada, grabad el LED, apagado con el cable puesto y encendido al quitarlo. Al final entregaréis <strong>un solo vídeo</strong> con los dos montajes: podéis pausar la grabación aquí y seguir con el sensor, o grabar cada montaje por separado y unirlos después al editar. Que no salga ninguna cara.</li>
-<li>Pasad al sensor de luz. Desmontad la resistencia de base y el cable, pero dejad el transistor y el LED con su resistencia.</li>
+<li>Con las resistencias que vais a usar, repetid los cálculos del paso 3, con β = 100, y comprobad que el transistor se satura. Después montad la alarma. Los 5 V salen de una <strong>placa Arduino</strong> conectada por USB al ordenador: el pin <strong>5V</strong> al bus + y el pin <strong>GND</strong> al bus −. <strong>Antes de conectarla, avisadme.</strong></li>
+<li>Con el multímetro, medid V<sub>BE</sub> y V<sub>CE</sub> con el cable puesto y con el cable quitado. Antes de desmontar nada, grabad el LED, apagado con el cable puesto y encendido al quitarlo. Al final entregaréis <strong>un solo vídeo</strong> con los dos montajes: si vuestro móvil lo permite, podéis pausar la grabación aquí y seguir con el sensor; si no, podéis grabar cada montaje por separado y unirlos después al editar. Que no salga ninguna cara.</li>
+<li>Pasad al sensor de luz. Desconectad primero la placa Arduino y volved a conectarla cuando terminéis el paso 11. Desmontad la resistencia de base y el cable, pero dejad el transistor y el LED con su resistencia.</li>
 <li>Poned la <strong>LDR</strong> y una resistencia de <strong>1 kΩ</strong> en serie, entre el bus + y la base. La de 1 kΩ no está en la simulación: protege la base cuando la LDR recibe mucha luz.</li>
 <li>Poned una resistencia de unos <strong>10 kΩ</strong> entre la base y el bus −. Hace el papel de R3.</li>
-<li>Medid V<sub>BE</sub> y V<sub>CE</sub> con la LDR iluminada y tapándola con la mano. Si el LED no se apaga al tapar la LDR, cambiad la de 10 kΩ por una más pequeña; si no se enciende con luz, por una más grande. Anotad cuál usáis.</li>
+<li>Comprobad primero que funciona: el LED se enciende con luz y se apaga al tapar la LDR con la mano. Si no se apaga, cambiad la de 10 kΩ por una más pequeña; si no se enciende con luz, por una más grande. Anotad cuál usáis. Cuando funcione, medid V<sub>BE</sub> y V<sub>CE</sub> con la LDR iluminada y con la LDR tapada.</li>
 <li>Grabad el sensor: el LED, encendido con luz y apagado al tapar la LDR. Si habéis grabado los dos montajes por separado, unidlos ahora en un solo vídeo. Llamadlo <strong>T5-montajes</strong>.</li>
 </ol>
 <h3>Qué se entrega</h3>
