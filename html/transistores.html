@@ -342,11 +342,11 @@
 <div class="bloque bloque-resuelto"><p class="marco-titulo">Ejemplo: resistencia de base máxima</p>
 <p>Una fuente de 15 V alimenta la base y el colector. La resistencia del colector es de 1,5 kΩ y los datos del transistor son β = 80, V<sub>BE</sub> = 0,7 V y V<sub>CE(sat)</sub> = 0,2 V.</p>
 <ol>
-<li>I<sub>C(sat)</sub> = (15 − 0,2) / 1500 = 0,00987 A = 9,87 mA</li>
-<li>I<sub>B(mín)</sub> = 9,87 / 80 = 0,123 mA</li>
-<li>R<sub>B(máx)</sub> = (15 − 0,7) V / 0,123 mA ≈ 116 kΩ</li>
+<li>I<sub>C(sat)</sub> = (15 − 0,2) / 1500 = 0,009867 A = 9,867 mA</li>
+<li>I<sub>B(mín)</sub> = 9,8667 / 80 = 0,1233 mA</li>
+<li>R<sub>B(máx)</sub> = (15 − 0,7) V / 0,12333 mA ≈ 115,95 kΩ</li>
 </ol>
-<p>Con una resistencia de base de hasta 116 kΩ el transistor se satura. Con una mayor, se queda en zona activa.</p>
+<p>Con una resistencia de base de hasta unos 115,95 kΩ el transistor se satura. Con una mayor, se queda en zona activa.</p>
 </div>
 <h2>Ejemplo resuelto</h2>
 <div class="marco-actividad"><p>En el circuito de la figura, el transistor tiene estas características: V<sub>CE(sat)</sub> = 0,2 V; V<sub>BE(sat)</sub> = 0,7 V; β = 60.</p>
@@ -374,10 +374,10 @@
 <p class="formula-bloque">\[\beta\cdot I_{B}=60\cdot\text{0,293}=\text{17,58 mA}\]</p>
 <p>17,58 mA es mayor que 14,9 mA. La suposición era correcta: está en saturación e I<sub>C</sub> se queda en 14,9 mA.</p>
 <p><strong>4. Corriente del emisor.</strong> Con la ley de los nudos:</p>
-<p class="formula-bloque">\[I_{E}=I_{C}+I_{B}=\text{14,9}+\text{0,293}=\text{15,193 mA}\]</p>
-<p><strong>Resultado: I<sub>B</sub> = 0,293 mA, I<sub>C</sub> = 14,9 mA, I<sub>E</sub> = 15,193 mA. El transistor está en SATURACIÓN.</strong></p>
+<p class="formula-bloque">\[I_{E}=I_{C}+I_{B}=\text{14,9}+\text{0,293}\approx\text{15,19 mA}\]</p>
+<p><strong>Resultado: I<sub>B</sub> = 0,293 mA, I<sub>C</sub> = 14,9 mA, I<sub>E</sub> ≈ 15,19 mA. El transistor está en SATURACIÓN.</strong></p>
 <h2>Ahora tú</h2>
-<p>Debajo tienes la relación de ejercicios. Haz ahora el 2, el 4 y el 5. Deja el 3 y el 6 para después de «La polarización» y el 7 para después de «El par Darlington». En el 6, la resistencia R1 va del colector a la base: tienes ese montaje en «Para ampliar», en «Otras dos formas de polarizar». Fíjate en que por Rcc pasan dos corrientes, la del colector y la de R1, y en que la de R1 se reparte después entre la base y R2: aquí la de R2 sí cuenta. El 8 es el más difícil: déjalo para el final.</p></div></div></section></div>
+<p>Debajo tienes la relación de ejercicios. Haz ahora el 2, el 4 y el 5. Deja el 3 y el 6 para después de «La polarización» y el 7 para después de «El par Darlington». En el 6, la resistencia R1 va del colector a la base: tienes ese montaje en «Para ampliar», en «Otras dos formas de polarizar». Fíjate en que por Rcc pasan dos corrientes, la del colector y la de R1, y en que la de R1 se reparte después entre la base y R2: aquí la de R2 sí cuenta. El 8 es el más difícil: déjalo para el final.</p><p><strong>Cifras.</strong> Da cada resultado final con su unidad y con cuatro cifras significativas como mínimo; se cuentan desde la primera que no es cero (3,142; 0,03472). Si la parte entera tiene dos o más cifras, pon dos decimales como máximo (45,68; 1472,73). Si el resultado es exacto, no añadas ceros (0,5; 300); si no lo es, escribe también el cero final (38,20). Redondea solo al final: en los pasos intermedios, sigue con el número completo de la calculadora. En los pasos de los ejemplos resueltos no se escriben todas las cifras, para que se lean bien, pero el cálculo se ha hecho con todas.</p></div></div></section></div>
 </div>
 </div>
 </article><article id="block-msszgrsx-lrqewaktl" class="box">
@@ -450,7 +450,7 @@
 <tbody>
 <tr><td>200</td><td>0,02 mA</td><td>4 mA</td><td>6 V</td><td>A la mitad, como queríamos.</td></tr>
 <tr><td>300</td><td>0,02 mA</td><td>6 mA</td><td>3 V</td><td>Sigue en activa, pero cerca de la saturación.</td></tr>
-<tr><td>400</td><td>0,02 mA</td><td>7,87 mA</td><td>0,2 V</td><td>En saturación: ya no amplifica.</td></tr>
+<tr><td>400</td><td>0,02 mA</td><td>7,867 mA</td><td>0,2 V</td><td>En saturación: ya no amplifica.</td></tr>
 </tbody>
 </table>
 <h2>Polarización con divisor de tensión</h2>
@@ -462,7 +462,7 @@
 </ul>
 <p>Por eso el amplificador funciona igual aunque cambies el transistor o se caliente. La simulación del amplificador que has visto en esta página lleva este montaje.</p>
 <h2>Ahora tú</h2>
-<p>Haz los ejercicios 1 a 7 de esta relación. En cada uno tienes el resultado para comprobarlo:</p>
+<p>Haz los ejercicios 1 a 7 de esta relación. En cada uno tienes el resultado para comprobarlo. Da los tuyos con las mismas cifras que en la relación anterior y redondea solo al final.</p>
 <p><a href="../content/resources/ejercicios_polarizacion_coleccion.pdf" target="_blank" rel="noopener">Ejercicios de polarización y par Darlington (PDF)</a></p>
 <p>De la relación de ejercicios de transistores (la primera de esta página), ya puedes hacer el 3 y el 6.</p></div></div></section></div>
 </div>
