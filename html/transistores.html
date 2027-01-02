@@ -583,15 +583,15 @@
 <li>La corriente de base mínima para saturar, con la β que indica el simulador.</li>
 <li>La <strong>R<sub>B</sub> máxima</strong>, es decir, la mayor resistencia de base con la que todavía satura.</li>
 </ol>
-Para saber si vas bien, compara a) y b) con lo que marca el simulador con el cable cortado: tienen que parecerse. Anota la comparación.</li>
-<li>Comprueba tu R<sub>B</sub> máxima en el simulador. Haz doble clic sobre la resistencia de base, escribe otro valor y pulsa <em>OK</em>. Prueba primero uno algo menor que tu R<sub>B</sub> máxima y después otro claramente mayor (por ejemplo, <strong>27k</strong> y <strong>100k</strong>). Anota en cada caso la región, Ic y Vce, y explica qué le pasa al LED.</li>
+Para saber si vas bien, compara a) y b) con lo que marca el simulador con el cable cortado. Si la diferencia es menor del 10 %, tus cálculos van bien; si es mayor, repásalos. Anota la comparación.</li>
+<li>Comprueba tu R<sub>B</sub> máxima en el simulador. Haz doble clic sobre la resistencia de base, escribe otro valor y pulsa <em>OK</em>. Prueba primero un valor un 15 % menor que tu R<sub>B</sub> máxima (multiplícala por 0,85) y después otro tres veces mayor que ella. Anota en cada caso la región, Ic y Vce, y explica qué le pasa al LED.</li>
 </ol>
 <h3>Parte 2. Sensor de luz (simulación, individual)</h3>
 <p>Abre la <a href="https://www.falstad.com/circuit/circuitjs.html?lang=es&amp;whiteBackground=true&amp;conventionalCurrent=true&amp;ctz=DwYwlgTgBAZgvAIgIwKgFwM6IAwDpsEECsqYIiSeATAVQOx0DM2AHFQGwCcndqIARoiLZUAB0EJhqAG4QhqALaYhAUwC0SFAD4AUFCjBpUAB6J2AFiiMiVKBbvnU8BCKgB3Z64UBDY9PkA9Lr6wG4mZpb2VETsDk44CEF6BmGmCNGx9ubmLHGwCUkhADIAIgBK4ekxDlAZtVSO+S5iWC64JFAYaIgAQhBgADYDAPaJwSmVdVQNtdUNrp5jycDQaVPm2LOx1lTxzVByyIQihQariNm5WTlQSFQse66H0yfjwEUAoiWVl7f3UL8aA8mrsoAphogACYqGDeACuAzQagGKkhfEOKCgIAA5gksRIvPxyG1sChTqEfjcgQCqQ1HksQmhKjtahsabl5vSoKIAHYUVD8FQUAiKCEIaGwhFoGSCvHSIkFN6pRDrTYszlNV7LZUIQHVX47enknX2dXVQ2ahkTNbmmzsqw2I26YABcAQXRAA" target="_blank" rel="noopener">simulación del sensor de luz</a>. Es el sensor que acabas de ver, con una resistencia fija R3 = 10 kΩ en lugar del potenciómetro.</p>
 <p>La luz que recibe la LDR se cambia con el deslizador <em>Brillo</em> de abajo, en la columna de la derecha. (El que hay más arriba con el mismo nombre está en gris y aquí no hace nada.) Junto al símbolo de la LDR aparece su resistencia, que baja cuanta más luz recibe.</p>
 <p><img src="../content/resources/cjs-t5-sensor.png" alt="CircuitJS: sensor de luz con la LDR, que marca 50,5 kΩ junto a su símbolo, y R3 = 10 kΩ; a la derecha, un deslizador Brillo en gris arriba y el de la LDR abajo; datos del transistor: región activa, Ic = 2,484 mA." width="760" height="436" style="display: block; margin-left: auto; margin-right: auto;"></p>
 <ol start="5">
-<li>Ve subiendo el brillo y anota la resistencia de la LDR en dos momentos: cuando el LED empieza a encenderse y cuando el transistor entra en saturación. Para ver la región, pasa el ratón por encima del transistor.</li>
+<li>Ve subiendo el brillo y anota la resistencia de la LDR en dos momentos: cuando el LED empieza a encenderse y cuando el transistor entra en saturación. Los dos se ven en los datos del transistor, al pasar el ratón por encima: toma como comienzo del encendido el momento en que Ic llega a unos 0,5 mA (500 μA), y como saturación, el momento en que la región cambia a <em>saturación</em>.</li>
 <li>Cambia R3 a <strong>22k</strong> y repite; después, a <strong>4.7k</strong> y repite. Si con 22k el LED ya luce con el brillo al mínimo, anota «encendido ya con 100 kΩ». ¿Con qué R3 necesitas menos luz para encender el LED, es decir, con cuál se enciende aunque la LDR tenga más resistencia? Explícalo con el divisor de tensión que forman la LDR y R3.</li>
 </ol>
 <h3>Parte 3. Montaje en la protoboard (en grupo de taller)</h3>
@@ -606,12 +606,12 @@ Para saber si vas bien, compara a) y b) con lo que marca el simulador con el cab
 </table>
 <p>En el taller también hay transistores <strong>PNP</strong> (S8550, BC327-25, A1015, 2N2907, 2N3906): con ellos estos circuitos no funcionan.</p>
 <ol start="7">
-<li>Con las resistencias que vais a usar, repetid los cálculos del paso 3, con β = 100, y comprobad que el transistor se satura. Después montad la alarma. Los 5 V salen de una <strong>placa Arduino</strong> conectada por USB al ordenador: el pin <strong>5V</strong> al bus + y el pin <strong>GND</strong> al bus −. <strong>Antes de conectarla, avisadme.</strong></li>
-<li>Con el multímetro, medid V<sub>BE</sub> y V<sub>CE</sub> con el cable puesto y con el cable quitado. Antes de desmontar nada, grabad el LED, apagado con el cable puesto y encendido al quitarlo. Al final entregaréis <strong>un solo vídeo</strong> con los dos montajes: si vuestro móvil lo permite, podéis pausar la grabación aquí y seguir con el sensor; si no, podéis grabar cada montaje por separado y unirlos después al editar. Que no salga ninguna cara.</li>
+<li>Con las resistencias que vais a usar, repetid los cálculos del paso 3, con β = 100, y comprobad que el transistor se satura: la resistencia de base que vais a poner tiene que ser menor que la R<sub>B</sub> máxima que os salga. Después montad la alarma. Los 5 V salen de una <strong>placa Arduino</strong> conectada por USB al ordenador: el pin <strong>5V</strong> al bus + y el pin <strong>GND</strong> al bus −. <strong>Antes de conectarla, avisadme.</strong></li>
+<li>Con el multímetro, como en la TAREA 3 (tensión continua, escala de 20 V), medid V<sub>BE</sub> y V<sub>CE</sub> con el cable puesto y con el cable quitado. Antes de desmontar nada, grabad el LED, apagado con el cable puesto y encendido al quitarlo. Al final entregaréis <strong>un solo vídeo</strong> con los dos montajes: si vuestro móvil lo permite, podéis pausar la grabación aquí y seguir con el sensor; si no, podéis grabar cada montaje por separado y unirlos después al editar. Que no salga ninguna cara.</li>
 <li>Pasad al sensor de luz. Desconectad primero la placa Arduino y volved a conectarla cuando terminéis el paso 11. Desmontad la resistencia de base y el cable, pero dejad el transistor y el LED con su resistencia.</li>
 <li>Poned la <strong>LDR</strong> y una resistencia de <strong>1 kΩ</strong> en serie, entre el bus + y la base. La de 1 kΩ no está en la simulación: protege la base cuando la LDR recibe mucha luz.</li>
 <li>Poned una resistencia de unos <strong>10 kΩ</strong> entre la base y el bus −. Hace el papel de R3.</li>
-<li>Comprobad primero que funciona: el LED se enciende con luz y se apaga al tapar la LDR con la mano. Si no se apaga, cambiad la de 10 kΩ por una más pequeña; si no se enciende con luz, por una más grande. Anotad cuál usáis. Cuando funcione, medid V<sub>BE</sub> y V<sub>CE</sub> con la LDR iluminada y con la LDR tapada.</li>
+<li>Comprobad primero que funciona: el LED se enciende con luz y se apaga al tapar la LDR con la mano. Si no se apaga, cambiad la de 10 kΩ por una más pequeña (por ejemplo, 4,7 kΩ); si no se enciende con luz, por una más grande (por ejemplo, 22 kΩ). Anotad cuál usáis. Cuando funcione, medid V<sub>BE</sub> y V<sub>CE</sub> con la LDR iluminada y con la LDR tapada.</li>
 <li>Grabad el sensor: el LED, encendido con luz y apagado al tapar la LDR. Si habéis grabado los dos montajes por separado, unidlos ahora en un solo vídeo. Llamadlo <strong>T5-montajes</strong>.</li>
 </ol>
 <h3>Qué se entrega</h3>
@@ -620,12 +620,14 @@ Para saber si vas bien, compara a) y b) con lo que marca el simulador con el cab
 <li>La hoja de respuestas en PDF (en el documento, <em>Archivo → Descargar → Documento PDF</em>).</li>
 <li>En el texto en línea, una línea que empiece por <strong>TAREA 5:</strong> con los enlaces de tus dos simulaciones (<em>Archivo → Exportar como enlace… → Copiar al portapapeles</em>).</li>
 </ul>
-<p><strong>Entrega del grupo (parte 3)</strong>, en la tarea <strong>«Circuitos electrónicos: entregas en grupo»</strong> de Moodle. Es una sola entrega por grupo: la puede hacer cualquiera de los tres y cuenta para todos.</p>
+<p><strong>Entrega del grupo (parte 3)</strong>, en la tarea <strong>«Circuitos electrónicos: entregas en grupo»</strong> de Moodle. Es una sola entrega por grupo: la puede hacer cualquiera de los tres y cuenta para todos. Se cierra en la sesión de repaso.</p>
 <ul>
-<li>El vídeo <strong>T5-montajes</strong>, como archivo.</li>
+<li>El vídeo <strong>T5-montajes</strong>, como archivo. Podéis subirlo desde el móvil, entrando en Moodle con su navegador.</li>
 <li>En el texto en línea, debajo de lo que ya haya de otras TAREAS, estas líneas completadas con vuestros datos:</li>
 </ul>
 <p style="margin-left: 2em;">TAREA 5:<br>Transistor: … · Resistencia del LED: … · Resistencia de base: … · Resistencia en lugar de R3: …<br>R<sub>B</sub> máxima con vuestra resistencia del LED (paso 7): …<br>Alarma con el cable puesto: V<sub>BE</sub> = … · V<sub>CE</sub> = …<br>Alarma con el cable quitado: V<sub>BE</sub> = … · V<sub>CE</sub> = …<br>Sensor con la LDR iluminada: V<sub>BE</sub> = … · V<sub>CE</sub> = …<br>Sensor con la LDR tapada: V<sub>BE</sub> = … · V<sub>CE</sub> = …<br>¿Coinciden con la simulación? ¿Por qué? …</p>
+<p>Para responder a la última línea, poned vuestras resistencias en las dos simulaciones y comparad cada V<sub>BE</sub> y cada V<sub>CE</sub>. En el sensor, la LDR iluminada equivale al deslizador <em>Brillo</em> al máximo y la tapada, al mínimo. Con el brillo al mínimo, el simulador puede escribir <em>Región activa</em> aunque Ic sea casi cero: si el LED está apagado, tomadlo como corte. Si se diferencian en 0,2 V o menos, coinciden. Si alguna se separa más, decid cuál y qué hay en vuestro montaje que no sea igual que en el simulador.</p>
+<p>Un dato: el multímetro también forma parte del circuito mientras mide. Tiene una resistencia muy grande, de unos 10 MΩ, y por él pasa una corriente muy pequeña. Pensad por dónde pasa esa corriente cuando el transistor está en corte.</p>
 <p>Cómo se valora: las partes 1 y 2, con la <a href="../content/resources/rubrica_alumno_TIND.pdf" target="_blank" rel="noopener">rúbrica de las entregas individuales (PDF)</a>; la parte 3, con la <a href="../content/resources/rubrica_alumno_TGRP.pdf" target="_blank" rel="noopener">rúbrica de las entregas en grupo (PDF)</a>.</p></div></div></section></div>
 </div>
 </div>

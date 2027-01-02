@@ -76,7 +76,7 @@
 </div>
 </div>
 </div>
-<p>El valor de la resistencia en las resistencias fijas que utilizaremos en nuestros circuitos viene expresado mediante unas <strong>bandas de colores</strong>. Aunque puede haber resistencias con 5 e incluso 6 bandas de colores, no trabajaremos con ellas en este curso. Nos centraremos en las de <strong>4 bandas</strong>. Se puede calcular fácilmente el valor de una resistencia a partir de sus bandas, de la siguiente manera:</p>
+<p>El valor de la resistencia en las resistencias fijas que utilizaremos en nuestros circuitos viene expresado mediante unas <strong>bandas de colores</strong>. Aunque puede haber resistencias con 5 e incluso 6 bandas de colores, en los ejercicios nos centraremos en las de <strong>4 bandas</strong>. Si en el taller os toca una de 5, en la TAREA 2 tenéis cómo leerla. Se puede calcular fácilmente el valor de una resistencia a partir de sus bandas, de la siguiente manera:</p>
 <ul>
 <li>La primera banda indica la <strong>primera cifra del valor nominal</strong>.</li>
 <li>La segunda banda indica la <strong>segunda cifra del valor nominal</strong>.</li>
@@ -175,16 +175,22 @@
 <p>Trabajaréis <strong>en equipos de tres</strong>. Cada equipo recibirá seis resistencias, una protoboard y un multímetro. Seguid estos pasos:</p>
 <ol>
 <li>Poned un <strong>nombre</strong> a cada resistencia, de <strong>R<sub>1</sub></strong> a <strong>R<sub>6</sub></strong>. El orden da igual, pero no lo cambiéis en toda la tarea.</li>
-<li><strong>Calculad</strong>, con las bandas de colores, los valores <strong>nominal</strong>, <strong>máximo</strong> y <strong>mínimo</strong> de cada una.</li>
-<li><strong>Medid</strong> con el multímetro el <strong>valor real</strong> de cada resistencia. <strong>Haced una foto de cada medida</strong> en la que se vean bien la resistencia y la lectura del multímetro.</li>
+<li><strong>Calculad</strong>, con las bandas de colores, los valores <strong>nominal</strong>, <strong>máximo</strong> y <strong>mínimo</strong> de cada una. Si alguna tiene cinco bandas, las tres primeras son cifras, la cuarta es el multiplicador y la quinta, la tolerancia.</li>
+<li><strong>Medid</strong> con el multímetro el <strong>valor real</strong> de cada resistencia. Se mide suelta, sin conectar a nada:
+<ul>
+<li>Cable negro en <em>COM</em> y rojo en la toma marcada con <em>Ω</em>. Poned el selector en la zona <em>Ω</em>.</li>
+<li>Si hay varias escalas, elegid la primera que sea mayor que el valor nominal. Para una de 1,5 kΩ, por ejemplo, la de 2k. Si sale un 1 a la izquierda u <em>OL</em>, subid de escala.</li>
+<li>Tocad una pata con cada punta, sin sujetar las dos con los dedos: vuestro cuerpo también conduce y cambia la medida.</li>
+</ul>
+<strong>Haced una foto de cada medida</strong> en la que se vean bien la resistencia y la lectura del multímetro. Usad un solo móvil por equipo, y que no salga ninguna cara.</li>
 <li><strong>Montad en la protoboard</strong> este circuito con las seis resistencias:</li>
 </ol>
 <p><img src="../content/resources/tarea2-0.png" alt="Esquema de la TAREA 2: red de resistencias R1 a R6 entre los puntos A y B." width="472" height="423" style="display: block; margin-left: auto; margin-right: auto;"></p>
 <ol start="5">
 <li><strong>Calculad</strong> la resistencia equivalente entre A y B dos veces: con los valores <strong>nominales</strong> y con los valores <strong>reales</strong> que habéis medido.</li>
-<li><strong>Medid</strong> con el multímetro la resistencia equivalente entre A y B. <strong>Haced una foto</strong> en la que se vean el montaje y la lectura.</li>
-<li>Rellenad la <strong>hoja de respuestas</strong>, que está <a href="https://docs.google.com/spreadsheets/d/1MOyIH5OF3HTCiIsFK8qm2QUKWgNd3DBOjKxN_SWQsPU/copy" target="_blank" rel="noopener">en esta hoja de cálculo de Google</a>, con todos los datos: los valores nominal, máximo, mínimo y medido de cada resistencia, y las tres resistencias equivalentes (con los nominales, con los medidos y la que marca el multímetro). Si la última no coincide con las otras, explicad por qué en una frase. (Iniciad sesión con la cuenta de EducaAnd de alguien del equipo y haced una copia de la hoja para rellenarla.)</li>
-<li>Entregad en la tarea <strong>«Circuitos electrónicos: entregas en grupo»</strong> de Moodle el <strong>enlace a la hoja de respuestas</strong> (en el texto en línea, en una línea que empiece por <strong>TAREA 2:</strong>) y las <strong>fotos</strong> de las medidas. Es una sola entrega por grupo: la puede hacer cualquiera de los tres y cuenta para todos.</li>
+<li><strong>Medid</strong> con el multímetro la resistencia equivalente entre A y B, igual que antes y sin conectar ninguna pila. <strong>Haced una foto</strong> en la que se vean el montaje y la lectura. Comparadla con la que habéis calculado con los valores reales: si se separan más de un 10 %, revisad el montaje y volved a medir.</li>
+<li>Rellenad la <strong>hoja de respuestas</strong>, que está <a href="https://docs.google.com/spreadsheets/d/1MOyIH5OF3HTCiIsFK8qm2QUKWgNd3DBOjKxN_SWQsPU/copy" target="_blank" rel="noopener">en esta hoja de cálculo de Google</a>, con todos los datos: los valores nominal, máximo, mínimo y medido de cada resistencia, si cumple la tolerancia (el medido está entre el mínimo y el máximo) y las tres resistencias equivalentes (con los nominales, con los medidos y la que marca el multímetro). Si la última se separa más de un 10 % de alguna de las otras dos, explicad por qué en una frase. (Iniciad sesión con la cuenta de EducaAnd de alguien del equipo y haced una copia de la hoja para rellenarla.) Para que yo pueda abrirla: <em>Compartir → Acceso general → Consejería de Educación</em>, con permiso de <em>Lector</em>.</li>
+<li>Entregad en la tarea <strong>«Circuitos electrónicos: entregas en grupo»</strong> de Moodle el <strong>enlace a la hoja de respuestas</strong> (en el texto en línea, en una línea que empiece por <strong>TAREA 2:</strong>) y las <strong>fotos</strong> de las medidas, que podéis subir desde el mismo móvil entrando en Moodle con su navegador. Es una sola entrega por grupo: la puede hacer cualquiera de los tres y cuenta para todos. Se cierra en la sesión de repaso.</li>
 </ol>
 <p>Cómo se valora: <a href="../content/resources/rubrica_alumno_TGRP.pdf" target="_blank" rel="noopener">rúbrica de las entregas en grupo (PDF)</a>.</p></div></div></section></div>
 </div>
